@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Analisi geografica</title>
+  <defs>
+    <linearGradient id="tile" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#174940"/>
+      <stop offset="1" stop-color="#0a2926"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#tile)" stroke="#68d7b6" stroke-width="2"/>
+  <path d="M11 42 24 31l11 5 18-16v20L38 52 23 47 11 54Z" fill="#68d7b6" opacity=".28"/>
+  <path d="m10 43 14-12 11 5 19-17M10 51l13-7 15 5 16-13M12 34l11-8 12 3 15-13" fill="none" stroke="#b9ecd9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M35 36c0-5.2 4.1-9.3 9.3-9.3s9.3 4.1 9.3 9.3c0 6.7-9.3 15.7-9.3 15.7S35 42.7 35 36Z" fill="#d4ed7d" stroke="#071b1a" stroke-width="1.8"/>
+  <circle cx="44.3" cy="36" r="3.2" fill="#0b302c"/>
+</svg>

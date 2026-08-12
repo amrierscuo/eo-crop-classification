@@ -57,7 +57,7 @@ h1 { margin: 0; max-width: 950px; font-size: clamp(3rem, 6vw, 6.7rem); line-heig
 .hero-panel li { display: grid; grid-template-columns: 36px 1fr; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid rgba(255,255,255,.1); }
 .hero-panel li span { color: var(--mint); font-size: .72rem; font-weight: 800; }
 .status-line { margin: 0; display: flex; gap: .6rem; align-items: center; color: rgba(255,255,255,.66); font-size: .82rem; }
-.status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 6px rgba(212, 237, 125, .1); }
+.status-icon { width: 32px; height: 32px; flex: 0 0 32px; filter: drop-shadow(0 5px 12px rgba(0,0,0,.18)); }
 
 .metric-strip { display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 max(24px, 8vw); background: var(--surface); border-bottom: 1px solid var(--line); }
 .metric-strip div { padding: 2rem 2.2rem; border-right: 1px solid var(--line); }
@@ -90,6 +90,7 @@ h2 { margin: 0; max-width: 800px; font-size: clamp(2.2rem, 4.4vw, 4.8rem); line-
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 th, td { padding: .85rem .75rem; text-align: left; border-bottom: 1px solid rgba(255,255,255,.12); }
 th { color: var(--mint); font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; }
+th small { color: rgba(255,255,255,.58); font-size: .62rem; font-weight: 550; letter-spacing: 0; text-transform: none; }
 td { font-size: .88rem; }
 tr.best td { color: var(--lime); font-weight: 750; }
 

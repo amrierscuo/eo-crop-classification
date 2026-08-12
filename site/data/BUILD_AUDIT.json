@@ -23,28 +23,33 @@
   "artifacts": [
     {
       "path": "site/app.js",
-      "bytes": 8105,
-      "sha256": "b8466eb6c62017eade53fd8c0e129e31339012ef45bdc6660365033e308ef673"
+      "bytes": 8202,
+      "sha256": "f6c00ed2202cce0b0db9fc49224f9f8699fd1f16e15cd2986b0403b9db0ade46"
     },
     {
       "path": "site/assets/FIGURE_01_GEOMETRY_EFFECTS_5KM_NATIVE.svg",
-      "bytes": 54793,
-      "sha256": "09618b9d9ee05982d90cb1b06d1a7ef3ea7b6196d1dfa91fd5574b263fe62ee1"
+      "bytes": 65378,
+      "sha256": "38d384bf4ad4696f2128af1d36da7d705d7550c72b63c4c1e465e2db70341af7"
     },
     {
       "path": "site/assets/FIGURE_02_VIEW_EFFECTS_5KM_NATIVE_ORACLE.svg",
-      "bytes": 42390,
-      "sha256": "28dd5540e4bd1f033678e3f33495e3e3f5343058b5015d2003f948ecb06e0329"
+      "bytes": 46478,
+      "sha256": "159ff3855f5548e5799c653c744916692bb4a50f0b1eda8dbde2a464cd2bb11e"
     },
     {
       "path": "site/assets/FIGURE_03_SPATIAL_SPLIT_EFFECTS_NATIVE_ORACLE.svg",
-      "bytes": 53430,
-      "sha256": "53ce08e164b796f08aa1f3056dec42a76d565840b91e2a3544ff2eaac30262f3"
+      "bytes": 62712,
+      "sha256": "f6e1e8daca7bd7e91df48f0b93ac14de32cd3f38cb8183c5a711d8b363c8e928"
     },
     {
       "path": "site/assets/FIGURE_04_TEMPCNN_VS_RF_5KM_NATIVE_ORACLE.svg",
-      "bytes": 40246,
-      "sha256": "2c69912fab8c9cf34384c52f1bffc840961dc90e8228211dc51abac6fc7b7f01"
+      "bytes": 43269,
+      "sha256": "5584719b614bfc7a26aa33ac36717d5f4927dd5814a11b41d01d07ef4375cc82"
+    },
+    {
+      "path": "site/assets/spatial-analysis-icon.svg",
+      "bytes": 937,
+      "sha256": "02098390ef643ef716ef29505c6b52fc68c07a8e8f94bf427f9a12f9d96f1e25"
     },
     {
       "path": "site/data/blocks_1000m.geojson",
@@ -64,7 +69,7 @@
     {
       "path": "site/data/provenance.json",
       "bytes": 1358,
-      "sha256": "803c3357a8705e5feed471298e13e7f53a7731b652996ab8cb00c9d3961d7a28"
+      "sha256": "d38fe764403ca8693dbecea6eacbebcb48cee24da031b57a5ed8ab69f4e8b58b"
     },
     {
       "path": "site/data/results.json",
@@ -88,13 +93,13 @@
     },
     {
       "path": "site/index.html",
-      "bytes": 11329,
-      "sha256": "d3f9fa234d698c2e2cd124653bbb6b107dd4345bc78dca184a0740974cb29475"
+      "bytes": 12084,
+      "sha256": "d6c03ab7b12979cc663d533e6cf64b06a1045f5069c47c0992659fea8f2b18f8"
     },
     {
       "path": "site/styles.css",
-      "bytes": 10720,
-      "sha256": "42bc05b198d4f54dcc5bfc2a8718c072932b945b8ec33909c51a53ca36e5a9e7"
+      "bytes": 10817,
+      "sha256": "3c8f0aec77371343bbbfa3a477ee1819207a8c3206e4add4459d3c94164c825b"
     }
   ]
 }

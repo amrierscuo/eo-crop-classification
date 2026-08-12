@@ -278,6 +278,7 @@ def build_site(config_path: Path) -> dict[str, Any]:
         generated.append(destination)
 
     generated.extend(site_dir / filename for filename in ("index.html", "styles.css", "app.js"))
+    generated.append(assets_dir / "spatial-analysis-icon.svg")
     missing_static = [path for path in generated if not path.is_file()]
     if missing_static:
         raise FileNotFoundError(f"Missing public site files: {missing_static}")

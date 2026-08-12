@@ -1,10 +1,10 @@
 const formatInteger = new Intl.NumberFormat("it-IT");
 const formatDelta = (value, digits = 3) => `${value >= 0 ? "+" : "−"}${Math.abs(value).toFixed(digits).replace(".", ",")}`;
 const labels = {
-  s1_only: "S1-only",
-  s2_only: "S2-only",
-  s1_s2_input_fusion: "S1/S2 · input fusion",
-  s1_s2_feature_fusion: "S1/S2 · feature fusion",
+  s1_only: "Solo radar (S1)",
+  s2_only: "Solo ottico (S2)",
+  s1_s2_input_fusion: "Radar + ottico · dati uniti all’ingresso",
+  s1_s2_feature_fusion: "Radar + ottico · caratteristiche unite",
 };
 
 function setStat(name, value) {
@@ -39,7 +39,7 @@ async function hydrateResults() {
     tr.innerHTML = `<td>${labels[row.view] ?? row.view}</td><td>${row.macro_f1.toFixed(3)}</td><td>${row.balanced_accuracy.toFixed(3)}</td>`;
     return tr;
   }));
-  document.getElementById("data-status").textContent = "Dati pubblici · build verificata";
+  document.getElementById("data-status").textContent = "Analisi completata · risultati verificati";
 }
 
 const foldColors = ["#68d7b6", "#f0c85a", "#e57955", "#7aa8f4", "#bf8be8"];
@@ -50,7 +50,7 @@ function renderer(field) {
     field,
     uniqueValueInfos: foldColors.map((color, index) => ({
       value: index + 1,
-      label: `Fold ${index + 1}`,
+      label: `Gruppo ${index + 1}`,
       symbol: {
         type: "simple-fill",
         color: `${color}c4`,
@@ -93,45 +93,45 @@ async function createMap() {
   const layers = {
     official: new GeoJSONLayer({
       url: "data/patch_footprints.geojson",
-      title: "Fold ufficiali · patch PASTIS-R",
+      title: "Suddivisione originale · parcelle PASTIS-R",
       renderer: renderer("official_fold"),
       outFields: ["*"],
       popupTemplate: {
         title: "Patch {patch_id} · {tile}",
         content: [{ type: "fields", fieldInfos: [
-          { fieldName: "official_fold", label: "Fold ufficiale" },
-          { fieldName: "spatial_fold_1000m", label: "Fold spaziale 1 km" },
-          { fieldName: "spatial_fold_5000m", label: "Fold spaziale 5 km" },
+          { fieldName: "official_fold", label: "Gruppo originale" },
+          { fieldName: "spatial_fold_1000m", label: "Gruppo geografico 1 km" },
+          { fieldName: "spatial_fold_5000m", label: "Gruppo geografico 5 km" },
           { fieldName: "block_5000m_id", label: "Blocco 5 km" },
         ] }],
       },
     }),
     spatial_1000m: new GeoJSONLayer({
       url: "data/blocks_1000m.geojson",
-      title: "Blocchi spaziali · 1 km",
+      title: "Aree geografiche · 1 km",
       renderer: renderer("fold"),
       outFields: ["*"],
       popupTemplate: {
         title: "{block_id}",
         content: [{ type: "fields", fieldInfos: [
-          { fieldName: "fold", label: "Fold spaziale" },
+          { fieldName: "fold", label: "Gruppo di test" },
           { fieldName: "patch_count", label: "Patch" },
-          { fieldName: "official_folds", label: "Fold ufficiali presenti" },
+          { fieldName: "official_folds", label: "Gruppi originali presenti" },
         ] }],
       },
     }),
     spatial_5000m: new GeoJSONLayer({
       url: "data/blocks_5000m.geojson",
-      title: "Blocchi spaziali · 5 km",
+      title: "Aree geografiche · 5 km",
       renderer: renderer("fold"),
       outFields: ["*"],
       popupTemplate: {
         title: "{block_id}",
         content: [{ type: "fields", fieldInfos: [
-          { fieldName: "fold", label: "Fold spaziale" },
+          { fieldName: "fold", label: "Gruppo di test" },
           { fieldName: "patch_count", label: "Patch" },
-          { fieldName: "official_fold_count", label: "N. fold ufficiali" },
-          { fieldName: "official_folds", label: "Fold ufficiali presenti" },
+          { fieldName: "official_fold_count", label: "Numero di gruppi originali" },
+          { fieldName: "official_folds", label: "Gruppi originali presenti" },
         ] }],
       },
     }),
@@ -162,7 +162,7 @@ async function createMap() {
     layerView.filter = clauses.length ? { where } : null;
     const query = currentLayer.createQuery();
     query.where = where;
-    count.textContent = `${formatInteger.format(await currentLayer.queryFeatureCount(query))} geometrie visibili`;
+    count.textContent = `${formatInteger.format(await currentLayer.queryFeatureCount(query))} aree visibili`;
     if (zoom) {
       const extentResult = await currentLayer.queryExtent(query);
       if (extentResult.extent) await view.goTo(extentResult.extent.expand(1.18), { duration: 700 });

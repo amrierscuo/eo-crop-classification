@@ -117,7 +117,7 @@ def save_forest_plot(
         )
     axis.axvline(0.0, color="#555555", linewidth=1, linestyle="--")
     axis.set_yticks(y, labels)
-    axis.set_xlabel("Paired macro-F1 difference (alternative − reference)")
+    axis.set_xlabel("Δ macro-F1 (alternativa − riferimento)")
     axis.set_title(title, loc="left", fontweight="normal")
     axis.grid(axis="x", color="#D0D0D0", linewidth=0.6)
     axis.spines[["top", "right"]].set_visible(False)
@@ -310,52 +310,60 @@ def main() -> int:
         frame.to_csv(path, index=False)
         output_paths.append(path)
 
+    view_names = {
+        "s1_only": "Solo radar (S1)",
+        "s2_only": "Solo ottico (S2)",
+        "s1_s2_input_fusion": "Radar + ottico (dati uniti all’ingresso)",
+        "s1_s2_feature_fusion": "Radar + ottico (caratteristiche unite)",
+    }
+    geometry_names = {
+        "empirical_rwanda_teacher": "confini: modello guida",
+        "empirical_rwanda_single_date": "confini: singola data",
+        "empirical_rwanda_two_date": "confini: due date",
+    }
+
     geometry_plot = geometry_focus.copy()
     geometry_labels = [
-        f"{row.reference_view.replace('s1_s2_', '').replace('_', ' ')} · "
-        f"{row.alternative_geometry.replace('empirical_rwanda_', '').replace('_', ' ')}"
+        f"{view_names[row.reference_view]} · {geometry_names[row.alternative_geometry]}"
         for row in geometry_plot.itertuples()
     ]
     output_paths.extend(
         save_forest_plot(
             geometry_plot,
             geometry_labels,
-            "Geometry-induced crop-classification effect · 5 km spatial CV, native grid",
+            "Confini · aree da 5 km",
             args.output / "FIGURE_01_GEOMETRY_EFFECTS_5KM_NATIVE",
             "alternative_geometry",
         )
     )
     view_plot = view_focus.copy()
-    view_labels = [
-        value.replace("s1_s2_", "").replace("_", " ") + " vs S2-only"
-        for value in view_plot["alternative_view"]
-    ]
+    view_labels = [f"{view_names[value]} rispetto a solo ottico" for value in view_plot["alternative_view"]]
     output_paths.extend(
         save_forest_plot(
             view_plot,
             view_labels,
-            "Multi-view effect · 5 km spatial CV, native grid, oracle geometry",
+            "Sensori · aree da 5 km · confini annotati",
             args.output / "FIGURE_02_VIEW_EFFECTS_5KM_NATIVE_ORACLE",
             "alternative_view",
         )
     )
     split_plot = split_focus.copy()
     split_labels = [
-        f"{row.alternative_split.replace('spatial_', '')} · {row.view.replace('s1_s2_', '').replace('_', ' ')}"
+        f"{row.alternative_split.replace('spatial_', '')} · {view_names[row.view]}"
         for row in split_plot.itertuples()
     ]
     output_paths.extend(
         save_forest_plot(
             split_plot,
             split_labels,
-            "Spatial-fold sensitivity · native grid, oracle geometry",
+            "Aree di test · 1 e 5 km · confini annotati",
             args.output / "FIGURE_03_SPATIAL_SPLIT_EFFECTS_NATIVE_ORACLE",
             "alternative_split",
         )
     )
     estimator_plot = estimator_focus.copy()
     estimator_labels = [
-        value.replace("s1_s2_", "").replace("_", " ") + " · TempCNN vs RF"
+        f"{view_names[value]} · TempCNN − Random Forest"
         for value in estimator_plot["view"]
     ]
     estimator_plot["estimator_color"] = "tempcnn"
@@ -363,7 +371,7 @@ def main() -> int:
         save_forest_plot(
             estimator_plot,
             estimator_labels,
-            "Estimator contrast · 5 km spatial CV, native grid, oracle geometry",
+            "Modelli · aree da 5 km · confini annotati",
             args.output / "FIGURE_04_TEMPCNN_VS_RF_5KM_NATIVE_ORACLE",
             "estimator_color",
         )

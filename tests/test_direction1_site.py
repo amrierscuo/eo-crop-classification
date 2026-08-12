@@ -75,9 +75,22 @@ class Direction1SiteTests(unittest.TestCase):
         self.assertIn("https://js.arcgis.com/5.1/", index)
         self.assertIn("World_Imagery/MapServer", app)
         self.assertIn('id="map-tile"', index)
+        self.assertIn('assets/spatial-analysis-icon.svg', index)
+        self.assertTrue((SITE / "assets" / "spatial-analysis-icon.svg").is_file())
         self.assertIn(".map-message[hidden]", (SITE / "styles.css").read_text("utf-8"))
         self.assertNotIn("apiKey", app)
         self.assertNotIn("YOUR_API_KEY", index + app)
+
+    def test_visible_copy_avoids_internal_release_language(self):
+        index = (SITE / "index.html").read_text("utf-8").lower()
+        app = (SITE / "app.js").read_text("utf-8").lower()
+        figures = "".join(
+            path.read_text("utf-8").lower() for path in (SITE / "assets").glob("FIGURE_*.svg")
+        )
+        for term in ("pipeline", "proxy", "pubblicabil", "build pubblica", "geometria oracle", "fold ufficial"):
+            self.assertNotIn(term, index + app + figures)
+        for term in ("oracle geometry", "spatial cv", "estimator contrast", "input fusion", "feature fusion"):
+            self.assertNotIn(term, figures)
 
     def test_pages_workflow_publishes_site_directory(self):
         workflow = (PROJECT_ROOT / ".github" / "workflows" / "pages.yml").read_text("utf-8")

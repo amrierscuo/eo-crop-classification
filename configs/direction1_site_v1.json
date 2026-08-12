@@ -6,7 +6,7 @@
   "contracts": [
     {
       "path": "notebook_outputs/01_direction/paper_tables/RUN_MANIFEST.json",
-      "sha256": "b138f9fda04b04c206a3faabd41614921b0d1afcd193bd0163bcf03e936212fa"
+      "sha256": "d30d14191af6f51ed92e1ba5171e4f8ebd8170cebbd89337c9f08a2fae895731"
     },
     {
       "path": "notebook_outputs/01_direction/grid_block_registry/RUN_MANIFEST.json",
