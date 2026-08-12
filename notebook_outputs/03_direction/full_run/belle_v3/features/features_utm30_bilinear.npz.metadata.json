@@ -1,0 +1,232 @@
+{
+  "aggregation": "pixel-center mean",
+  "aligned_bounds": [
+    480900.0,
+    5236430.0,
+    495380.0,
+    5247320.0
+  ],
+  "feature_shape": [
+    1050,
+    12,
+    10
+  ],
+  "height": 1089,
+  "id_column": "parcel_id",
+  "lane": "B_raster_reprojection_and_recomputation",
+  "origin_x": 0.0,
+  "origin_y": 0.0,
+  "output": "C:\\Users\\Gysgh\\Documents\\Codex\\2026-08-10\\3\\outputs\\crop_recovered_project\\notebook_outputs\\03_direction\\full_run\\belle_v3\\features\\features_utm30_bilinear.npz",
+  "parcel_count": 1050,
+  "parcel_path": "C:\\Users\\Gysgh\\Documents\\Codex\\2026-08-10\\3\\outputs\\crop_recovered_project\\data\\lane_b_pilot\\prepared\\belle_ile_2017_l2a_parcels.gpkg",
+  "rasters": [
+    {
+      "bands": 10,
+      "path": "C:\\Users\\Gysgh\\Documents\\Codex\\2026-08-10\\3\\outputs\\crop_recovered_project\\data\\lane_b_v3\\source\\sentinel2_l2a_extended\\2017-04-02_S2_L2A_extended_cloudmasked.tif",
+      "source_crs": "EPSG:32630",
+      "source_nodata": 0.0,
+      "source_transform": [
+        10.0,
+        0.0,
+        480800.0,
+        0.0,
+        -10.0,
+        5247420.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "bands": 10,
+      "path": "C:\\Users\\Gysgh\\Documents\\Codex\\2026-08-10\\3\\outputs\\crop_recovered_project\\data\\lane_b_v3\\source\\sentinel2_l2a_extended\\2017-04-12_S2_L2A_extended_cloudmasked.tif",
+      "source_crs": "EPSG:32630",
+      "source_nodata": 0.0,
+      "source_transform": [
+        10.0,
+        0.0,
+        480800.0,
+        0.0,
+        -10.0,
+        5247420.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "bands": 10,
+      "path": "C:\\Users\\Gysgh\\Documents\\Codex\\2026-08-10\\3\\outputs\\crop_recovered_project\\data\\lane_b_v3\\source\\sentinel2_l2a_extended\\2017-04-22_S2_L2A_extended_cloudmasked.tif",
+      "source_crs": "EPSG:32630",
+      "source_nodata": 0.0,
+      "source_transform": [
+        10.0,
+        0.0,
+        480800.0,
+        0.0,
+        -10.0,
+        5247420.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "bands": 10,
+      "path": "C:\\Users\\Gysgh\\Documents\\Codex\\2026-08-10\\3\\outputs\\crop_recovered_project\\data\\lane_b_v3\\source\\sentinel2_l2a_extended\\2017-07-16_S2_L2A_extended_cloudmasked.tif",
+      "source_crs": "EPSG:32630",
+      "source_nodata": 0.0,
+      "source_transform": [
+        10.0,
+        0.0,
+        480800.0,
+        0.0,
+        -10.0,
+        5247420.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "bands": 10,
+      "path": "C:\\Users\\Gysgh\\Documents\\Codex\\2026-08-10\\3\\outputs\\crop_recovered_project\\data\\lane_b_v3\\source\\sentinel2_l2a_extended\\2017-08-05_S2_L2A_extended_cloudmasked.tif",
+      "source_crs": "EPSG:32630",
+      "source_nodata": 0.0,
+      "source_transform": [
+        10.0,
+        0.0,
+        480800.0,
+        0.0,
+        -10.0,
+        5247420.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "bands": 10,
+      "path": "C:\\Users\\Gysgh\\Documents\\Codex\\2026-08-10\\3\\outputs\\crop_recovered_project\\data\\lane_b_v3\\source\\sentinel2_l2a_extended\\2017-09-14_S2_L2A_extended_cloudmasked.tif",
+      "source_crs": "EPSG:32630",
+      "source_nodata": 0.0,
+      "source_transform": [
+        10.0,
+        0.0,
+        480800.0,
+        0.0,
+        -10.0,
+        5247420.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "bands": 10,
+      "path": "C:\\Users\\Gysgh\\Documents\\Codex\\2026-08-10\\3\\outputs\\crop_recovered_project\\data\\lane_b_v3\\source\\sentinel2_l2a_extended\\2017-10-04_S2_L2A_extended_cloudmasked.tif",
+      "source_crs": "EPSG:32630",
+      "source_nodata": 0.0,
+      "source_transform": [
+        10.0,
+        0.0,
+        480800.0,
+        0.0,
+        -10.0,
+        5247420.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "bands": 10,
+      "path": "C:\\Users\\Gysgh\\Documents\\Codex\\2026-08-10\\3\\outputs\\crop_recovered_project\\data\\lane_b_v3\\source\\sentinel2_l2a_extended\\2017-10-14_S2_L2A_extended_cloudmasked.tif",
+      "source_crs": "EPSG:32630",
+      "source_nodata": 0.0,
+      "source_transform": [
+        10.0,
+        0.0,
+        480800.0,
+        0.0,
+        -10.0,
+        5247420.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "bands": 10,
+      "path": "C:\\Users\\Gysgh\\Documents\\Codex\\2026-08-10\\3\\outputs\\crop_recovered_project\\data\\lane_b_v3\\source\\sentinel2_l2a_extended\\2017-11-08_S2_L2A_extended_cloudmasked.tif",
+      "source_crs": "EPSG:32630",
+      "source_nodata": 0.0,
+      "source_transform": [
+        10.0,
+        0.0,
+        480800.0,
+        0.0,
+        -10.0,
+        5247420.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "bands": 10,
+      "path": "C:\\Users\\Gysgh\\Documents\\Codex\\2026-08-10\\3\\outputs\\crop_recovered_project\\data\\lane_b_v3\\source\\sentinel2_l2a_extended\\2017-11-13_S2_L2A_extended_cloudmasked.tif",
+      "source_crs": "EPSG:32630",
+      "source_nodata": 0.0,
+      "source_transform": [
+        10.0,
+        0.0,
+        480800.0,
+        0.0,
+        -10.0,
+        5247420.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "bands": 10,
+      "path": "C:\\Users\\Gysgh\\Documents\\Codex\\2026-08-10\\3\\outputs\\crop_recovered_project\\data\\lane_b_v3\\source\\sentinel2_l2a_extended\\2017-11-28_S2_L2A_extended_cloudmasked.tif",
+      "source_crs": "EPSG:32630",
+      "source_nodata": 0.0,
+      "source_transform": [
+        10.0,
+        0.0,
+        480800.0,
+        0.0,
+        -10.0,
+        5247420.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "bands": 10,
+      "path": "C:\\Users\\Gysgh\\Documents\\Codex\\2026-08-10\\3\\outputs\\crop_recovered_project\\data\\lane_b_v3\\source\\sentinel2_l2a_extended\\2017-12-08_S2_L2A_extended_cloudmasked.tif",
+      "source_crs": "EPSG:32630",
+      "source_nodata": 0.0,
+      "source_transform": [
+        10.0,
+        0.0,
+        480800.0,
+        0.0,
+        -10.0,
+        5247420.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "resampling": "bilinear",
+  "resolution": 10.0,
+  "target_crs": "EPSG:32630",
+  "width": 1448
+}

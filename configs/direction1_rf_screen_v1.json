@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "screen_id": "direction1_fixed_oracle_random_forest_screen_v1",
+  "status": "frozen_before_execution",
+  "seed": 20260811,
+  "classification_stage": {
+    "path": "configs/direction1_classification_stage_v3.json",
+    "sha256": "b4fdcc52f00d34ce455ed071c051785732744a7b5e4a0daa3728431bcc159c80"
+  },
+  "model_matrix": {
+    "root": "notebook_outputs/01_direction/model_matrix",
+    "manifest_sha256": "2929d0b8821ba39766970301d41e6d3d8cdfa8bef268d53a9881e2ec95c9c18c",
+    "audit_sha256": "5965902fa3c2e4228725fce64a8d7d0dc037c22cd7b02230f392c95e456fd376",
+    "sample_index_sha256": "132b3f69f2d237455da9a10e785cade1cae8192294bd5a62392694e672b361e7"
+  },
+  "split_regimes": [
+    {"id": "official", "fold_column": "official_fold"},
+    {"id": "spatial_1000m", "fold_column": "spatial_fold_1000m"},
+    {"id": "spatial_5000m", "fold_column": "spatial_fold_5000m"}
+  ],
+  "grid_conditions": [
+    "native_reference",
+    "lambert93_roundtrip_nearest",
+    "lambert93_roundtrip_bilinear"
+  ],
+  "geometry_conditions": [
+    "oracle_reference_instances",
+    "empirical_rwanda_teacher",
+    "empirical_rwanda_single_date",
+    "empirical_rwanda_two_date"
+  ],
+  "views": {
+    "s2_only": {
+      "feature_channels": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "presence_sensors": [0]
+    },
+    "s1_only": {
+      "feature_channels": [10, 11, 12, 13, 14, 15],
+      "presence_sensors": [1, 2]
+    },
+    "s1_s2_input_fusion": {
+      "feature_channels": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "presence_sensors": [0, 1, 2]
+    }
+  },
+  "excluded_view": {
+    "id": "s1_s2_feature_fusion",
+    "reason": "A flat random forest has no separate temporal encoders; feature fusion is reserved for the primary neural model."
+  },
+  "training_policy": {
+    "geometry": "Train each fold on oracle_reference_instances only; evaluate the identical fitted forest on all four geometry conditions.",
+    "grid": "Fit a separate forest inside each frozen grid condition.",
+    "preprocessing": "No scaling or imputation: all features are finite and Random Forest is scale-invariant. Zero monthly values are paired with explicit sensor-presence flags.",
+    "area_feature": "Excluded from the screen to isolate geometry effects on spectral/radar aggregation.",
+    "selection": "No tuning and no selection on held-out folds; one hyperparameter set is frozen for every task."
+  },
+  "random_forest": {
+    "n_estimators": 96,
+    "criterion": "gini",
+    "max_depth": null,
+    "min_samples_leaf": 2,
+    "max_features": "sqrt",
+    "bootstrap": true,
+    "max_samples": 0.8,
+    "class_weight": "balanced_subsample",
+    "n_jobs": 1
+  },
+  "execution_note": "n_jobs=1 is frozen because the managed Windows workspace denies joblib worker-queue creation. Parallelism does not change the estimator definition or seeded tree ensemble.",
+  "metrics": [
+    "macro_f1",
+    "balanced_accuracy",
+    "per_class_f1",
+    "prediction_disagreement_vs_oracle"
+  ],
+  "expected_fit_tasks": 135,
+  "expected_oof_prediction_rows": 1408536
+}

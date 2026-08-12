@@ -1,0 +1,34 @@
+{
+  "version": "lane_b_external_locked_protocol_v1",
+  "study_id": "replace_with_region_year",
+  "source_manifest": "data/lane_b_external/source/sentinel2_l2a_extended/SOURCE_MANIFEST.json",
+  "parcels": "data/lane_b_external/prepared/replace_with_region_year_parcels.gpkg",
+  "id_column": "parcel_id",
+  "label_column": "class_id",
+  "feature_output_directory": "outputs/lane_b_external/extended_bands/features",
+  "evaluation_output_directory": "outputs/lane_b_external/extended_bands/spatial_cv",
+  "conditions": [
+    {"name": "utm30_nearest", "target_crs": "EPSG:32630", "resampling": "nearest"},
+    {"name": "utm30_bilinear", "target_crs": "EPSG:32630", "resampling": "bilinear"},
+    {"name": "lambert93_nearest", "target_crs": "EPSG:2154", "resampling": "nearest"},
+    {"name": "lambert93_bilinear", "target_crs": "EPSG:2154", "resampling": "bilinear"}
+  ],
+  "reference_condition": "utm30_nearest",
+  "comparisons": [
+    {"name": "native_kernel_control", "reference": "utm30_nearest", "alternative": "utm30_bilinear"},
+    {"name": "crs_effect_nearest", "reference": "utm30_nearest", "alternative": "lambert93_nearest"},
+    {"name": "crs_plus_kernel_effect", "reference": "utm30_nearest", "alternative": "lambert93_bilinear"},
+    {"name": "kernel_effect_lambert93", "reference": "lambert93_nearest", "alternative": "lambert93_bilinear"}
+  ],
+  "resolution_metres": 10,
+  "grid_origin": [0, 0],
+  "all_touched": false,
+  "reflectance_scale": 0.0001,
+  "split_registry_directory": "data/lane_b_external/split_registries",
+  "group_crs": "EPSG:2154",
+  "block_sizes_metres": [1000, 2000, 5000],
+  "seeds": [101, 203, 307, 409, 503],
+  "folds": 5,
+  "minimum_class_count": 10,
+  "trees": 250
+}

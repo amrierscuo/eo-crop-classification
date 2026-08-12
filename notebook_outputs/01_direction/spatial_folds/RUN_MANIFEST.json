@@ -1,0 +1,45 @@
+{
+  "manifest_version": 1,
+  "status": "completed",
+  "python": "3.12.13 | packaged by conda-forge | (main, Aug 11 2026, 10:18:27) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "inputs": [
+    {
+      "path": "configs/direction1_integrated_pastisr.json",
+      "bytes": 14991,
+      "sha256": "681f185111dd1b0689947ad117d86bb71912e7f70c036b5a48b3cc72cbc2bbd7"
+    },
+    {
+      "path": "notebook_outputs/01_direction/grid_block_registry/PATCH_GRID_BLOCK_REGISTRY.csv",
+      "bytes": 865377,
+      "sha256": "1b6b9212af1fa639f68e62fa4e7481699261cc147bd863e9aa305d028b5882af"
+    },
+    {
+      "path": "notebook_outputs/01_direction/grid_block_registry/GRID_BLOCK_REGISTRY_AUDIT.json",
+      "bytes": 2132,
+      "sha256": "a94cd4d7c1ab56591fdc9344699cd622ae281b3b80eea0363b4bb70b948a312e"
+    },
+    {
+      "path": "notebook_outputs/01_direction/full_geometry/FULL_INSTANCE_MATCHES.csv",
+      "bytes": 29310261,
+      "sha256": "1cfb9a3580b5231d25d5c184a8292e43931c4a8e3917b1fdf8623f3c89c241cf"
+    },
+    {
+      "path": "src/build_direction1_spatial_folds.py",
+      "bytes": 9288,
+      "sha256": "72cd6e06042301c94ae6e4f1fd07ba36453991c0734630bacdb3948f066f0898"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "notebook_outputs/01_direction/spatial_folds/SPATIAL_FOLD_REGISTRY.csv",
+      "bytes": 189098,
+      "sha256": "62e7c1a420fe3b949caf8529090a8a53b5322a13d1437c1b88c9b9be072bccc8"
+    },
+    {
+      "path": "notebook_outputs/01_direction/spatial_folds/SPATIAL_FOLD_AUDIT.json",
+      "bytes": 12221,
+      "sha256": "08088d6e2933b6640367d26ca8583e6fe0211d53e271227a76e88dfd5a497f1f"
+    }
+  ]
+}

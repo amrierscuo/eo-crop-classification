@@ -1,0 +1,480 @@
+% ==================== ELSEVIER OFFICIAL TEMPLATE (elsarticle) ====================
+\documentclass[final,5p]{elsarticle} % 5p = two-column layout for final version
+
+% ---------- Packages ----------
+\usepackage{newtxtext,newtxmath} % Times-like font for text and math (Elsevier style)
+\usepackage[utf8]{inputenc} % Allow UTF-8 characters in source
+\usepackage[T1]{fontenc} % Use T1 font encoding for better accented characters
+\usepackage[english]{babel} % English language hyphenation and typographic rules
+
+\usepackage{graphicx} % Include images
+\usepackage{booktabs,array,multirow} % Better tables (booktabs for rules, array for column formats, multirow for spanning rows)
+\let\Bbbk\relax % Prevent conflict with amssymb Bbbk definition
+\usepackage{amssymb,amsmath} % Math symbols and environments
+\usepackage{microtype} % Improves spacing and kerning in the final PDF
+\usepackage{xurl} % Allows line breaks in URLs
+\usepackage{caption} % Customize captions
+\usepackage{xcolor} % Color support
+\usepackage{siunitx} % Consistent formatting for numbers and units
+\usepackage{pdflscape} % Landscape pages in PDF
+\usepackage{float} % Improved control over figure/table placement
+
+% Hyperref (after most packages)
+\usepackage[colorlinks=true,linkcolor=cyan!60!black,citecolor=cyan!60!black,urlcolor=cyan!60!black]{hyperref} % Clickable links with custom colors
+
+% ---------- Journal ----------
+\journal{Computers and Electronics in Agriculture}
+
+% ---------- Bibliography style ----------
+\biboptions{numbers,sort&compress} % Numbered citations, compressed ranges (e.g., [1–3])
+
+% Avoid hyperref PDF-string issues with frontmatter commands
+\pdfstringdefDisableCommands{%
+  \def\corref#1{}% % Ignore \corref in PDF metadata
+  \def\cortext#1#2{}% % Ignore \cortext in PDF metadata
+  \def\\{}% % Ignore line breaks in metadata
+}
+
+% ==================== Document ====================
+
+\begin{document}
+
+% ---------- Formatter(watch footer) ----------
+\begin{frontmatter}
+
+\title{Beyond Coordinates: Geometry Reprojection and Spectral-Temporal Factors Shaping Transferability in Parcel-Level Crop Mapping} % Paper title
+
+\author[aff1]{First A. Author} % Replace with first author's full name
+\author[aff2]{Second B. Author} % Replace with second author's full name
+\author[aff1,aff2]{Third C. Author\corref{cor1}} % Replace with third author's full name; note: marked as corresponding author
+\cortext[cor1]{Corresponding author: author@email.com} % Replace with actual email of corresponding author
+
+\address[aff1]{Department of Computer Science, University X, City, Country} % Replace with first affiliation
+\address[aff2]{Institute of ---, University Y, City, Country} % Replace with second affiliation
+
+% ---------- Abstract ----------
+\begin{abstract}
+Transferability across years and regions is a central challenge for machine learning on satellite image time series in precision agriculture. We review domain shift in crop type mapping with an emphasis on spectral, temporal, and geometric factors, clarifying when coordinate reference systems (CRSs) and map projections can affect feature extraction. We use \textit{transferability} in a domain-generalisation sense: performance on unseen temporal or spatial targets without target labels. To isolate geometry, we design a synthetic \emph{geometry-only} experiment that translates parcel polygons from Belle-Île (France) to Sardinia while freezing each parcel’s Sentinel-2 time series. The resulting performance differences are negligible (generalisation gap $\Delta \approx 0$ \textsuperscript{\,[1]} ), indicating that spatial coordinates alone do not degrade accuracy. We then reproduce the BreizhCrops FRH04 leave-one-region-out benchmark at L1C level, obtaining LSTM scores close to published baselines, and observe a compact performance band across diverse architectures. Taken together, the results show that cross-region degradation is driven mainly by spectral–temporal variability and class distribution, whereas projection choice matters only when features are recomputed after reprojection and resampling. We conclude with a practical protocol for multi-CRS evaluation that fixes EPSG, grid origin, resolution, and resampling, and we outline reporting practices (for each class variance, uncertainty) to make CRS effects measurable and reproducible.
+\end{abstract}
+
+\begin{keyword}
+Precision agriculture \sep remote sensing \sep Sentinel-2 \sep crop mapping \sep transferability \sep domain generalisation \sep map projections \sep coordinate reference systems \sep reprojection
+\end{keyword}
+
+
+\end{frontmatter}
+
+% ========================== MAIN TEXT ==========================
+
+% ==================== Introduction ====================
+\section{Introduction}
+Machine learning applied to satellite image time series (SITS) is increasingly used in precision agriculture for crop-type mapping, crop health monitoring, and decision support \citep{zhang2021monitoring,jindo2021potential}. Yet, models trained in one region often generalise poorly elsewhere due to \emph{domain shift}. In agricultural remote sensing, such shifts arise from spectral differences (sensors/atmosphere), temporal phenology (climate, management calendars), and geometric factors linked to spatial representation and map projections \citep{breizhcrops2020isprs,oldoni2020lem}. While most works emphasise spectral–temporal variability, projection choices also change area, distance, and shape distortions, with repercussions on parcel masks, raster resampling, and feature computation \citep{snyder1987}.
+
+Recent public benchmarks have helped standardise cross-region evaluation and model comparison: \emph{BreizhCrops} for European parcels and \emph{LEM+} for tropical systems \citep{breizhcrops2020isprs,oldoni2020lem}, complemented by multi-year, multi-country resources such as \emph{Sen4AgriNet} that emphasise transfer across seasons and borders \citep{sykas2022sen4agrinet}. On the modelling side, time-series deep learners (e.g., TempCNN, InceptionTime, attention-based pixel-set encoders) are now strong SITS baselines \citep{pelletier2019tempcnn,fawaz2020inceptiontime,garnot2020pse}. To mitigate domain shift without extensive relabelling, the literature explores representation learning and domain adaptation from invariant features to adversarial alignment \citep{bengio2013representation,bendavid2010,ganin2016dann} yet practical transfer remains challenging, particularly when labels are scarce in the target \citep{cropmappingnolabels2023}.
+
+At the same time, operational case studies illustrate that robust SITS pipelines can already inform territorial management, e.g., mapping olive-grove abandonment with Sentinel-2 and machine learning and serving results via a web-GIS to stakeholders \citep{volpi2023detecting}. This operational perspective, together with broader reflections on interactive platforms for plant health and land management, has also been discussed in recent academic work \citep{aresu2024thesis}. Despite these advances, the isolated role of coordinate reference systems (CRSs) and projection families (cylindrical, conic, planar) is under-examined in crop mapping: if parcel-level features are \emph{recomputed} after reprojection, distortions and resampling may propagate to the learning signal; conversely, if features are held fixed and only coordinates change, accuracy should be largely unaffected \citep{snyder1987}.
+
+In this paper we: (i) clarify where CRS choices can affect SITS features; (ii) design a synthetic geometric test by translating parcel geometries from Belle-Île (UTM~30N) to Sardinia (UTM~32N)[Chosen target] while \emph{freezing} each parcel’s Sentinel-2 time series; (iii) reproduce the \emph{BreizhCrops} FRH04 leave-one-region-out results at L1C level to anchor findings to a known benchmark \citep{breizhcrops2020isprs}; and (iv) outline a multi-CRS evaluation protocol to test when projection choices affect feature recomputation, only when needed, aligning methodological rigour with operational needs \citep{volpi2023detecting,aresu2024thesis}.
+
+% ==================== Related Work ====================
+
+\section{Related work}
+Public benchmarks have standardized evaluation protocols for crop-type mapping under geographic transfer. In Europe, \emph{BreizhCrops} provides parcel-level Sentinel-2 time series with rigorous leave-one-region-out splits, while \emph{LEM+} offers harmonized monthly land-use labels for tropical agricultural systems \citep{breizhcrops2020isprs,oldoni2020lem}. More comprehensive multi-year resources like \emph{Sen4AgriNet} facilitate robustness testing across growing seasons and political borders through carefully curated label harmonization \citep{sykas2022sen4agrinet}.
+
+Modeling advances have established deep time-series architectures as strong SITS baselines. Temporal CNNs, Inception-style 1D CNNs \citep{fawaz2020inceptiontime,wang2017resnettsc}, and attention-based set encoders consistently achieve state-of-the-art performance on parcel reflectance sequences \citep{pelletier2019tempcnn,fawaz2020inceptiontime,garnot2020pse}. To address domain shift with limited target labels, research explores representation learning and adversarial domain adaptation \citep{bengio2013representation,bendavid2010,ganin2016dann}, though significant accuracy gaps persist in cross-region/year transfers \citep{cropmappingnolabels2023,sykas2022sen4agrinet}.
+
+Operationally, mature SITS pipelines now support decision-making through platforms like the olive-grove abandonment mapping system that delivers Sentinel-2/ML results via web-GIS to agricultural stakeholders \citep{volpi2023detecting}. This reflects broader trends in interactive remote-sensing applications for precision agriculture and land management \citep{aresu2024thesis}.
+
+While spectral and temporal shift sources are well-studied \citep{zhang2021monitoring,jindo2021potential}, cartographic factors remain under-explored. Map projection choices fundamentally trade off geometric properties: equal-area projections preserve surface measurements but distort shapes, conformal projections maintain local angles at the cost of area fidelity, and equidistant projections preserve distances only along specific axes or from central points \citep{snyder1987}. These trade-offs become relevant when reprojecting rasters and recomputing parcel features, as distortions propagate through resampling kernels. Conversely, when features remain fixed and only coordinates change, projection effects should be minimal. Our work tests this assumption through controlled experiments.
+
+% ==================== Datasets and CRSs ====================
+
+\section{Datasets and CRSs}
+We use BreizhCrops as our primary benchmark \citep{breizhcrops2020isprs}. The benchmark regions have distinct UTM zones: Belle-Île (France) falls in UTM~30N (EPSG:32630) while Sardinia (Italy) is in UTM~32N (EPSG:32632). All vector operations use projected CRSs (metres); geographic coordinates (EPSG:4326) are reserved for visualization only. Parcels are represented as polygons with associated Sentinel-2 time series.
+
+\paragraph{Time-series format and compositing}
+Each parcel is associated with a Sentinel-2 reflectance sequence computed from cloud-screened \textbf{L1C (TOA)} images. We process all 13 spectral bands (B1-B12 + B8A) with the following native resolutions: 
+\begin{itemize}
+  \item [\textbf{10\,m}] B2 (490\,nm), B3 (560\,nm), B4 (665\,nm), B8 (842\,nm)
+  \item [\textbf{20\,m}] B5 (705\,nm), B6 (740\,nm), B7 (783\,nm), B8a (865\,nm), B11 (1610\,nm), B12 (2190\,nm)
+  \item [\textbf{60\,m}] B1 (443\,nm), B9 (940\,nm), B10 (1375\,nm)
+\end{itemize}
+
+All bands are bilinearly resampled to 10m resolution. Per-date parcel means yield a tensor of shape $T \times 13$ (time steps $\times$ bands). Missing dates are handled via masking or linear interpolation. For cross-region comparability, we primarily use monthly median composites \citep{sykas2022sen4agrinet}, balancing coverage and noise suppression. This representation is compatible with standard SITS classifiers (TempCNN, InceptionTime, attention encoders) \citep{pelletier2019tempcnn,fawaz2020inceptiontime,garnot2020pse}. \textbf{All experiments use L1C (TOA)}.
+
+\paragraph{Synthetic geometric translation}
+To isolate geometric effects from spectral–temporal factors, we design a \emph{coordinate translation experiment} (Fig.~\ref{fig:reproj_translation}). First, Belle-Île parcel geometries are reprojected from EPSG:32630 to EPSG:32632 using PROJ's coordinate operation pipeline. In the common CRS, we compute two area-weighted centroids: $c_{\text{src}}$ for the unioned Belle-Île parcels in EPSG:32632 and $c_{\text{tgt}}$ for the Sardinia AOI polygon in EPSG:32632. The translation vector is then defined as $\mathbf{t} = c_{\text{tgt}} - c_{\text{src}}$\textsuperscript{\,[2]} (Euclidean offset in the EPSG:32632 plane) and applied rigidly to all parcel vertices, $G_m' = \{(x_k + t_x, y_k + t_y)\}$\textsuperscript{\,[3]}. We finally verify that the translated union centroid matches $c_{\text{tgt}}$ within a numerical tolerance of $<10^{-6}$\,m\textsuperscript{\,[4]}. This construction preserves angular relationships and relative distances, applies no affine transformation beyond translation, copies the original time series verbatim to the new locations, and ensures CRS consistency by performing all operations in the EPSG:32632 metric plane. By design, any performance differences between the source and translated datasets can only arise from coordinate-dependent mechanisms (which our models do not use) rather than from projection artifacts.
+
+
+
+\begin{figure}[t]
+  \centering
+  {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.35pt}%
+  \fcolorbox{black!80}{white}{\includegraphics[width=\columnwidth]{img/Reproj_ile_Sardinia.png}}}
+    \caption{Rigid translation of Belle-Île parcels (UTM30N) to Sardinia (UTM32N) in common metric plane. (A) Original configuration; (B) Parcels reprojected to EPSG:32632; (C) Translation vector $\mathbf{t}$ applied; (D) Final placement with centroid alignment. Time-series features remain unchanged throughout.}
+  \label{fig:reproj_translation}
+\end{figure}
+
+% ==================== Methods ====================
+
+\section{Methods}
+Figure~\ref{fig:workflow_crs} summarises the end-to-end pipeline used in this study: starting from dataset intake (BreizhCrops/LEM+, parcels with Sentinel-2 L1C time series), we \emph{inspect the geometry CRS} (Geographic/EPSG:4326 vs Projected WGS84, e.g., UTM 30N/32N) and recall the main projection categories \\ (Transverse Mercator/UTM, conic LCC/Albers, azimuthal equal-area/equidistant). The workflow then branches into: (i) a \emph{synthetic geometric translation} where parcel time series are kept fixed (no resampling), and (ii) a \emph{projection-sensitive path} where rasters are reprojected and parcel means recomputed. Both paths in convergence to a common evaluation protocol and metrics.
+
+\begin{figure*}[t]
+  \centering
+  {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.34pt}%
+  \fcolorbox{black!80}{white}{\includegraphics[width=\textwidth]{img/Res.png}}}
+  \caption{Workflow used in the paper. Left: CRS inspection and selection of a regional projected CRS (WGS84, e.g., UTM 30N/32N). Centre: overview of projection categories (Transverse Mercator/UTM, Lambert Conformal Conic/Albers, azimuthal equal area/equidistant) and the tiling thought experiment (L\textsubscript{min} vs L\textsubscript{max}). Bottom: two branches: geometry only (features frozen) and projection-sensitive (features recomputed), leading to evaluation and conclusions.}
+  \label{fig:workflow_crs}
+\end{figure*}
+
+\subsection{Synthetic geometric translation}
+We translate each Belle-Île polygon so it falls within Sardinia’s bounding box in projected coordinates and re-express it in UTM~32N. Time series per parcel are left untouched: coordinates are transformed/translated, but no raster is reprojected and no feature is recomputed. This tests the null hypothesis that coordinates alone do not alter performance.
+
+\subsection{Evaluation protocol}
+We consider three scenarios: (i) \textbf{In-domain} (train/test on Belle-Île), (ii) \textbf{Zero-shot} (train on Belle-Île, test on the translated copies in Sardinia), (iii) \textbf{Fine-tune} (train/test on the translated set). Train/test are disjoint at parcel ID level to avoid leakage.
+
+\subsection{Models and metrics}
+We use the official BreizhCrops implementations \citep{breizhcrops2020isprs}. A Random Forest baseline is included \citep{breiman2001random}, and we contextualise results by reproducing FRH04 (L1C) with several temporal models (e.g., TempCNN \citep{pelletier2019tempcnn}, InceptionTime \citep{fawaz2020inceptiontime}; other architectures as referenced in the benchmark). Metrics: Overall Accuracy, \textit{Macro} Accuracy, \emph{weighted} F1, and Cohen’s $\kappa$.
+
+\subsection{A domain-generalisation view}
+We adopt a domain-generalisation perspective: train on diverse \emph{source} seasons/areas to generalise to unseen \emph{target} years/regions without target labels. In line with multi-season Sentinel-2 studies, we (i) prioritise training on multiple years to capture interannual variability, and (ii) evaluate both temporal and spatial transfer \citep{sykas2022sen4agrinet,breizhcrops2020isprs}. Practically, this leads to a two-step scheme: \textbf{(1)} identify an \emph{optimal spatial domain} where crop distributions and management are well represented; \textbf{(2)} apply \emph{interannual training} on that domain before transferring to new years or neighbouring regions.
+
+\subsection{Transferability metrics we consider}
+Alongside Overall Accuracy, \emph{weighted} F1 and $\kappa$, we define the \emph{generalisation gap} $\Delta$ (source in-domain vs.\ target). Class-wise $\Delta$ and early-season performance curves are standard diagnostics; in this paper we focus on overall metrics and provide hooks in the codebase to compute for each class $\Delta$ and early-season curves in future extensions.
+
+\subsection{Link to projection-sensitive experiments}
+Where features are recomputed after reprojection (our \emph{projection-sensitive} branch), we evaluate transferability under representative projection categories (Transverse Mercator, conic equal-area, azimuthal equidistant) using identical resampling and fixed EPSG codes. This isolates genuine projection-induced feature changes from the spectral–temporal domain shift, yielding a complete picture of when CRS choices matter for model transfer. The empirical outcome of the geometry-only branch is reported in Section~\ref{sec:results}.
+
+\subsection{Implementation details (LSTM reproduction)}
+\label{sec:impl_lstm}
+
+\noindent\textbf{Split} \quad 
+We follow the official BreizhCrops spatial split \citep{breizhcrops2020isprs}: train on FRH01+FRH02, validate on FRH03, and evaluate on FRH04. The FRH04 test subset, as provided in the public release, contains 158{,}522 parcels, with 122{,}614 L1C (TOA) time series and 122{,}708 L2A (surface reflectance) series. All experiments in this paper use L1C.
+
+\medskip
+\noindent\textbf{LSTM hyperparameters (from our runs)} \quad 
+The models were configured as follows (all other settings follow the official BreizhCrops implementation \citep{breizhcrops2020isprs}):
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\textit{input-dim}         & $13$ (L1C bands) \\
+\textit{num-classes}       & $9$ \\
+\textit{hidden-dims}       & $128$ \\
+\textit{num-layers}        & $4$ \\
+\textit{bidirectional}     & True \\
+\textit{layer normalization} & True \\
+\textit{dropout}           & $0.5713$ \\
+\textit{learning rate}     & $0.01$ \\
+\textit{weight decay}      & $10^{-6}$ \\
+\textit{batch size}        & $256$ \\
+\end{tabular}
+\end{center}
+
+\medskip
+\noindent\textbf{Random seeds} \quad 
+The benchmark does not report or fix random seeds; likewise, we did not record seeds for our runs. Repeating the training with different initialisations yielded variations within 1–2 percentage points on summary metrics, in line with expected variability on FRH04 \citep{breizhcrops2020isprs}.
+
+\medskip
+\noindent\textbf{Why \textsc{cpu}} \quad 
+To check portability, we reproduced results on multiple CPU-only machines. With a batch size of $256$, we observed per-epoch training times typically in the \mbox{$\sim$30–60\,min} range and evaluation in \mbox{$\sim$10–20\,min}, depending on CPU model, disk speed (I/O), and dataloader parallelism. End-to-end wall-clock time for the first five epochs was \mbox{$\sim$6–8\,h} on average, with occasional runs exceeding 8\,h on lower-core systems or under heavy I/O contention. Using CPU does not affect the validity of the comparison; the resulting metrics remain within the expected FRH04 performance band.
+
+% ==================== Results ====================
+
+\section{Results}\label{sec:results}
+
+\noindent\textbf{Transferability framing.}
+Following \citep{cropmappingnolabels2023}, we use \emph{transferability} to denote performance on unseen \emph{temporal} (cross-year) or \emph{spatial} (cross-region) targets without target labels. We operationalise it with (i) a zero-shot spatial test via \emph{geometry-only} translation (Belle-Île$\rightarrow$Sardinia; $\Delta\!\approx\!0$\textsuperscript{\,[5 = 1]}, identical inputs lead to identical metrics to rounding) and (ii) the FRH04 leave-one-region-out protocol at \textbf{L1C (TOA)} level. Metrics reported are Overall Accuracy (OA), \emph{weighted} F1, Cohen’s $\kappa$, and Macro Accuracy.\vspace{0.2cm}\hrule \vspace{0.2cm}
+
+\textit{ 
+\small A formal definition of $\Delta$ and the derivation of the lower bound are provided in \hyperref[app:invariance-proof]{Appendix~A}. }
+\vspace{0.2cm}\hrule \vspace{0.2cm}
+
+\subsection{Cross-region benchmark on BreizhCrops (FRH04, L1C)}
+Table~\ref{tab:ours_frh04_l1c} reports representative \emph{single-run} scores for a portfolio of architectures. All figures fall within the known FRH04 transfer band and track the official benchmark trends \citep{breizhcrops2020isprs}. To quantify how our exact training aligns with the benchmark, we summarise our LSTM run over epochs 1--5 (batch 256, CPU) against the FRH04/L1C paper values in a compact mean$\pm$std table (Table~\ref{tab:lstm_ours_summary}). 
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & Overall acc. & F1 (weighted) & Cohen's $\kappa$ & Macro acc. \\
+\midrule
+Random Forest     & 0.76 & 0.74 & 0.68 & 0.52 \\
+TempCNN           & 0.78 & 0.77 & 0.72 & 0.55 \\
+MS-ResNet         & 0.77 & 0.75 & 0.69 & 0.50 \\
+InceptionTime     & 0.78 & 0.77 & 0.72 & 0.56 \\
+OmniScaleCNN      & 0.76 & 0.73 & 0.69 & 0.52 \\
+LSTM              & \textbf{0.79} & \textbf{0.78} & \textbf{0.73} & 0.56 \\
+StarRNN           & 0.78 & 0.76 & 0.71 & 0.57 \\
+Transformer       & \textbf{0.79} & \textbf{0.78} & \textbf{0.73} & \textbf{0.58} \\
+\bottomrule
+\end{tabular}
+\caption{FRH04 (test) with L1C/TOA, leave-one-region-out (\emph{single runs}). Metrics: Overall Accuracy, \emph{weighted} F1, Cohen’s $\kappa$, Macro Accuracy. Architectural references: TempCNN \citep{pelletier2019tempcnn}, InceptionTime \citep{fawaz2020inceptiontime}, OmniScaleCNN \citep{breizhcrops2020isprs}, StarRNN (\emph{STAckable Recurrent} cells) \citep{breizhcrops2020isprs}, Transformer for SITS \citep{breizhcrops2020isprs,vaswani2017attention}. (The latter three follow the official BreizhCrops implementations.)}
+\label{tab:ours_frh04_l1c}
+\end{table}
+
+\noindent\textit{Model notes and uncertainty.} StarRNN denotes the \emph{STAckable Recurrent} cell RNN (fewer parameters than LSTM/GRU; designed for deep stacks). OmniScaleCNN and the SITS Transformer follow the implementations referenced in the BreizhCrops benchmark. The scores in Table~\ref{tab:ours_frh04_l1c} are \emph{single-run} figures; our separate LSTM summary (Table~\ref{tab:lstm_ours_summary}) provides a coarse variability proxy by reporting mean$\pm$std across epochs of one training. This is weaker than averaging over multiple independent restarts, but sufficient to show alignment with the benchmark; repeated restarts in our setup stayed within the same narrow performance band.
+
+
+\paragraph{Metric definitions}
+If we let $n_{ij}$ denote the number of samples whose true class is $i$ and whose predicted class is $j$, with $N = \sum_{i,j} n_{ij}$, $N_i = \sum_j n_{ij}$, and $\hat{N}_j = \sum_i n_{ij}$, so:
+
+\[
+\text{OA}=\frac{1}{N}\sum_i n_{ii}\ \textsuperscript{[5]}\qquad
+\text{MacroAcc}=\frac{1}{C}\sum_{i=1}^C \frac{n_{ii}}{N_i}\ \textsuperscript{[6]}
+\]
+
+For each class $F1_i=\frac{2\,P_iR_i}{P_i+R_i}$\textsuperscript{[7]} with $P_i=\frac{n_{ii}}{\hat N_i}$\textsuperscript{[8]} and $R_i=\frac{n_{ii}}{N_i}$\textsuperscript{[9]}, and the \emph{weighted} F1 is $\sum_i \frac{N_i}{N}F1_i$\textsuperscript{[10]}. Cohen’s $\kappa=\frac{p_o-p_e}{1-p_e}$\textsuperscript{[11]} where $p_o=\text{OA}$\textsuperscript{[12]} and $p_e=\sum_i\frac{N_i}{N}\frac{\hat N_i}{N}$\textsuperscript{[13]}. For comparisons to the benchmark we report the absolute gap $\Delta = m_{\text{ours}}-m_{\text{bench}}$\textsuperscript{[14]} and, when useful, the relative gap $\Delta/m_{\text{bench}}$\textsuperscript{[15]}.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{ }lccc@{ }}
+\toprule
+ & \textbf{Our LSTM} & \textbf{BreizhCrops} & \textbf{gap} \\
+\midrule
+Overall acc. & $0.772 \pm 0.0045$ [0.77, 0.78] & 0.80 & $-3.5\%$ \\
+F1 (weight)    & $0.750 \pm 0.0141$ [0.73, 0.77] & 0.79 & $-5.1\%$ \\
+Cohen's $\kappa$ & $0.696 \pm 0.0055$ [0.69, 0.70] & 0.74 & $-6.0\%$ \\
+\bottomrule
+\end{tabular}
+\caption{FRH04 test results on Sentinel-2 \textbf{L1C}. 
+Comparison between our \textbf{LSTM} reproduction and the official 
+BreizhCrops benchmark \citep[(their)Tab.~2, L1C/FRH04 row]{breizhcrops2020isprs}. 
+Reported differences are \(\Delta = \text{ours} - \text{benchmark}\), with relative gaps computed 
+w.r.t.\ the BreizhCrops values.}
+\label{tab:lstm_ours_summary}
+
+\end{table}
+
+\paragraph{Takeaway}
+Across FRH04 at L1C, all architectures occupy a compact, reproducible performance band consistent with the official benchmark \citep{breizhcrops2020isprs}. Together with the geometry-only ablation ($\Delta\!\approx\!0$), this supports the conclusion that cross-region degradation is driven mainly by spectral–temporal variability and class distribution rather than by spatial coordinates or CRS representation, unless features are recomputed after reprojection/resampling.
+
+% ==================== Discussion ====================
+
+\section{Discussion}
+
+We first clarify terminology that is often conflated. By \emph{geometry-only translation/reprojection} we mean changing parcel coordinates between CRSs (for example UTM~30N to UTM~32N) while keeping per-parcel features fixed, hence no raster reprojection or resampling. By \emph{projection-sensitive recomputation} we mean reprojecting rasters and recomputing parcel statistics, which can alter the learning signal. \emph{Transferability} refers to performance on unseen temporal or spatial targets without target labels, evaluated in absolute terms and via the generalisation gap $\Delta$ in a domain generalisation setting \citep{cropmappingnolabels2023}. Our experiments yield $\Delta \approx 0$ in the geometry-only case and reproduce cross-region results close to published baselines, indicating that coordinates alone are not the driver \citep{breizhcrops2020isprs}, The mathematical proof of invariance and the related stability bounds are detailed in \hyperref[app:invariance-proof]{Appendix~A}.
+
+When do projections matter in practice? Effects become visible once features are recomputed. This happens when statistics depend on area or shape, when distance or buffer based features are involved, when rasterisation and pixel to parcel overlaps are sensitive to grid alignment and the resampling kernel, and when mosaics span large extents or multiple UTM zones where scale and angular distortions accumulate \citep{snyder1987}. Equal-area projections stabilise area-weighted summaries, conformal projections preserve local angles that influence gradient and texture operators, and equidistant projections stabilise distances. The appropriate family depends on latitude, footprint, and the target statistic.
+
+Several pipeline choices modulate sensitivity to the CRS more than the CRS choice itself. The resampling kernel trades bias for smoothing; for parcel means, bilinear often reduces aliasing but softens boundaries. Fixing the target grid origin and resolution avoids run-to-run drift in large tiled areas. Keeping cloud masking and temporal compositing in the native sensor grid, and reprojecting only the composites, usually yields more stable features. Finally, using area-weighted vector to raster intersection reduces edge artefacts compared with hard clipping.
+
+The validity of our zero-shot synthetic translation follows from disjoint parcel IDs and intentionally identical features across domains, which isolates geometry from spectral and temporal variability. For projection-sensitive studies we recommend fixed seeds with repeated runs, consistent datums, explicit EPSG codes, a stable grid origin and resolution, and double-precision I/O for vectors and rasters. Benchmark protocols such as leave-one-region-out further reduce sampling bias and facilitate comparison \citep{breizhcrops2020isprs}.
+
+Transferability also varies by class. Consistent with prior work, classes like rapeseed, grasslands, and sugar beet tend to be more stable across years and regions, whereas maize, sunflower, and soybean show larger variability due to management and climate differences \citep{cropmappingnolabels2023}. Reporting class-wise $\Delta$ and uncertainty across seeds makes failure modes explicit and guides targeted data augmentation.
+
+Model choice matters less for the geometry-only ablation, since the decision boundary sees exactly the same inputs. Nevertheless, assessing multiple families such as QDA, SVM, and neural networks and reporting confidence intervals strengthens conclusions about transferability. In operational settings, simple decision-level ensembles can provide parcel-level agreement or confidence maps that are useful for quality control.
+
+From an applied perspective, a practical rule is as follows. For parcel means computed over moderate extents within a single UTM zone, keep UTM and prioritise multi-year training, robust compositing, and uncertainty estimation. For area-weighted landscape metrics or continent-scale mosaics, prefer equal-area projections. For distance or buffer analyses, prefer equidistant projections centred on the area of interest. For multi-zone mosaics, define a common equal-area grid and reproject once after compositing. In all cases, document CRS, grid specification, and resampling alongside model hyperparameters \citep{snyder1987}.
+
+Finally, we advocate a community multi-CRS benchmark that defines per-region triads of CRSs (local Transverse Mercator or UTM, a continental equal-area such as LAEA or Albers, and an azimuthal equidistant centred on the area of interest), fixes resampling method and grid specification, recomputes parcel features under each CRS with identical preprocessing, and publishes geometry, target grid, and derived features. Such a protocol would separate projection from resampling effects and make conclusions comparable across studies \citep{oldoni2020lem,breizhcrops2020isprs,sykas2022sen4agrinet}.
+
+\subsection{Future Work:} While our study focused on parcel-level classification, extending the synthetic geometry test to segmentation tasks could quantify resampling sensitivity in edge-aware models and offer deeper insight into transferability across spatial contexts. Testing diverse projection families such as Albers Equal-Area and Lambert Conformal would generalize findings beyond UTM and reveal how different geometric distortions affect model transfer. Multi-year analyses should aim to disentangle climate-driven spectral shifts from purely temporal transfer effects. Crucially, we propose a federated benchmark with three fixed CRSs per region, including UTM for local consistency, a continental equal-area projection such as LAEA, and a task-specific azimuthal projection. The intent is to establish a possible standardization for the evaluation of geometric robustness and transferability across classification and segmentation workflows while carefully controlling spectral temporal confounders in future geometric tests, also paying attention for ranking and classification of parcels or regions where time series information is combined with geometric characteristics.
+
+% ==================== Conclusions ====================
+
+\section{Conclusions}
+We isolated the geometric component of geospatial domain shift and showed that a \emph{geometry only} translation (Belle-Île $\rightarrow$ Sardinia with frozen parcel time series) leaves overall accuracy, weighted F1 and kappa essentially unchanged ($\Delta\!\approx\!0$). In our framing, \emph{transferability} denotes performance on unseen spatial or temporal targets without target labels. Under this definition, our results indicate that map projection choice affects crop type classification only insofar as it modifies feature extraction (via reprojection and resampling). Dominant drivers of cross region degradation remain spectral and temporal variability and class distribution. Our reproduction of the BreizhCrops FRH04 L1C setup closely tracks the published baseline, supporting the reproducibility of our pipeline (see github mentioned in \citep{breizhcrops2020isprs}).
+
+\noindent\textbf{Implications.}
+For parcel mean SITS features computed over moderate extents within a single UTM zone, CRS choice is rarely the main bottleneck. Priority should go to multi year training, robust compositing and uncertainty estimation, which are key levers for transferability, while projection selection becomes critical when area preserving, angle preserving or distance preserving properties are required, or whenever features are recomputed after reprojection. In those cases, the projection family should match the target statistic (equal area, conformal, equidistant) and CRS and resampling decisions should be documented alongside model hyperparameters \citep{snyder1987}.
+
+\noindent\textbf{Limitations and next steps.}
+Our synthetic experiment is a deliberate lower bound (features held fixed, single source to target pair, RF baseline for the ablation). A stronger evaluation should recompute features under representative CRSs with fixed EPSG codes, consistent datums, identical resampling and grid origin, and should report uncertainty across seeds. Extending the analysis to multi model portfolios and multi year settings, following domain generalisation practice, will better characterise transferability across seasons and regions \citep{oldoni2020lem,breizhcrops2020isprs}. We therefore advocate a multi-CRS benchmark to quantify genuine projection effects and to guide robust transfer learning in agricultural remote sensing.
+
+% ==================== Appendix A ====================
+
+\section*{Appendix A. Geometry of distortion and the $\Delta=0$ lower bound}
+\label{app:invariance-proof}
+
+\subsection*{A.1 Definition of $\Delta$ and explicit assumptions}
+
+We measure the generalisation gap as:
+\begin{align}
+\Delta \triangleq\ 
+& M\!\left(\left\{ f_\theta(X_m, G_m) \right\}_{m \in \mathcal{D}_{\mathrm{src}}},\ \mathbf{y}\right)\nonumber\\
+&- M\!\left(\left\{ f_\theta\!\big(X_m, \Phi(G_m)\big) \right\}_{m \in \mathcal{D}_{\mathrm{tr}}},\ \mathbf{y}\right),
+\label{eq:delta-def}\textsuperscript{\,[16]}
+\end{align}
+where:
+\begin{itemize}
+\item $\mathcal{D}_{\mathrm{src}}$ is the \emph{source} dataset (Belle-Île);
+\item $\mathcal{D}_{\mathrm{tr}}$ is the \emph{transformed} dataset (translated to Sardinia);
+\item $M(\cdot,\cdot)$ is a performance metric (OA, weighted F1, Cohen’s $\kappa$, etc.);
+\item $\Phi$ is a transformation that changes only coordinates (e.g., CRS change, rigid translation). 
+In the main text, the geometry-only translation is denoted by $G_m'$, which is the special case $\Phi(G_m)$ corresponding to a rigid shift without any raster reprojection.
+\end{itemize}
+
+The invariance identity
+\[
+f_\theta(X_m, G_m) = f_\theta\!\big(X_m, \Phi(G_m)\big)\quad \forall m \textsuperscript{\,[17]}
+\]
+holds under the following \emph{explicit assumptions} \citep{vapnik1998}:
+\begin{enumerate}
+\item \textbf{Geometry-independence:} $f_\theta$ does not use any geometry-based input (no coordinates, distances, angles).
+\item \textbf{Determinism at inference:} $f_\theta$ is \underline{deterministic} at test-time (no dropout, no stochastic sampling).
+\end{enumerate}
+
+\subsection*{A.2 $\Delta=0$ in the geometry-only setup}
+
+In our geometry-only experiment, features $X_m \in \mathbb{R}^{T\times B}$ are precomputed and held fixed; $\Phi$ changes $G_m$ but not $X_m$. Under the assumptions above,
+\[
+f_\theta(X_m, G_m) = f_\theta\!\big(X_m, \Phi(G_m)\big)\quad\Rightarrow\quad
+\Delta=0\ \textsuperscript{\,[18]},
+\]
+i.e., all metrics remain identical (up to rounding). This is a \emph{strict invariance case}.
+
+\subsection*{A.3 Lower bound property and stability bound}
+
+Let $\mathcal{P}_0$ be a pipeline that changes coordinates without recomputing features, and $\mathcal{P}_1$ a pipeline that resamples rasters on a target grid $G$ with kernel $\kappa$ and/or computes geometry-based features. Define:
+\[
+\Delta_{\mathcal{P}}(\Phi) \triangleq M_{\mathcal{P}}(\mathrm{src}) - M_{\mathcal{P}}(\mathrm{tr\ via}\ \Phi)\ \textsuperscript{\,[19]}.
+\]
+Then:
+\[
+\Delta_{\mathcal{P}_0}(\Phi) = 0 \quad\text{(geometry-only invariance)},\qquad \Delta_{\mathcal{P}_1}(\Phi) \ge 0\ \textsuperscript{\,[20]}.
+\]
+
+Under Lipschitz assumptions, we obtain an explicit upper bound. Let:
+\[
+Z_m(G,\kappa) \equiv A\!\big(R_{G,\kappa}(I),\,\Omega_m\big)\ \textsuperscript{\,[21]},
+\]
+where $R_{G,\kappa}$ is the resampling operator onto grid $G$ (defined by CRS, origin, resolution, orientation) \citep{pebesma2005}, and $A$ is the parcel-level aggregator. If $A$ and $R$ are Lipschitz with constants $L_A$ and $L_R$, and $f_\theta$ is $L_f$-Lipschitz w.r.t.\ its input features, then:
+\begin{align}
+\| Z_m(G_1,\kappa) - Z_m(G_2,\kappa) \| 
+&\le L_R \,\| R_{G_1}(I) - R_{G_2}(I) \|\nonumber\\
+&\le L_R \cdot \mathrm{Lip}(R)\cdot \|G_1 - G_2\|_F, \nonumber\\
+\Rightarrow\quad 
+\| f_\theta(Z^{(1)}) - f_\theta(Z^{(2)}) \| 
+&\le L_f L_A L_R \, \|G_1 - G_2\|_F\ \textsuperscript{\,[22]}. 
+\label{eq:stability-bound}
+\end{align}
+Grid mismatch is quantified as \citep{goodchild2012}:
+\[
+\|G_1 - G_2\|_F \triangleq \sup_{(\alpha,\lambda)\in\mathcal{A}} 
+\big\| J_{G_1}(\alpha,\lambda) - J_{G_2}(\alpha,\lambda) \big\|_F\ \textsuperscript{\,[23]},
+\]
+with $J_{G}(\alpha,\lambda)$ the Jacobian mapping from geographic to planar coordinates over the analysis area $\mathcal{A}$, and $\|\cdot\|_F$ the Frobenius norm.
+
+Thus:
+\[
+|\Delta_{\mathcal{P}_1}(\Phi)| \ \le\ C \cdot \|J_\Phi - I\|_F,
+\qquad C \equiv L_f L_A L_R\ \textsuperscript{\,[24]},
+\]
+where $J_\Phi$ is the local Jacobian of the coordinate transform and $I$ the identity. Therefore, $\mathcal{P}_0$ attains $\Delta=0$ and is a \emph{lower bound}; any recomputation can only increase $\Delta$ proportionally to the distortion norm.
+
+\subsection*{A.4 Spherical cell area and local scales}
+
+Let $(\alpha,\lambda)$ be latitude/longitude in radians, $\Delta\alpha=\alpha_2-\alpha_1$, $\Delta\lambda=\lambda_2-\lambda_1$, Earth radius $R=6{,}371{,}008.8\ \mathrm{m}$.
+
+\paragraph{Exact spherical area \citep{snyder1993}:}
+\[
+A_{\mathrm{sph}}(\alpha_1,\alpha_2,\Delta\lambda) 
+= R^2 \,\Delta\lambda \,\big(\sin \alpha_2 - \sin \alpha_1\big)\ \textsuperscript{\,[25]}.
+\]
+
+\paragraph{Local approximation (second order):}
+\[
+A_{\mathrm{sph}} \approx R^2\,\Delta\lambda \left[ \Delta\alpha \cos \alpha - \frac{1}{2}\,(\Delta\alpha)^2 \sin \alpha \right] + \mathcal{O}\!\big((\Delta\alpha)^3\big)\ \textsuperscript{\,[26]}.
+\]
+For $\Delta\alpha=0.1^\circ$ the second-order term is negligible, but noted for completeness.
+
+\paragraph{Local linear scales (Tissot metric elements):}
+\[
+\ell_E(\alpha) = R \cos \alpha \,\Delta\lambda \quad (\mathrm{E\text{--}W}), 
+\qquad
+\ell_N = R\,\Delta\alpha \quad (\mathrm{N\text{--}S})\ \textsuperscript{\,[27]}.
+\]
+
+\subsection*{A.5 Worked example: Equator vs Greenland}
+
+Set $\Delta\alpha=\Delta\lambda=0.1^\circ=1.7453\times 10^{-3}\ \mathrm{rad}$.
+
+\textbf{Equator ($\alpha=0^\circ$):} $\cos \alpha=1$.
+\[
+A_0 \approx 1.236\times 10^8\ \mathrm{m}^2 \ (\approx 123.6\ \mathrm{km}^2)\ \textsuperscript{\,[28]}.
+\]
+
+\textbf{High latitude ($\alpha=75^\circ$):} $\cos 75^\circ \approx 0.258819$.
+\[
+A_{75} \approx A_0 \times 0.258819 \approx 32.0\ \mathrm{km}^2\ \textsuperscript{\,[29]}.
+\]
+Hence \(A_{75}/A_0 \approx \cos 75^\circ\ \textsuperscript{\,[30]}\).
+
+\subsection*{A.6 Projection distortions via Tissot’s indicatrix \citep{snyder1993}}
+
+Let \(F:(\alpha,\lambda)\mapsto(x,y)\) be a smooth projection with Jacobian \(DF\).  
+The local linear distortion is captured by the singular values \(\sigma_1,\sigma_2\) and area factor \(K=\sigma_1\sigma_2=\det DF\).
+
+\paragraph{Mercator (normal aspect, conformal).} 
+On a sphere: $k(\alpha)=\sec \alpha$, so 
+\[
+\sigma_1=\sigma_2=\sec \alpha,\qquad K(\alpha)=\sec^2 \alpha\ \textsuperscript{\,[31]}.
+\]
+On an ellipsoid: 
+\[
+k(\alpha)=\frac{\sec \alpha}{\sqrt{1-e^2\sin^2 \alpha}},\quad K=k^2\ \textsuperscript{\,[32]}.
+\]
+
+\[
+k_{\mathrm{TM}}(\alpha,\lambda) \approx 
+k_0\,\frac{1}{\sqrt{1-e^2\sin^2\alpha}}
+\left[ 1 + \frac{1}{2}(\lambda-\lambda_0)^2 \cos^2\alpha + \ldots \right]^{\text{\,[33]}}
+\]
+thus $K_{\mathrm{TM}}\approx k_{\mathrm{TM}}^2$\textsuperscript{\,[34]}.
+
+\subsection*{A.7 Example in projected space}
+
+For the $0.1^\circ\times 0.1^\circ$ cell at $\alpha=75^\circ$:
+\begin{itemize}
+\item Geographic: $A_{\mathrm{sph}}\approx 32.0\ \mathrm{km}^2$\textsuperscript{\,[35]}.
+\item UTM near central meridian: $K\approx 0.9992\Rightarrow 31.97\ \mathrm{km}^2$\textsuperscript{\,[36]}.
+\item Polar Stereographic: $K\approx 1.071\Rightarrow 34.28\ \mathrm{km}^2$ ($+7\%$)\textsuperscript{\,[37]}.
+\end{itemize}
+
+\subsection*{A.8 Edge mixing and link to bound}
+
+Let $\bar z_m(G)$ be a parcel mean over $\Omega_m$ after resampling onto grid $G$ (cell size $s$).  
+\textbf{Heuristic:}
+\[
+|\Delta \bar z_m| \approx \frac{1}{2}\frac{P_m}{A_m}\delta_{\mathrm{eff}}\cdot \langle \|\nabla I\| \rangle_{\partial \Omega_m}\ \textsuperscript{\,[38]},
+\]
+with $\delta_{\mathrm{eff}} = \mathcal{O}( s\cdot\|J_\Phi - I\|_F )$, consistent with \eqref{eq:stability-bound}.
+
+\subsection*{A.9 Closing}
+
+Combining A.2--A.8:
+\[
+\Delta_{\mathcal{P}_0}(\Phi) = 0,\quad
+0 \le \Delta_{\mathcal{P}_1}(\Phi) \le C\,\|J_\Phi - I\|_F,\ C=L_f L_A L_R\ \textsuperscript{\,[39]}.
+\]
+The geometry-only case provides a \emph{lower bound} for any CRS-sensitive pipeline. 
+This follows because:
+
+\begin{itemize}
+\item $\mathcal{P}_0$ (geometry-only) achieves perfect invariance ($\Delta=0$) by avoiding any feature recomputation that could amplify distortion
+\item Any practical pipeline $\mathcal{P}_1$ must perform resampling or geometric computations, introducing distortion through:
+  \begin{itemize}
+  \item Edge effects at parcel boundaries (A.8)
+  \item Projection-induced area distortions (A.5--A.7)
+  \item Resampling artifacts proportional to $\|J_\Phi - I\|_F$ (A.3)
+  \end{itemize}
+\item The Lipschitz bound (A.3) guarantees $\Delta \geq 0$, meaning $\mathcal{P}_0$'s performance is the \emph{best possible} when coordinate systems differ
+\end{itemize}
+
+In essence, $\mathcal{P}_0$ establishes the theoretical minimum for generalization gap: 
+any real-world processing can only degrade performance relative to this invariant case. 
+This makes $\Delta_{\mathcal{P}_0}=0$ a valuable reference point for evaluating spatial transferability.
+% Eventually something to add in Appendix here after \vspace{0.2cm} \hrule \vspace{0.2cm}
+
+
+% ==================== References ====================
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\end{document}

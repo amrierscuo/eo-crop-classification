@@ -1,0 +1,15 @@
+name: crop-reprojection-lane-b
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy=2.5.2
+  - pandas=3.0.5
+  - geopandas=1.1.4
+  - rasterio=1.5.1
+  - gdal=3.13.2
+  - shapely=2.1.2
+  - pyproj=3.7.2
+  - pyshp
+  - requests
+  - scikit-learn=1.9.0

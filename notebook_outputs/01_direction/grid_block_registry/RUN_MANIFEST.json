@@ -1,0 +1,50 @@
+{
+  "manifest_version": 1,
+  "status": "completed",
+  "python": "3.12.13 | packaged by conda-forge | (main, Aug 11 2026, 10:18:27) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "inputs": [
+    {
+      "path": "configs/direction1_integrated_pastisr.json",
+      "bytes": 14991,
+      "sha256": "681f185111dd1b0689947ad117d86bb71912e7f70c036b5a48b3cc72cbc2bbd7"
+    },
+    {
+      "path": "notebook_outputs/01_direction/full_download/PASTIS_R_DATA_AUDIT.json",
+      "bytes": 5070,
+      "sha256": "3367904c3c3c2f903b05276db5225ba0a34b4e20c71fb0e23813bebc1211bb5a"
+    },
+    {
+      "path": "notebook_outputs/01_direction/full_geometry/FULL_GEOMETRY_DECISION.json",
+      "bytes": 1108,
+      "sha256": "73823df05c76cfedead48f570ebb194f840d71adc826bc74f7289767fb801613"
+    },
+    {
+      "path": "data/direction1/pastis_r/PASTIS-R/metadata.geojson",
+      "bytes": 19780801,
+      "sha256": "be94205b3bfbdb439b26fb2fd68705691fbfc308901807bf474018eda0e0c748"
+    },
+    {
+      "path": "src/build_direction1_grid_block_registry.py",
+      "bytes": 11969,
+      "sha256": "00e764c6bf91ff97a9bbedb71f8dcae6c504227f0bad72175ba95cab8f7518a2"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "notebook_outputs/01_direction/grid_block_registry/PATCH_GRID_BLOCK_REGISTRY.csv",
+      "bytes": 865377,
+      "sha256": "1b6b9212af1fa639f68e62fa4e7481699261cc147bd863e9aa305d028b5882af"
+    },
+    {
+      "path": "notebook_outputs/01_direction/grid_block_registry/TILE_GRID_ORIGINS.json",
+      "bytes": 3257,
+      "sha256": "df7395df84725f828a1f8332592abe88d38cdae74433d74f55431bdc428cba7a"
+    },
+    {
+      "path": "notebook_outputs/01_direction/grid_block_registry/GRID_BLOCK_REGISTRY_AUDIT.json",
+      "bytes": 2132,
+      "sha256": "a94cd4d7c1ab56591fdc9344699cd622ae281b3b80eea0363b4bb70b948a312e"
+    }
+  ]
+}

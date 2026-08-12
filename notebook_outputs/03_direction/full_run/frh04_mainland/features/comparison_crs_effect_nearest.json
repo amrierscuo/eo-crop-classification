@@ -1,0 +1,102 @@
+{
+  "alternative_condition": "lambert93_nearest",
+  "digital_number_scale_to_reflectance": 0.0001,
+  "effect_definition": "alternative minus reference",
+  "finite_only_alternative_values": 30,
+  "finite_only_reference_values": 10,
+  "max_absolute_difference": 2225.5,
+  "mean_absolute_difference": 9.54211021107627,
+  "mean_absolute_difference_reflectance": 0.0009542110211076271,
+  "mean_signed_difference": -0.0560502426701024,
+  "paired_values": 134240,
+  "per_band": [
+    {
+      "band_index": 0,
+      "max_absolute_difference": 1444.0,
+      "mean_absolute_difference": 3.91108746949197,
+      "mean_signed_difference": 0.22584040287140583,
+      "paired_values": 13424,
+      "root_mean_square_difference": 18.254729929927095
+    },
+    {
+      "band_index": 1,
+      "max_absolute_difference": 1128.5,
+      "mean_absolute_difference": 5.237400505625164,
+      "mean_signed_difference": 0.1800726599573947,
+      "paired_values": 13424,
+      "root_mean_square_difference": 18.322665836583024
+    },
+    {
+      "band_index": 2,
+      "max_absolute_difference": 1098.5,
+      "mean_absolute_difference": 6.697963621249785,
+      "mean_signed_difference": 0.08817448334699592,
+      "paired_values": 13424,
+      "root_mean_square_difference": 20.81239779417208
+    },
+    {
+      "band_index": 3,
+      "max_absolute_difference": 966.5,
+      "mean_absolute_difference": 5.493080335805754,
+      "mean_signed_difference": -0.14072393774275843,
+      "paired_values": 13424,
+      "root_mean_square_difference": 18.376258258579245
+    },
+    {
+      "band_index": 4,
+      "max_absolute_difference": 1802.0,
+      "mean_absolute_difference": 11.118375112103905,
+      "mean_signed_difference": -0.0009981003080420329,
+      "paired_values": 13424,
+      "root_mean_square_difference": 30.7654572744537
+    },
+    {
+      "band_index": 5,
+      "max_absolute_difference": 2034.0,
+      "mean_absolute_difference": 13.628332547266236,
+      "mean_signed_difference": 0.007542609031777274,
+      "paired_values": 13424,
+      "root_mean_square_difference": 35.64033947876317
+    },
+    {
+      "band_index": 6,
+      "max_absolute_difference": 1862.0,
+      "mean_absolute_difference": 21.456776316600703,
+      "mean_signed_difference": -0.41471955659704923,
+      "paired_values": 13424,
+      "root_mean_square_difference": 52.04018311035399
+    },
+    {
+      "band_index": 7,
+      "max_absolute_difference": 2225.5,
+      "mean_absolute_difference": 13.831426226055523,
+      "mean_signed_difference": -0.13960162334419404,
+      "paired_values": 13424,
+      "root_mean_square_difference": 36.05403782867071
+    },
+    {
+      "band_index": 8,
+      "max_absolute_difference": 1851.0,
+      "mean_absolute_difference": 7.432226306633386,
+      "mean_signed_difference": -0.22782037766812385,
+      "paired_values": 13424,
+      "root_mean_square_difference": 23.580797171195623
+    },
+    {
+      "band_index": 9,
+      "max_absolute_difference": 1186.0,
+      "mean_absolute_difference": 6.6144336699302775,
+      "mean_signed_difference": -0.13826898624843012,
+      "paired_values": 13424,
+      "root_mean_square_difference": 19.063876442385656
+    }
+  ],
+  "reference_condition": "utm30_nearest",
+  "rmse_reflectance": 0.0029298643073221416,
+  "root_mean_square_difference": 29.298643073221413,
+  "shape": [
+    1183,
+    12,
+    10
+  ]
+}

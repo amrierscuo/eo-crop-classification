@@ -1,0 +1,102 @@
+{
+  "alternative_condition": "lambert93_bilinear",
+  "digital_number_scale_to_reflectance": 0.0001,
+  "effect_definition": "alternative minus reference",
+  "finite_only_alternative_values": 70,
+  "finite_only_reference_values": 40,
+  "max_absolute_difference": 482.575927734375,
+  "mean_absolute_difference": 6.857816130139256,
+  "mean_absolute_difference_reflectance": 0.0006857816130139256,
+  "mean_signed_difference": -1.756762539000172,
+  "paired_values": 122300,
+  "per_band": [
+    {
+      "band_index": 0,
+      "max_absolute_difference": 279.26318359375,
+      "mean_absolute_difference": 3.5243413621153095,
+      "mean_signed_difference": -0.41161912482777097,
+      "paired_values": 12230,
+      "root_mean_square_difference": 9.542540937059801
+    },
+    {
+      "band_index": 1,
+      "max_absolute_difference": 274.697509765625,
+      "mean_absolute_difference": 4.198131766518119,
+      "mean_signed_difference": -1.071045583130781,
+      "paired_values": 12230,
+      "root_mean_square_difference": 9.48363288703216
+    },
+    {
+      "band_index": 2,
+      "max_absolute_difference": 306.7486572265625,
+      "mean_absolute_difference": 5.164380148562465,
+      "mean_signed_difference": -0.731894221270757,
+      "paired_values": 12230,
+      "root_mean_square_difference": 11.026656729245778
+    },
+    {
+      "band_index": 3,
+      "max_absolute_difference": 164.57421875,
+      "mean_absolute_difference": 3.9823023218262517,
+      "mean_signed_difference": -1.0806355143412156,
+      "paired_values": 12230,
+      "root_mean_square_difference": 8.070769399278525
+    },
+    {
+      "band_index": 4,
+      "max_absolute_difference": 181.9599609375,
+      "mean_absolute_difference": 7.804051890961966,
+      "mean_signed_difference": -2.052341539159917,
+      "paired_values": 12230,
+      "root_mean_square_difference": 13.474808958111314
+    },
+    {
+      "band_index": 5,
+      "max_absolute_difference": 211.0859375,
+      "mean_absolute_difference": 9.179569831405228,
+      "mean_signed_difference": -2.1630010871544103,
+      "paired_values": 12230,
+      "root_mean_square_difference": 15.598187622360134
+    },
+    {
+      "band_index": 6,
+      "max_absolute_difference": 482.575927734375,
+      "mean_absolute_difference": 14.720967986636346,
+      "mean_signed_difference": -5.3515858061471535,
+      "paired_values": 12230,
+      "root_mean_square_difference": 25.65449647611069
+    },
+    {
+      "band_index": 7,
+      "max_absolute_difference": 295.255859375,
+      "mean_absolute_difference": 9.269993884506912,
+      "mean_signed_difference": -2.120554369897601,
+      "paired_values": 12230,
+      "root_mean_square_difference": 15.955003207175201
+    },
+    {
+      "band_index": 8,
+      "max_absolute_difference": 236.19091796875,
+      "mean_absolute_difference": 5.937341238725215,
+      "mean_signed_difference": -1.5372208901730504,
+      "paired_values": 12230,
+      "root_mean_square_difference": 10.282697239149586
+    },
+    {
+      "band_index": 9,
+      "max_absolute_difference": 166.626220703125,
+      "mean_absolute_difference": 4.797080870134755,
+      "mean_signed_difference": -1.0477272538990636,
+      "paired_values": 12230,
+      "root_mean_square_difference": 8.955143617018573
+    }
+  ],
+  "reference_condition": "utm30_nearest",
+  "rmse_reflectance": 0.0013752241881415364,
+  "root_mean_square_difference": 13.752241881415364,
+  "shape": [
+    1050,
+    12,
+    10
+  ]
+}

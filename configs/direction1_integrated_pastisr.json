@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "study_id": "direction1_geometry_grid_multiview_crop_classification_v1",
+  "status": "empirical_fallback_authorized_ready_for_full_pastis_r",
+  "question": "How much do parcel-boundary quality and CRS/resampling choices affect spatially transferable crop classification, and can radar-optical fusion reduce that loss?",
+  "seed": 20260811,
+  "repository": {
+    "working_root": ".",
+    "suggested_github_slug": "eo-crop-transferability",
+    "git_initialized_by_setup": false
+  },
+  "datasets": {
+    "primary": {
+      "id": "PASTIS-R",
+      "role": "factorial bridge with co-registered parcel instances, crop classes, Sentinel-2 and Sentinel-1 time series",
+      "official_repository": "https://github.com/VSainteuf/pastis-benchmark",
+      "zenodo_record": "https://zenodo.org/records/5735646",
+      "doi": "10.5281/zenodo.5735646",
+      "local_root": "data/direction1/pastis_r",
+      "download_mode": "explicit_full_run_only",
+      "expected_scale": {
+        "patches": 2433,
+        "patch_size_pixels": 128,
+        "ground_sample_distance_metres": 10,
+        "crop_classes": 18,
+        "parcels": 124422
+      }
+    },
+    "smoke": {
+      "id": "PASTIS100",
+      "role": "small viability gate before the full PASTIS-R download",
+      "provider": "TorchGeo",
+      "documentation": "https://docs.torchgeo.org/en/stable/_modules/torchgeo/datasets/pastis.html",
+      "local_root": "data/direction1/pastis100",
+      "expected_time_series": 100
+    },
+    "auxiliary": {
+      "id": "CropHarvest",
+      "role": "later leave-country-out and leave-continent-out transfer validation; not a pixel-level join to FTW Rwanda",
+      "official_repository": "https://github.com/nasaharvest/cropharvest",
+      "dataset_documentation": "https://github.com/nasaharvest/cropharvest/blob/main/datasets.md",
+      "local_root": "data/direction1/cropharvest",
+      "enabled_in_primary_notebook": false
+    }
+  },
+  "upstream_contracts": {
+    "direction2_predictions": "notebook_outputs/02_direction/full/DIRECTION1_INPUT_CONTRACT.json",
+    "direction2_models": "notebook_outputs/02_direction/full/DIRECTION1_MODEL_CONTRACT.json",
+    "direction3_reproducibility": "notebook_outputs/03_direction/reports/direction3_reproducibility_record.json",
+    "direction3_metrics": "notebook_outputs/03_direction/artifacts/direction3_metrics.csv",
+    "direction3_deltas": "notebook_outputs/03_direction/artifacts/direction3_macro_f1_deltas.csv",
+    "direction3_feature_effects": "notebook_outputs/03_direction/artifacts/direction3_feature_effects.csv"
+  },
+  "frozen_protocol": {
+    "official_folds": 5,
+    "split_policy": "Use the official PASTIS folds; never randomly split parcels from the same patch across train and test.",
+    "spatial_blocks": {
+      "primary_metres": [
+        1000,
+        5000
+      ],
+      "secondary_sensitivity_metres": [
+        2000
+      ],
+      "group_origin_policy": "Freeze one metric-grid origin per native Sentinel-2 tile before assigning blocks."
+    },
+    "geometry_conditions": [
+      {
+        "id": "oracle_reference_instances",
+        "source": "PASTIS-R instance annotations"
+      },
+      {
+        "id": "official_ftw_ccby_zero_shot",
+        "source": "Direction 2 teacher"
+      },
+      {
+        "id": "fused_teacher_plus_rwanda_boundary_single_date",
+        "source": "Direction 2 one-date refiner"
+      },
+      {
+        "id": "fused_teacher_plus_rwanda_boundary_two_date",
+        "source": "Direction 2 two-date refiner"
+      }
+    ],
+    "grid_conditions": [
+      {
+        "id": "native_reference",
+        "operation": "identity on the released native grid"
+      },
+      {
+        "id": "lambert93_roundtrip_nearest",
+        "target_crs": "EPSG:2154",
+        "continuous_resampling": "nearest",
+        "categorical_resampling": "nearest"
+      },
+      {
+        "id": "lambert93_roundtrip_bilinear",
+        "target_crs": "EPSG:2154",
+        "continuous_resampling": "bilinear",
+        "categorical_resampling": "nearest"
+      }
+    ],
+    "view_conditions": [
+      {
+        "id": "s2_only",
+        "inputs": [
+          "Sentinel-2"
+        ]
+      },
+      {
+        "id": "s1_only",
+        "inputs": [
+          "Sentinel-1 ascending",
+          "Sentinel-1 descending"
+        ]
+      },
+      {
+        "id": "s1_s2_input_fusion",
+        "inputs": [
+          "Sentinel-1",
+          "Sentinel-2"
+        ],
+        "temporal_alignment": "fixed monthly bins with missingness masks"
+      },
+      {
+        "id": "s1_s2_feature_fusion",
+        "inputs": [
+          "Sentinel-1",
+          "Sentinel-2"
+        ],
+        "fusion": "separate temporal encoders followed by concatenation and an MLP classification head"
+      }
+    ],
+    "models": {
+      "sanity_baseline": "random_forest_on_parcel_summary_features",
+      "primary_temporal_encoder": "TempCNN",
+      "secondary_encoder": "GRU",
+      "selection_metric": "validation_macro_f1",
+      "single_model_selection_rule": "Select hyperparameters inside each training fold only."
+    },
+    "segmentation_metrics": [
+      "boundary_f1_tol1",
+      "matched_instance_iou",
+      "panoptic_quality",
+      "segmentation_quality",
+      "recognition_quality"
+    ],
+    "classification_metrics": [
+      "macro_f1",
+      "balanced_accuracy",
+      "per_class_f1",
+      "prediction_disagreement",
+      "conditional_macro_f1_on_matched_parcels",
+      "end_to_end_panoptic_crop_quality"
+    ],
+    "uncertainty": {
+      "method": "paired bootstrap",
+      "unit": "held-out patch or spatial block",
+      "repetitions": 2000,
+      "report": "effect estimates and 95 percent intervals; no ranking from point estimates alone"
+    },
+    "stratification": [
+      "crop_class",
+      "parcel_area",
+      "boundary_quality",
+      "fold",
+      "native_sentinel2_tile"
+    ]
+  },
+  "direction2_adapter": {
+    "status": "viability_gate_required",
+    "pastis_s2_band_order": [
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "B07",
+      "B08",
+      "B8A",
+      "B11",
+      "B12"
+    ],
+    "model_band_order": [
+      "B04",
+      "B03",
+      "B02",
+      "B08"
+    ],
+    "reflectance_divisor": 3000.0,
+    "temporal_window_policy": "Split each chronological S2 series in half and select the lowest spectral-quality score per half; ties use distance to the 25/75 percent temporal anchor, then date and index. Never inspect crop labels.",
+    "temporal_quality_policy": {
+      "invalid_nonpositive_or_saturated_threshold": 10000.0,
+      "white_visible_minimum": 2500.0,
+      "white_relative_spread_maximum": 0.18,
+      "bright_visible_minimum": 4500.0,
+      "dark_visible_maximum": 200.0,
+      "low_ndvi_bright_visible_minimum": 2000.0,
+      "low_ndvi_maximum": 0.05,
+      "weights": {
+        "invalid_fraction": 1.0,
+        "white_fraction": 1.0,
+        "bright_fraction": 0.25,
+        "dark_fraction": 0.25,
+        "low_ndvi_bright_fraction": 0.25
+      },
+      "scope_warning": "PASTIS-R does not release SCL with these arrays; this transparent spectral proxy is a quality ranking, not a validated cloud mask."
+    },
+    "domain_shift_warning": "The Direction 2 models were trained on FTW Rwanda inputs and have not yet been validated on PASTIS-R."
+  },
+  "viability_gate": {
+    "dataset": "PASTIS100",
+    "direct_path": "Run the three frozen Direction 2 geometry models zero-shot, match predicted and reference instances, and continue only if geometry effects can be measured on enough parcels.",
+    "decision_rule": {
+      "required_conditions": [
+        "official_ftw_ccby_zero_shot",
+        "fused_teacher_plus_rwanda_boundary_single_date",
+        "fused_teacher_plus_rwanda_boundary_two_date"
+      ],
+      "minimum_matched_reference_parcels_per_condition": 300,
+      "minimum_reference_match_rate_per_condition": 0.1,
+      "minimum_patches_with_match_per_condition": 60,
+      "minimum_matches_per_fold_per_condition": 20,
+      "minimum_common_reference_parcels_all_conditions": 200,
+      "minimum_crop_classes_with_at_least_ten_common_matches": 8,
+      "instance_match_iou": 0.5,
+      "policy": "Thresholds are frozen before zero-shot PASTIS100 inference. Every required condition and the common-support requirements must pass."
+    },
+    "minimum_reporting": [
+      "matched parcel count and rate",
+      "boundary F1 at one pixel",
+      "instance IoU distribution",
+      "failure rate by parcel area"
+    ],
+    "fallback": "If zero-shot instance recovery is inadequate, estimate boundary-error distributions from the Rwanda Direction 2 test tiles and apply explicitly labelled, deterministic perturbations to PASTIS-R reference instances.",
+    "fallback_protocol": {
+      "id": "rwanda_empirical_geometry_errors_v1",
+      "status": "validated_and_authorized_on_pastis100",
+      "source_conditions": [
+        "official_ftw_ccby_zero_shot",
+        "fused_teacher_plus_rwanda_boundary_single_date",
+        "fused_teacher_plus_rwanda_boundary_two_date"
+      ],
+      "calibration_tiles": [
+        "1592591",
+        "1592594",
+        "1592599",
+        "1592615",
+        "1592618",
+        "1592657",
+        "1592683"
+      ],
+      "calibration_policy": {
+        "cross_validation": "leave_one_tile_out",
+        "deterministic_repetitions": 32,
+        "area_strata": 3,
+        "area_policy": "Compute pooled reference-area tertiles separately in the calibration and target domains; transfer relative size strata, not absolute pixel areas, because the released grids differ.",
+        "recipe": "Within each area stratum transfer empirical matched status, best/assigned IoU, predicted-to-reference area ratio and normalized centroid displacement. Reproduce the empirical predicted/reference object-count ratio with explicitly labelled spurious components.",
+        "paired_support": "Use one stable parcel-level support variate across all three conditions; condition-specific empirical recall thresholds yield nested paired support while shape recipes remain condition-specific.",
+        "crop_label_policy": "Crop labels are forbidden during calibration, perturbation and fidelity validation. They may be joined only after the frozen geometry is produced."
+      },
+      "fidelity_rule": {
+        "minimum_calibration_tiles": 7,
+        "minimum_reference_objects": 120,
+        "minimum_matched_objects_per_condition": 20,
+        "minimum_reference_objects_per_area_stratum": 30,
+        "maximum_absolute_error": {
+          "object_recall": 0.1,
+          "object_precision": 0.12,
+          "mean_matched_iou": 0.1,
+          "predicted_reference_count_ratio": 0.25,
+          "instance_boundary_f1_tol1": 0.15,
+          "area_stratum_recall": 0.15
+        },
+        "policy": "Every support and fidelity check must pass on aggregate leave-one-tile-out predictions before the fallback can become a primary geometry condition."
+      },
+      "pastis100_support_rule": {
+        "minimum_matched_reference_parcels_per_condition": 300,
+        "minimum_reference_match_rate_per_condition": 0.1,
+        "minimum_patches_with_match_per_condition": 60,
+        "minimum_matches_per_fold_per_condition": 20,
+        "minimum_common_reference_parcels_all_conditions": 200,
+        "minimum_crop_classes_with_at_least_ten_common_matches": 8,
+        "instance_match_iou": 0.5
+      },
+      "authorized_output_conditions": [
+        {
+          "id": "empirical_rwanda_teacher",
+          "source_condition": "official_ftw_ccby_zero_shot"
+        },
+        {
+          "id": "empirical_rwanda_single_date",
+          "source_condition": "fused_teacher_plus_rwanda_boundary_single_date"
+        },
+        {
+          "id": "empirical_rwanda_two_date",
+          "source_condition": "fused_teacher_plus_rwanda_boundary_two_date"
+        }
+      ],
+      "canonical_decision": "notebook_outputs/01_direction/empirical_fallback/full/FALLBACK_DECISION.json",
+      "canonical_manifest": "notebook_outputs/01_direction/empirical_fallback/full/RUN_MANIFEST.json",
+      "labelling_policy": "Fallback outputs must be named empirical Rwanda-calibrated geometry and must never be described as direct neural inference on PASTIS-R."
+    },
+    "forbidden_shortcut": "Never duplicate the same feature tensor under original and synthetic names and call it spatial transfer."
+  },
+  "hypotheses": [
+    "H1: better instance geometry reduces downstream crop-classification loss.",
+    "H2: CRS/resampling effects are larger for small parcels and low-quality boundaries.",
+    "H3: S1-S2 feature fusion is more robust than S2-only and temporally aligned input fusion.",
+    "H4: no universal ranking is expected across folds, classes, parcel sizes and grid conditions."
+  ],
+  "publication_and_tool": {
+    "paper": {
+      "status": "planned_after_primary_experiment",
+      "source": "manuscript/direction1/main.tex",
+      "minimum_reproducibility_material": [
+        "frozen configuration",
+        "environment file",
+        "UNRUN notebook",
+        "verified RUNNED notebook",
+        "split registry",
+        "checkpoint and artifact checksums",
+        "compact metrics and figures"
+      ]
+    },
+    "github_pages": {
+      "status": "planned",
+      "root": "docs",
+      "map_engine": "ArcGIS Maps SDK for JavaScript",
+      "map_layers": [
+        "study areas and official folds",
+        "reference and predicted parcel instances",
+        "paired crop predictions and disagreements",
+        "boundary and CRS effect summaries"
+      ],
+      "static_artifacts": [
+        "GeoJSON",
+        "Cloud Optimized GeoTIFF",
+        "CSV",
+        "JSON"
+      ]
+    },
+    "inference_tool": {
+      "status": "planned_after_model_selection",
+      "entrypoint": "src/predict_direction1.py",
+      "interface": "command line first, reusable Python API underneath",
+      "inputs": [
+        "Sentinel-1 and/or Sentinel-2 time series",
+        "optional reference parcel mask",
+        "model bundle and frozen configuration"
+      ],
+      "outputs": [
+        "parcel-instance raster and vector layer",
+        "crop class and calibrated probability per parcel",
+        "quality-control and provenance JSON"
+      ]
+    },
+    "data_release_policy": "Publish code, configurations, derived compact results, source URLs and checksums. Do not re-host raw datasets until each redistribution licence has been explicitly verified."
+  },
+  "provenance_findings": {
+    "crop_harvest_rwanda_unique_points": 1210,
+    "ftw_rwanda_tiles": 70,
+    "point_tile_overlaps": 0,
+    "telegram_export_materials_publishable": false,
+    "policy": "Use the local export only as read-only research context. Do not copy Telegram HTML, private conversation, downloaded papers, or third-party archives into the public repository."
+  },
+  "planned_notebooks": {
+    "source": "notebooks/01_Integrated_Crop_Classification_UNRUN.ipynb",
+    "executed": "notebooks/01_Integrated_Crop_Classification_RUNNED.ipynb",
+    "maximum_notebook_count": 1
+  }
+}

@@ -1,0 +1,3 @@
+alternative_split,comparisons,mean_point_delta,minimum_point_delta,maximum_point_delta,positive_point_deltas,negative_point_deltas,ci95_excludes_zero,ci95_positive,ci95_negative
+spatial_1000m,48,0.00455212624122698,-0.0134165129727786,0.0177537053823471,32,16,19,17,2
+spatial_5000m,48,0.0036553502841679963,-0.0111544488204849,0.0195476785302162,31,17,13,11,2

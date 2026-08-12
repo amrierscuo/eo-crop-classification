@@ -1,0 +1,70 @@
+{
+  "summary_version": 1,
+  "status": "paper_tables_complete",
+  "study_population": {
+    "common_matched_parcels": 13042,
+    "patches": 2368,
+    "crop_classes": 18,
+    "support_audit_status": "verified"
+  },
+  "primary_experiment": {
+    "fits": 180,
+    "saved_models": 180,
+    "oof_prediction_rows": 1878048,
+    "oof_coverage_all_passed": true
+  },
+  "geometry": {
+    "negative_point_effects": 106,
+    "comparisons": 108,
+    "ci95_excludes_zero": 70,
+    "single_date_negative": 36,
+    "single_date_ci95_negative": 35,
+    "mean_delta_by_condition": {
+      "empirical_rwanda_single_date": -0.009769616395602934,
+      "empirical_rwanda_teacher": -0.006120229829792569,
+      "empirical_rwanda_two_date": -0.004687930100861844
+    }
+  },
+  "multiview": {
+    "input_fusion_positive_vs_s2": 36,
+    "input_fusion_comparisons": 36,
+    "input_fusion_ci95_positive": 36,
+    "feature_fusion_positive_vs_s2": 36,
+    "feature_fusion_comparisons": 36,
+    "feature_fusion_ci95_positive": 36,
+    "feature_minus_input_negative": 28,
+    "feature_minus_input_comparisons": 36,
+    "feature_minus_input_ci95_negative": 20
+  },
+  "spatial_split": {
+    "spatial_1000m": {
+      "mean_delta_vs_official": 0.00455212624122698,
+      "positive": 32,
+      "negative": 16,
+      "ci95_positive": 17,
+      "ci95_negative": 2
+    },
+    "spatial_5000m": {
+      "mean_delta_vs_official": 0.0036553502841679963,
+      "positive": 31,
+      "negative": 17,
+      "ci95_positive": 11,
+      "ci95_negative": 2
+    }
+  },
+  "estimator": {
+    "tempcnn_minus_rf_mean_s2": 0.06459915841481195,
+    "tempcnn_minus_rf_mean_s1": -0.10910656178990998,
+    "tempcnn_minus_rf_mean_input_fusion": -0.021265657020755706,
+    "tempcnn_better_cells": 36,
+    "rf_better_cells": 72
+  },
+  "scope": {
+    "geometry": "The three non-oracle geometries are empirical Rwanda-calibrated proxy conditions, not direct neural inference on PASTIS-R.",
+    "population": "Classification is evaluated on the fixed common matched-parcel cohort that survives all four geometry conditions.",
+    "uncertainty": "Paired cluster-bootstrap intervals are conditional on the frozen fitted OOF models and do not include between-seed retraining variance.",
+    "grid_and_view_note": "Grid and view contrasts compare independently fitted tasks and therefore include training stochasticity; geometry contrasts reuse the same fitted model across all four geometries.",
+    "one_kilometre_note": "Common-support 1 km groups are singleton and measure fold-assignment robustness, not spatial buffering.",
+    "five_kilometre_note": "The 5 km result is internal group-aware cross-validation, not external geographic transfer."
+  }
+}

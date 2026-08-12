@@ -1,0 +1,65 @@
+{
+  "decision_version": 1,
+  "status": "tempcnn_primary_complete",
+  "experiment_id": "direction1_fixed_oracle_tempcnn_primary_v1",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3070",
+  "torch": "2.12.1+cu126",
+  "samples": 13042,
+  "fit_tasks": 180,
+  "saved_models": 180,
+  "oof_prediction_rows": 1878048,
+  "split_regimes": [
+    "official",
+    "spatial_1000m",
+    "spatial_5000m"
+  ],
+  "grid_conditions": [
+    "native_reference",
+    "lambert93_roundtrip_nearest",
+    "lambert93_roundtrip_bilinear"
+  ],
+  "views": [
+    "s2_only",
+    "s1_only",
+    "s1_s2_input_fusion",
+    "s1_s2_feature_fusion"
+  ],
+  "geometry_conditions": [
+    "oracle_reference_instances",
+    "empirical_rwanda_teacher",
+    "empirical_rwanda_single_date",
+    "empirical_rwanda_two_date"
+  ],
+  "training_geometry": "oracle_reference_instances",
+  "oof_coverage_all_passed": true,
+  "best_oracle_primary_cell": {
+    "split_regime": "spatial_1000m",
+    "grid_condition": "native_reference",
+    "view": "s1_s2_input_fusion",
+    "geometry_condition": "oracle_reference_instances",
+    "samples": 13042,
+    "macro_f1": 0.6629542286566408,
+    "balanced_accuracy": 0.7151412596695738,
+    "prediction_disagreement_vs_oracle": 0.0,
+    "f1_class_1": 0.8793516721835407,
+    "f1_class_2": 0.904532967032967,
+    "f1_class_3": 0.915980230642504,
+    "f1_class_4": 0.7854251012145749,
+    "f1_class_5": 0.9598893499308436,
+    "f1_class_6": 0.4236760124610592,
+    "f1_class_7": 0.7582417582417582,
+    "f1_class_8": 0.8492338111715274,
+    "f1_class_9": 0.9005847953216374,
+    "f1_class_10": 0.4307692307692308,
+    "f1_class_11": 0.6807228915662651,
+    "f1_class_12": 0.4508474576271186,
+    "f1_class_13": 0.5962732919254659,
+    "f1_class_14": 0.4361158432708688,
+    "f1_class_15": 0.71,
+    "f1_class_16": 0.5641646489104116,
+    "f1_class_17": 0.3669250645994832,
+    "f1_class_18": 0.3204419889502762
+  },
+  "next_path": "paired_cluster_bootstrap_tempcnn_primary_and_paper_tables"
+}

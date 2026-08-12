@@ -1,0 +1,74 @@
+{
+  "conclusion": {
+    "belle_v3_interval_count": 6,
+    "belle_v3_intervals_containing_zero": 5,
+    "external_both_5km_intervals_below_zero": true,
+    "four_band_sign_flip_across_scale": true,
+    "interpretation": "Reprojection changes features and predictions, but the classification effect depends on bands, spatial blocks, region and kernel; no universal CRS ranking is supported.",
+    "native_controls_exact": true
+  },
+  "environment": {
+    "force_rerun": false,
+    "geo_python": "C:\\Users\\Gysgh\\Documents\\Codex\\2026-08-10\\3\\work\\lane_b_geo_env\\python.exe",
+    "geo_runtime": "3.12.13 1.1.4 1.5.1 1.9.0",
+    "git_commit": null,
+    "matplotlib": "3.10.6",
+    "notebook_python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:09:58) [MSC v.1929 64 bit (AMD64)]",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "run_profile": "full",
+    "timestamp_utc": "2026-08-11T15:51:29.028757+00:00"
+  },
+  "files": [
+    {
+      "bytes": 5547,
+      "path": "notebook_outputs\\03_direction\\artifacts\\direction3_metrics.csv",
+      "sha256": "df93e92f8bb7b1e331f38a85befbc694ed5ea9bad4e6220b27d5310fdaf8bf67"
+    },
+    {
+      "bytes": 2686,
+      "path": "notebook_outputs\\03_direction\\artifacts\\direction3_macro_f1_deltas.csv",
+      "sha256": "c21a4c0358c9dc2732010500e733e0c5d03e2bf9ef29435ccfbc8c90d326e858"
+    },
+    {
+      "bytes": 725,
+      "path": "notebook_outputs\\03_direction\\artifacts\\direction3_feature_effects.csv",
+      "sha256": "d559827372091d927a236c81f516c68ff44931a7be92af8331ce2fcf6795fcf2"
+    },
+    {
+      "bytes": 2900,
+      "path": "notebook_outputs\\03_direction\\tables\\direction3_metrics.tex",
+      "sha256": "44334723215b5ec22f2cafe87c23f97852533491cd631b7620588c8e358d7833"
+    },
+    {
+      "bytes": 194991,
+      "path": "notebook_outputs\\03_direction\\figures\\macro_f1_by_scale.png",
+      "sha256": "c5b2d72362f5c2c5bf091c39e1c1d34bbbeaed5e3bb6a9ea7976b28d96f51a5e"
+    },
+    {
+      "bytes": 127983,
+      "path": "notebook_outputs\\03_direction\\figures\\macro_f1_paired_deltas.png",
+      "sha256": "4f3b230f41fb8c61cb0e682de73335a2f0390f94884cfce7205ef5dfc7c1c81d"
+    },
+    {
+      "bytes": 121642,
+      "path": "notebook_outputs\\03_direction\\figures\\feature_shift.png",
+      "sha256": "5e968b4b8a262be0e6b7088e1036d0a639b8be5f72f49e7d414de4b6d0f882cf"
+    },
+    {
+      "bytes": 238697,
+      "path": "notebook_outputs\\03_direction\\figures\\direction3_study_areas.png",
+      "sha256": "4a2001949182a9c02680e4507c88ca0bce66c6c1b7813ea114fd7c1e12e0cb94"
+    },
+    {
+      "bytes": 4783001,
+      "path": "notebook_outputs\\03_direction\\interactive\\direction3_results.html",
+      "sha256": "81b41210c253376235d065ef81d95a0ef4779cea3edd547eedeb95a58d0a0c07"
+    }
+  ],
+  "profile": "full",
+  "source_bytes_verified": 442136999,
+  "source_file_count_verified": 27,
+  "status": "completed"
+}

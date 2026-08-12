@@ -1,0 +1,39 @@
+{
+  "created_utc": "2026-08-11T18:28:58.057599+00:00",
+  "dataset": "Fields of the World - Rwanda",
+  "chips": 70,
+  "split_counts": {
+    "train": 57,
+    "test": 7,
+    "val": 6
+  },
+  "crs": "EPSG:4326",
+  "layers": {
+    "window_a": "s2_images/window_a",
+    "window_b": "s2_images/window_b",
+    "semantic_2class": "label_masks/semantic_2class",
+    "semantic_3class": "label_masks/semantic_3class",
+    "instance": "label_masks/instance"
+  },
+  "semantic_classes": {
+    "0": "background",
+    "1": "field_interior",
+    "2": "field_boundary",
+    "3": "unlabelled_ignore"
+  },
+  "total_pixels": 4587520,
+  "valid_pixels": 1129288,
+  "ignore_pixels": 3458232,
+  "valid_fraction": 0.24616524832589284,
+  "labelled_instances_sum_by_tile": 1935,
+  "all_raster_grids_aligned_within_aoi": true,
+  "north_up_tiles": 0,
+  "south_up_tiles": 70,
+  "orientation_note": "The released Rwanda GeoTIFF transforms use a positive pixel height. Pixel-space training is unaffected; geospatial exports must preserve each source transform.",
+  "presence_only_evaluation_rule": "class 3 is excluded from loss and every metric",
+  "montage_aoi_ids": [
+    "1592776",
+    "1592597",
+    "1592591"
+  ]
+}

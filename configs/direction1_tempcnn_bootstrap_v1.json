@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "bootstrap_id": "direction1_tempcnn_primary_paired_cluster_bootstrap_v1",
+  "status": "frozen_before_execution",
+  "seed": 20270811,
+  "repetitions": 2000,
+  "metric": "pooled_multiclass_macro_f1",
+  "confidence_interval": [0.025, 0.975],
+  "primary_config": {
+    "path": "configs/direction1_tempcnn_primary_v1.json",
+    "sha256": "c83f06cc19bbe46fa44bb8f59c6620f27579c29b1dd563154528f0668b740819"
+  },
+  "primary_run": {
+    "root": "notebook_outputs/01_direction/tempcnn_primary",
+    "manifest_sha256": "5ea14a05343a3f86dcf2a2a135e1f12f07cd1bea203879b68006bcadea4e9e1f",
+    "decision_sha256": "ee7a8f2c118542f5eeccf70913d1f60331be5fea2f2228bf005c46b826a536a8",
+    "audit_sha256": "f9b164ad3640982aa7730c26fd09a29226ea9a33721d727e0ed7ace6c1fcaac1"
+  },
+  "classification_support": {
+    "path": "notebook_outputs/01_direction/classification_support/COMMON_CLASSIFICATION_SUPPORT.csv",
+    "sha256": "f2a815633dcbe430334b1939d6e281ff1c07a3d8865c58f07c6fb7ec0f444055"
+  },
+  "bootstrap_units": {
+    "official": "patch_id",
+    "spatial_1000m": "block_1000m_id",
+    "spatial_5000m": "block_5000m_id"
+  },
+  "pairing": "Within each split regime, one shared cluster-resampling matrix is reused across all geometry, grid and view cells.",
+  "comparisons": {
+    "geometry": "each empirical geometry minus oracle, holding grid and view fixed",
+    "grid": "each Lambert-93 roundtrip grid minus native, holding view and geometry fixed",
+    "view": "S1-only, input-fusion and feature-fusion minus S2-only, holding grid and geometry fixed",
+    "fusion_strategy": "feature-fusion minus input-fusion, holding grid and geometry fixed"
+  },
+  "expected_comparison_rows": 348
+}

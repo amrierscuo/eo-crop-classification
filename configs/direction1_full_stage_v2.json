@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "study_id": "direction1_geometry_grid_multiview_crop_classification_v2",
+  "status": "geometry_grid_and_spatial_splits_verified_ready_for_classification_registry",
+  "base_protocol": {
+    "path": "configs/direction1_integrated_pastisr.json",
+    "sha256": "681f185111dd1b0689947ad117d86bb71912e7f70c036b5a48b3cc72cbc2bbd7",
+    "policy": "The v1 protocol is immutable because completed geometry artifacts are bound to its hash. This v2 file is a forward-only full-stage overlay."
+  },
+  "factors": {
+    "geometry": [
+      "oracle_reference_instances",
+      "empirical_rwanda_teacher",
+      "empirical_rwanda_single_date",
+      "empirical_rwanda_two_date"
+    ],
+    "grid": [
+      "native_reference",
+      "lambert93_roundtrip_nearest",
+      "lambert93_roundtrip_bilinear"
+    ],
+    "view": [
+      "s2_only",
+      "s1_only",
+      "s1_s2_input_fusion",
+      "s1_s2_feature_fusion"
+    ]
+  },
+  "grid_contract": {
+    "native_patch_shape": [128, 128],
+    "native_pixel_size_metres": 10,
+    "target_crs": "EPSG:2154",
+    "target_anchor_policy": "One 10 m north-up Lambert-93 origin per Sentinel-2 tile; patch windows snap outward.",
+    "roundtrip": "native UTM -> frozen Lambert-93 patch window -> exact recorded native UTM affine",
+    "continuous_resampling": {
+      "lambert93_roundtrip_nearest": "nearest",
+      "lambert93_roundtrip_bilinear": "bilinear"
+    },
+    "categorical_resampling": "nearest for both Lambert-93 conditions",
+    "edge_policy": "Extend every source layer by two edge-replicated pixels before reprojection; return only the exact 128x128 native grid.",
+    "implementation": "src/direction1_grid_roundtrip.py"
+  },
+  "split_contract": {
+    "official_benchmark": {
+      "fold_column": "official_fold",
+      "folds": 5,
+      "role": "comparability with the released PASTIS benchmark"
+    },
+    "spatial_transfer_primary": [
+      {
+        "block_size_metres": 1000,
+        "fold_column": "spatial_fold_1000m"
+      },
+      {
+        "block_size_metres": 5000,
+        "fold_column": "spatial_fold_5000m"
+      }
+    ],
+    "spatial_transfer_sensitivity": [
+      {
+        "block_size_metres": 2000,
+        "fold_column": "spatial_fold_2000m"
+      }
+    ],
+    "rule": "Never call official-fold evaluation 5 km grouped CV: 625 frozen 5 km blocks cross official folds. Use the scale-specific spatial_fold column for transferability.",
+    "pairing": "All factor conditions reuse identical samples and fold assignments within a split regime. Cross-scale effects are sensitivity analyses."
+  },
+  "classification_support": {
+    "primary_geometry_effect": "Use the intersection of reference parcels matched at IoU >= 0.5 by all three empirical geometries, plus the corresponding oracle parcel. Aggregate each condition over its matched mask while keeping label, patch and fold fixed.",
+    "expected_common_reference_parcels": 13042,
+    "expected_crop_classes": 18,
+    "secondary_end_to_end": "Report all reference misses and spurious predicted instances separately; never hide them inside conditional crop accuracy.",
+    "label_join_timing": "Crop labels may be joined only now, after geometry generation and geometry audits are frozen."
+  },
+  "artifact_contracts": [
+    {
+      "path": "notebook_outputs/01_direction/full_download/PASTIS_R_DATA_AUDIT.json",
+      "sha256": "3367904c3c3c2f903b05276db5225ba0a34b4e20c71fb0e23813bebc1211bb5a"
+    },
+    {
+      "path": "notebook_outputs/01_direction/full_geometry/FULL_GEOMETRY_DECISION.json",
+      "sha256": "73823df05c76cfedead48f570ebb194f840d71adc826bc74f7289767fb801613"
+    },
+    {
+      "path": "notebook_outputs/01_direction/full_geometry/RUN_MANIFEST.json",
+      "sha256": "2d84e74ad1db655f1a2245a990fb9e06bc618c03ecd2b806ff944ac8c06951a6"
+    },
+    {
+      "path": "notebook_outputs/01_direction/grid_block_registry/GRID_BLOCK_REGISTRY_AUDIT.json",
+      "sha256": "a94cd4d7c1ab56591fdc9344699cd622ae281b3b80eea0363b4bb70b948a312e"
+    },
+    {
+      "path": "notebook_outputs/01_direction/grid_block_registry/RUN_MANIFEST.json",
+      "sha256": "efb879484d162223efac4f3c32862d7e5c085a469d99caf1440a506c872bf487"
+    },
+    {
+      "path": "notebook_outputs/01_direction/spatial_folds/SPATIAL_FOLD_AUDIT.json",
+      "sha256": "08088d6e2933b6640367d26ca8583e6fe0211d53e271227a76e88dfd5a497f1f"
+    },
+    {
+      "path": "notebook_outputs/01_direction/spatial_folds/RUN_MANIFEST.json",
+      "sha256": "369f5d4f4d804bef4681d623075fb293cc8c408f80f32cf5088eb41317315637"
+    },
+    {
+      "path": "notebook_outputs/01_direction/grid_roundtrip_audit/GRID_ROUNDTRIP_AUDIT.json",
+      "sha256": "1783c8937227971778057ffc3aaa40e797604d6f8faa1f3d64977bb36d6ac746"
+    },
+    {
+      "path": "notebook_outputs/01_direction/grid_roundtrip_audit/RUN_MANIFEST.json",
+      "sha256": "359108de01052675ca8325a8f696c9a93cfab5617e5dfce2fd60d3b8a574ccc2"
+    }
+  ]
+}

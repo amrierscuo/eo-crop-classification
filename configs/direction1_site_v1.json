@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "site_id": "direction1_crop_classification_results_v1",
+  "status": "frozen_inputs",
+  "output_directory": "site",
+  "contracts": [
+    {
+      "path": "notebook_outputs/01_direction/paper_tables/RUN_MANIFEST.json",
+      "sha256": "b138f9fda04b04c206a3faabd41614921b0d1afcd193bd0163bcf03e936212fa"
+    },
+    {
+      "path": "notebook_outputs/01_direction/grid_block_registry/RUN_MANIFEST.json",
+      "sha256": "efb879484d162223efac4f3c32862d7e5c085a469d99caf1440a506c872bf487"
+    },
+    {
+      "path": "notebook_outputs/01_direction/spatial_folds/RUN_MANIFEST.json",
+      "sha256": "369f5d4f4d804bef4681d623075fb293cc8c408f80f32cf5088eb41317315637"
+    },
+    {
+      "path": "notebook_outputs/01_direction/notebook_final/NOTEBOOK_AUDIT.json",
+      "sha256": "e89d3de7012be8b86f9f395ad7152ae201d4f00cd2120390e08e51e9894a40db"
+    },
+    {
+      "path": "notebook_outputs/01_direction/inference_tool_smoke/SMOKE_AUDIT.json",
+      "sha256": "40fb8237f9a707ca0dbf1147e3685970f35abbf338cc16c805d4cc37f69b3376"
+    }
+  ],
+  "sources": {
+    "grid_registry": "notebook_outputs/01_direction/grid_block_registry/PATCH_GRID_BLOCK_REGISTRY.csv",
+    "spatial_fold_registry": "notebook_outputs/01_direction/spatial_folds/SPATIAL_FOLD_REGISTRY.csv",
+    "tile_origins": "notebook_outputs/01_direction/grid_block_registry/TILE_GRID_ORIGINS.json",
+    "paper_directory": "notebook_outputs/01_direction/paper_tables",
+    "paper_summary": "DIRECTION1_PAPER_SUMMARY.json",
+    "result_tables": [
+      "TABLE_02_PRIMARY_5KM_NATIVE_SCORES.csv",
+      "TABLE_04_GEOMETRY_EFFECTS_5KM_NATIVE_FUSION.csv",
+      "TABLE_06_VIEW_EFFECTS_5KM_NATIVE_ORACLE.csv",
+      "TABLE_08_SPATIAL_SPLIT_EFFECTS_GLOBAL.csv",
+      "TABLE_11_ESTIMATOR_EFFECTS_5KM_NATIVE_ORACLE.csv"
+    ],
+    "figures": [
+      "FIGURE_01_GEOMETRY_EFFECTS_5KM_NATIVE.svg",
+      "FIGURE_02_VIEW_EFFECTS_5KM_NATIVE_ORACLE.svg",
+      "FIGURE_03_SPATIAL_SPLIT_EFFECTS_NATIVE_ORACLE.svg",
+      "FIGURE_04_TEMPCNN_VS_RF_5KM_NATIVE_ORACLE.svg"
+    ],
+    "downloads": [
+      "notebooks/01_Integrated_Crop_Classification_UNRUN.ipynb",
+      "notebooks/01_Integrated_Crop_Classification_RUNNED.ipynb",
+      "reports/DIRECTION1_INFERENCE_TOOL.md"
+    ]
+  },
+  "map": {
+    "source_crs": "EPSG:2154",
+    "target_crs": "EPSG:4326",
+    "coordinate_precision": 6,
+    "block_scales_metres": [1000, 5000]
+  }
+}

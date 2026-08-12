@@ -1,0 +1,12 @@
+{
+  "belle_ile": {
+    "crs": "EPSG:4326",
+    "feature_count": 1050,
+    "path": "C:\\Users\\Gysgh\\Documents\\Codex\\2026-08-10\\3\\outputs\\crop_recovered_project\\notebook_outputs\\03_direction\\web_layers\\belle_ile_parcels.geojson"
+  },
+  "frh04_mainland": {
+    "crs": "EPSG:4326",
+    "feature_count": 1183,
+    "path": "C:\\Users\\Gysgh\\Documents\\Codex\\2026-08-10\\3\\outputs\\crop_recovered_project\\notebook_outputs\\03_direction\\web_layers\\frh04_mainland_parcels.geojson"
+  }
+}

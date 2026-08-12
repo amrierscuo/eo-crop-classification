@@ -1,0 +1,44 @@
+{
+  "audit_version": 1,
+  "status": "verified",
+  "bootstrap_id": "direction1_tempcnn_spatial_split_paired_cluster_bootstrap_v1",
+  "method": "ordinary paired cluster bootstrap with replacement",
+  "repetitions": 2000,
+  "metric": "pooled multiclass macro_f1 reconstructed from bootstrapped cluster counts",
+  "comparison_rows": 96,
+  "expected_comparison_rows": 96,
+  "comparisons_with_ci_excluding_zero": {
+    "spatial_1000m": 19,
+    "spatial_5000m": 13
+  },
+  "split_audits": {
+    "spatial_1000m": {
+      "reference_split": "official",
+      "alternative_split": "spatial_1000m",
+      "unit_column": "block_1000m_id",
+      "units": 2368,
+      "samples": 13042,
+      "cell_count_including_both_splits": 96,
+      "repetitions": 2000,
+      "seed": 20280812,
+      "shared_resampling_across_both_splits_and_all_factor_cells": true
+    },
+    "spatial_5000m": {
+      "reference_split": "official",
+      "alternative_split": "spatial_5000m",
+      "unit_column": "block_5000m_id",
+      "units": 1269,
+      "samples": 13042,
+      "cell_count_including_both_splits": 96,
+      "repetitions": 2000,
+      "seed": 20290812,
+      "shared_resampling_across_both_splits_and_all_factor_cells": true
+    }
+  },
+  "pairing": "For each alternative split, one cluster-resampling matrix is shared by official and alternative predictions across all 48 fixed factor cells.",
+  "interpretation": {
+    "spatial_1000m": "fold-assignment robustness only because common-support 1 km blocks are singleton",
+    "spatial_5000m": "group-aware spatial generalization stress test"
+  },
+  "errors": []
+}

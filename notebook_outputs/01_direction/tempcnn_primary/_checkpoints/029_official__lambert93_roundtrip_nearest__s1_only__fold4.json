@@ -1,0 +1,162 @@
+{
+  "checkpoint_version": 1,
+  "task_position": 29,
+  "task_key": "official__lambert93_roundtrip_nearest__s1_only__fold4",
+  "split_regime": "official",
+  "fold_column": "official_fold",
+  "test_fold": 4,
+  "validation_fold": 5,
+  "grid_condition": "lambert93_roundtrip_nearest",
+  "view": "s1_only",
+  "seed": 20490462,
+  "train_samples": 7845,
+  "validation_samples": 2524,
+  "test_samples": 2673,
+  "best_epoch": 19,
+  "epochs_ran": 25,
+  "best_validation_macro_f1": 0.5350872712481913,
+  "training_seconds": 6.6383254999964265,
+  "history": [
+    {
+      "epoch": 1,
+      "training_loss": 2.6300951831579362,
+      "validation_macro_f1": 0.14931182697927772
+    },
+    {
+      "epoch": 2,
+      "training_loss": 2.329489457584476,
+      "validation_macro_f1": 0.23417358799755908
+    },
+    {
+      "epoch": 3,
+      "training_loss": 2.15294780450083,
+      "validation_macro_f1": 0.29891613684006396
+    },
+    {
+      "epoch": 4,
+      "training_loss": 2.0064747313772364,
+      "validation_macro_f1": 0.343743580185412
+    },
+    {
+      "epoch": 5,
+      "training_loss": 1.891487656709417,
+      "validation_macro_f1": 0.3673876728219029
+    },
+    {
+      "epoch": 6,
+      "training_loss": 1.7866400022275741,
+      "validation_macro_f1": 0.4007133370392302
+    },
+    {
+      "epoch": 7,
+      "training_loss": 1.7093179987219962,
+      "validation_macro_f1": 0.41737009220771026
+    },
+    {
+      "epoch": 8,
+      "training_loss": 1.6462295123313626,
+      "validation_macro_f1": 0.4348864386149271
+    },
+    {
+      "epoch": 9,
+      "training_loss": 1.5894001717017363,
+      "validation_macro_f1": 0.4365561268212574
+    },
+    {
+      "epoch": 10,
+      "training_loss": 1.5498545254469678,
+      "validation_macro_f1": 0.44679342812543216
+    },
+    {
+      "epoch": 11,
+      "training_loss": 1.5009452442973947,
+      "validation_macro_f1": 0.45383561861275645
+    },
+    {
+      "epoch": 12,
+      "training_loss": 1.4559748456309447,
+      "validation_macro_f1": 0.45877607489028865
+    },
+    {
+      "epoch": 13,
+      "training_loss": 1.4289701013826428,
+      "validation_macro_f1": 0.4926043021260107
+    },
+    {
+      "epoch": 14,
+      "training_loss": 1.4116726899162229,
+      "validation_macro_f1": 0.5080491641590907
+    },
+    {
+      "epoch": 15,
+      "training_loss": 1.3807003240512388,
+      "validation_macro_f1": 0.5110661721485285
+    },
+    {
+      "epoch": 16,
+      "training_loss": 1.3627681046097502,
+      "validation_macro_f1": 0.5104899772535064
+    },
+    {
+      "epoch": 17,
+      "training_loss": 1.3264323584664164,
+      "validation_macro_f1": 0.5066531944099245
+    },
+    {
+      "epoch": 18,
+      "training_loss": 1.3129014310447786,
+      "validation_macro_f1": 0.5276311377107228
+    },
+    {
+      "epoch": 19,
+      "training_loss": 1.2917540189944838,
+      "validation_macro_f1": 0.5350872712481913
+    },
+    {
+      "epoch": 20,
+      "training_loss": 1.2837146027670157,
+      "validation_macro_f1": 0.5319054825327556
+    },
+    {
+      "epoch": 21,
+      "training_loss": 1.2517041395392823,
+      "validation_macro_f1": 0.5291874221313546
+    },
+    {
+      "epoch": 22,
+      "training_loss": 1.2345826608349062,
+      "validation_macro_f1": 0.5168264960001063
+    },
+    {
+      "epoch": 23,
+      "training_loss": 1.2177466978610436,
+      "validation_macro_f1": 0.5261578799985946
+    },
+    {
+      "epoch": 24,
+      "training_loss": 1.208717093823289,
+      "validation_macro_f1": 0.5273191722482036
+    },
+    {
+      "epoch": 25,
+      "training_loss": 1.1925508551570243,
+      "validation_macro_f1": 0.5307617375307997
+    }
+  ],
+  "prediction_path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_nearest__s1_only__fold4.npz",
+  "prediction_bytes": 9589,
+  "prediction_sha256": "c48e74bf290169a00fc7c2454fa4cac53abda427e912cda20dd911bd09d30f1d",
+  "model_path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_nearest__s1_only__fold4.pt",
+  "model_bytes": 71797,
+  "model_sha256": "c7841b9a283d2e2919081c7c27e3f88b161af81c02ca6d53452813768952b1f6",
+  "input_fingerprints": {
+    "config_sha256": "c83f06cc19bbe46fa44bb8f59c6620f27579c29b1dd563154528f0668b740819",
+    "model_matrix_manifest_sha256": "2929d0b8821ba39766970301d41e6d3d8cdfa8bef268d53a9881e2ec95c9c18c",
+    "features_sha256": "e31616c38f38ee6ac0242c7d3def694da724242445ac230583b9f1f35ba66e3e",
+    "presence_sha256": "ba4dfd48f5c3825864930f122eb3551ce0862931a084f1465e24a494ee5f7ef7",
+    "sample_index_sha256": "132b3f69f2d237455da9a10e785cade1cae8192294bd5a62392694e672b361e7",
+    "tempcnn_core_sha256": "19cbc6912cbde4c75fb1ac185f26c6388060279ac4c229d05f19c3e8bb3f8d2a",
+    "preparation_sha256": "bbac8c7ef4699d7a01a364fbc45fba100a42715a8fbaf301a9011f36f6d3c0af",
+    "runner_sha256": "53200a23d5a0b759de1c7db27f94d578b4e34548a96ddad6acd664206c7a4c5b"
+  }
+}

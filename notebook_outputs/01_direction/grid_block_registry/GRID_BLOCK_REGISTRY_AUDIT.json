@@ -1,0 +1,71 @@
+{
+  "audit_version": 1,
+  "status": "verified_with_design_warning",
+  "patches": 2433,
+  "tiles": 4,
+  "official_fold_counts": {
+    "1": 487,
+    "2": 494,
+    "3": 474,
+    "4": 482,
+    "5": 496
+  },
+  "block_sizes_metres": [
+    1000,
+    2000,
+    5000
+  ],
+  "block_diagnostics": {
+    "1000m": {
+      "block_size_metres": 1000,
+      "groups": 2433,
+      "singleton_groups": 2433,
+      "multi_patch_groups": 0,
+      "maximum_patches_per_group": 1,
+      "cross_official_fold_groups": 0,
+      "patches_in_cross_official_fold_groups": 0,
+      "official_folds_are_group_safe": true
+    },
+    "2000m": {
+      "block_size_metres": 2000,
+      "groups": 2385,
+      "singleton_groups": 2337,
+      "multi_patch_groups": 48,
+      "maximum_patches_per_group": 2,
+      "cross_official_fold_groups": 0,
+      "patches_in_cross_official_fold_groups": 0,
+      "official_folds_are_group_safe": true
+    },
+    "5000m": {
+      "block_size_metres": 5000,
+      "groups": 1289,
+      "singleton_groups": 541,
+      "multi_patch_groups": 748,
+      "maximum_patches_per_group": 6,
+      "cross_official_fold_groups": 625,
+      "patches_in_cross_official_fold_groups": 1627,
+      "official_folds_are_group_safe": false
+    }
+  },
+  "grid_validation": {
+    "maximum_native_dimension_error_metres": 6.51925802230835e-09,
+    "maximum_native_pixel_phase_deviation_metres": 3.725290298461914e-09,
+    "tolerance_metres": 0.0001,
+    "all_native_footprints_are_1280m_square": true,
+    "native_10m_phase_is_constant_within_tile": true
+  },
+  "authorized_uses": {
+    "official_fold_benchmark_cv": true,
+    "block_ids_as_held_out_uncertainty_units": true,
+    "block_ids_as_grouped_cv_with_official_folds": {
+      "1000m": true,
+      "2000m": true,
+      "5000m": false
+    },
+    "required_for_unsafe_scales": "Create and freeze a separate group-aware spatial-fold assignment before training."
+  },
+  "warnings": [
+    "5000m: 625 blocks contain patches from multiple official folds; do not claim grouped spatial CV with official folds"
+  ],
+  "errors": []
+}

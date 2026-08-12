@@ -1,0 +1,46 @@
+{
+  "audit_version": 1,
+  "status": "verified",
+  "method": "ordinary paired cluster bootstrap with replacement",
+  "repetitions": 2000,
+  "metric": "pooled multiclass macro_f1 reconstructed from bootstrapped cluster counts",
+  "comparison_rows": 225,
+  "expected_comparison_rows": 225,
+  "factors": {
+    "geometry": 81,
+    "grid": 72,
+    "view": 72
+  },
+  "split_audits": {
+    "official": {
+      "split_regime": "official",
+      "unit_column": "patch_id",
+      "units": 2368,
+      "samples": 13042,
+      "repetitions": 2000,
+      "seed": 20270811,
+      "shared_resampling_across_all_cells": true
+    },
+    "spatial_1000m": {
+      "split_regime": "spatial_1000m",
+      "unit_column": "block_1000m_id",
+      "units": 2368,
+      "samples": 13042,
+      "repetitions": 2000,
+      "seed": 20280811,
+      "shared_resampling_across_all_cells": true
+    },
+    "spatial_5000m": {
+      "split_regime": "spatial_5000m",
+      "unit_column": "block_5000m_id",
+      "units": 1269,
+      "samples": 13042,
+      "repetitions": 2000,
+      "seed": 20290811,
+      "shared_resampling_across_all_cells": true
+    }
+  },
+  "pairing": "One shared cluster-resampling matrix is reused across every factor cell within a split regime.",
+  "interpretation": "Intervals describe the fixed-oracle RF screen only; they are not the primary TempCNN/GRU result.",
+  "errors": []
+}

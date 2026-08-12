@@ -1,0 +1,80 @@
+{
+  "registry_version": 1,
+  "target_crs": "EPSG:2154",
+  "target_grid_policy": "One 10 m north-up Lambert-93 anchor per native Sentinel-2 tile; each patch window is snapped outward. Round-trip outputs must return to the exact native 128x128 affine recorded in PATCH_GRID_BLOCK_REGISTRY.csv.",
+  "block_policy": "Assign Lambert-93 patch centroids to north-up blocks using the same tile anchor. Tile is part of every block ID.",
+  "tiles": {
+    "t30uxv": {
+      "native_crs": "EPSG:32630",
+      "patches": 531,
+      "native_pixel_size_metres": 10.0,
+      "native_patch_shape": [
+        128,
+        128
+      ],
+      "native_x_phase_metres": 2.3644586977316067,
+      "native_y_phase_metres": 0.6211130358278751,
+      "maximum_native_width_error_metres": 3.4924596548080444e-10,
+      "maximum_native_height_error_metres": 6.51925802230835e-09,
+      "maximum_native_x_phase_deviation_metres": 1.1641532182693481e-10,
+      "maximum_native_y_phase_deviation_metres": 3.725290298461914e-09,
+      "lambert93_anchor_x": 363690.0,
+      "lambert93_anchor_y": 6958090.0,
+      "lambert93_pixel_size_metres": 10.0
+    },
+    "t31tfj": {
+      "native_crs": "EPSG:32631",
+      "patches": 623,
+      "native_pixel_size_metres": 10.0,
+      "native_patch_shape": [
+        128,
+        128
+      ],
+      "native_x_phase_metres": 9.099103829590604,
+      "native_y_phase_metres": 3.5057028103619814,
+      "maximum_native_width_error_metres": 3.4924596548080444e-10,
+      "maximum_native_height_error_metres": 4.6566128730773926e-09,
+      "maximum_native_x_phase_deviation_metres": 2.3283064365386963e-10,
+      "maximum_native_y_phase_deviation_metres": 2.7939677238464355e-09,
+      "lambert93_anchor_x": 802510.0,
+      "lambert93_anchor_y": 6349420.0,
+      "lambert93_pixel_size_metres": 10.0
+    },
+    "t31tfm": {
+      "native_crs": "EPSG:32631",
+      "patches": 723,
+      "native_pixel_size_metres": 10.0,
+      "native_patch_shape": [
+        128,
+        128
+      ],
+      "native_x_phase_metres": 8.156368513125926,
+      "native_y_phase_metres": 9.95206154230982,
+      "maximum_native_width_error_metres": 3.4924596548080444e-10,
+      "maximum_native_height_error_metres": 5.587935447692871e-09,
+      "maximum_native_x_phase_deviation_metres": 2.3283064365386963e-10,
+      "maximum_native_y_phase_deviation_metres": 2.7939677238464355e-09,
+      "lambert93_anchor_x": 801210.0,
+      "lambert93_anchor_y": 6649130.0,
+      "lambert93_pixel_size_metres": 10.0
+    },
+    "t32ulu": {
+      "native_crs": "EPSG:32632",
+      "patches": 556,
+      "native_pixel_size_metres": 10.0,
+      "native_patch_shape": [
+        128,
+        128
+      ],
+      "native_x_phase_metres": 2.2688197733368725,
+      "native_y_phase_metres": 0.4949858486652374,
+      "maximum_native_width_error_metres": 4.0745362639427185e-10,
+      "maximum_native_height_error_metres": 5.587935447692871e-09,
+      "maximum_native_x_phase_deviation_metres": 2.3283064365386963e-10,
+      "maximum_native_y_phase_deviation_metres": 2.7939677238464355e-09,
+      "lambert93_anchor_x": 941950.0,
+      "lambert93_anchor_y": 6859520.0,
+      "lambert93_pixel_size_metres": 10.0
+    }
+  }
+}

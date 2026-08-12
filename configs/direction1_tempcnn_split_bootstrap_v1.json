@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "bootstrap_id": "direction1_tempcnn_spatial_split_paired_cluster_bootstrap_v1",
+  "status": "frozen_before_execution",
+  "seed": 20270812,
+  "repetitions": 2000,
+  "metric": "pooled_multiclass_macro_f1",
+  "primary_config": {
+    "path": "configs/direction1_tempcnn_primary_v1.json",
+    "sha256": "c83f06cc19bbe46fa44bb8f59c6620f27579c29b1dd563154528f0668b740819"
+  },
+  "primary_run": {
+    "root": "notebook_outputs/01_direction/tempcnn_primary",
+    "manifest_sha256": "5ea14a05343a3f86dcf2a2a135e1f12f07cd1bea203879b68006bcadea4e9e1f",
+    "decision_sha256": "ee7a8f2c118542f5eeccf70913d1f60331be5fea2f2228bf005c46b826a536a8",
+    "audit_sha256": "f9b164ad3640982aa7730c26fd09a29226ea9a33721d727e0ed7ace6c1fcaac1"
+  },
+  "classification_support": {
+    "path": "notebook_outputs/01_direction/classification_support/COMMON_CLASSIFICATION_SUPPORT.csv",
+    "sha256": "f2a815633dcbe430334b1939d6e281ff1c07a3d8865c58f07c6fb7ec0f444055"
+  },
+  "reference_split": "official",
+  "alternative_splits": {
+    "spatial_1000m": "block_1000m_id",
+    "spatial_5000m": "block_5000m_id"
+  },
+  "pairing": "For each alternative split, one cluster-resampling matrix is shared by official and alternative predictions across all 48 fixed factor cells.",
+  "interpretation": {
+    "spatial_1000m": "fold-assignment robustness only because common-support 1 km blocks are singleton",
+    "spatial_5000m": "group-aware spatial generalization stress test"
+  },
+  "expected_comparison_rows": 96
+}

@@ -1,0 +1,44 @@
+{
+  "version": "lane_b_v3_extended_bands_v1",
+  "study_id": "belle_ile_2017_extended",
+  "source_item_manifest": "data/lane_b_v2/source/sentinel2_l2a_masked/SOURCE_MANIFEST.json",
+  "output_raster_directory": "data/lane_b_v3/source/sentinel2_l2a_extended",
+  "raw_cache_directory": "data/lane_b_v3/raw_cache",
+  "source_grid_crs": "EPSG:32630",
+  "resolution_metres": 10,
+  "native_10m_bands": [
+    "B02",
+    "B03",
+    "B04",
+    "B08"
+  ],
+  "native_20m_bands": [
+    "B05",
+    "B06",
+    "B07",
+    "B8A",
+    "B11",
+    "B12"
+  ],
+  "output_band_order": [
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B8A",
+    "B11",
+    "B12"
+  ],
+  "native_10m_resampling": "nearest",
+  "native_20m_to_10m_resampling": "bilinear",
+  "scl_resampling": "nearest",
+  "valid_scl_classes": [
+    4,
+    5,
+    6,
+    7
+  ]
+}

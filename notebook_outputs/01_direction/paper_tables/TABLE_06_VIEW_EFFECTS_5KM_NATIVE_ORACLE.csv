@@ -1,0 +1,5 @@
+alternative_view,point_delta,ci95_low,ci95_high,bootstrap_probability_delta_gt_zero,ci_excludes_zero,contrast,reference_view
+s1_only,0.0025798107186952,-0.0120641217463546,0.0173322466926442,0.6475,False,alternative_vs_s2,
+s1_s2_feature_fusion,0.0813432219955655,0.0696509544427195,0.0931393112159437,1.0,True,alternative_vs_s2,
+s1_s2_input_fusion,0.0772664348284403,0.0656700838150249,0.0899259882668653,1.0,True,alternative_vs_s2,
+s1_s2_feature_fusion,0.0040767871671252,-0.0064528806342018,0.0150155317659179,0.7835,False,feature_vs_input,s1_s2_input_fusion

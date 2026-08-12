@@ -1,0 +1,90 @@
+{
+  "manifest_version": 1,
+  "status": "completed",
+  "python": "3.12.13 | packaged by conda-forge | (main, Aug 11 2026, 10:18:27) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "inputs": [
+    {
+      "path": "configs/direction1_inference_tool_v1.json",
+      "bytes": 2964,
+      "sha256": "02acc7b499fd4a11531b1dcb8d4c9af6611290162f96e210b7782edd0ab38d7f"
+    },
+    {
+      "path": "notebook_outputs/01_direction/model_matrix/RUN_MANIFEST.json",
+      "bytes": 2238,
+      "sha256": "2929d0b8821ba39766970301d41e6d3d8cdfa8bef268d53a9881e2ec95c9c18c"
+    },
+    {
+      "path": "notebook_outputs/01_direction/model_matrix/FEATURES.npy",
+      "bytes": 160260224,
+      "sha256": "e31616c38f38ee6ac0242c7d3def694da724242445ac230583b9f1f35ba66e3e"
+    },
+    {
+      "path": "notebook_outputs/01_direction/model_matrix/PRESENCE.npy",
+      "bytes": 626144,
+      "sha256": "ba4dfd48f5c3825864930f122eb3551ce0862931a084f1465e24a494ee5f7ef7"
+    },
+    {
+      "path": "notebook_outputs/01_direction/model_matrix/SAMPLE_INDEX.csv",
+      "bytes": 375876,
+      "sha256": "132b3f69f2d237455da9a10e785cade1cae8192294bd5a62392694e672b361e7"
+    },
+    {
+      "path": "src/direction1_inference.py",
+      "bytes": 8382,
+      "sha256": "6a0160190d753c29b9e550a906c2f934b3352d4cb746feb3b9f075615f763018"
+    },
+    {
+      "path": "src/predict_direction1_tempcnn.py",
+      "bytes": 8057,
+      "sha256": "08b42d38f6c55c2ae464305595bb7a3b515c013abf5008ccbbdb33491db9f14a"
+    },
+    {
+      "path": "src/smoke_direction1_inference.py",
+      "bytes": 8092,
+      "sha256": "b0dbd4cd21a2f7e61ab300594fa79e921f8a8e523cab4b28228e632ce0df0534"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "notebook_outputs/01_direction/inference_tool_smoke/SMOKE_INPUT.npz",
+      "bytes": 5702,
+      "sha256": "35233c7b5e73e7fbdd4435e7e6de2f85f5a56cb4febe4276b06ed29f0de22711"
+    },
+    {
+      "path": "notebook_outputs/01_direction/inference_tool_smoke/SMOKE_PREDICTIONS_A.csv",
+      "bytes": 2364,
+      "sha256": "2a231f4369712d570ca5c34b22d0be4e81a8229875cd77a831372ca319a09e48"
+    },
+    {
+      "path": "notebook_outputs/01_direction/inference_tool_smoke/SMOKE_PREDICTIONS_B.csv",
+      "bytes": 2364,
+      "sha256": "2a231f4369712d570ca5c34b22d0be4e81a8229875cd77a831372ca319a09e48"
+    },
+    {
+      "path": "notebook_outputs/01_direction/inference_tool_smoke/SMOKE_PREDICTIONS_A.manifest.json",
+      "bytes": 3422,
+      "sha256": "fcb517dfff85b44077e7fe2ac26282aac83bb21f1c6a16f45dada127df2bc136"
+    },
+    {
+      "path": "notebook_outputs/01_direction/inference_tool_smoke/SMOKE_PREDICTIONS_B.manifest.json",
+      "bytes": 3422,
+      "sha256": "012cd049d6d322591ad7267f90842141dc720b7a7d57d55dfa3e0291c182567b"
+    },
+    {
+      "path": "notebook_outputs/01_direction/inference_tool_smoke/SMOKE_AUDIT.json",
+      "bytes": 789,
+      "sha256": "40fb8237f9a707ca0dbf1147e3685970f35abbf338cc16c805d4cc37f69b3376"
+    },
+    {
+      "path": "notebook_outputs/01_direction/inference_tool_smoke/SMOKE_PREDICTIONS_GPU.csv",
+      "bytes": 2370,
+      "sha256": "2f2d2add5ad715c4c7a3b8f2d6efc1b0877845576c1a72229c96b935a24f86e3"
+    },
+    {
+      "path": "notebook_outputs/01_direction/inference_tool_smoke/SMOKE_PREDICTIONS_GPU.manifest.json",
+      "bytes": 3431,
+      "sha256": "85295ac2682711f9839842e0be1d64ca97aa95b681dba95a74421f910fe2b3e2"
+    }
+  ]
+}

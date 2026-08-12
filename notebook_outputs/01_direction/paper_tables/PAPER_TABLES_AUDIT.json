@@ -1,0 +1,13 @@
+{
+  "audit_version": 1,
+  "status": "verified",
+  "tables": 13,
+  "figures": 4,
+  "figure_files": 8,
+  "primary_summary_rows": 144,
+  "paired_factor_comparisons": 348,
+  "paired_split_comparisons": 96,
+  "paired_estimator_comparisons": 108,
+  "all_source_audits_verified": true,
+  "errors": []
+}

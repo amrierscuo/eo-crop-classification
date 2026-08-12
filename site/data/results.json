@@ -1,0 +1,380 @@
+{
+  "schema_version": 1,
+  "status": "verified_direction1_results",
+  "summary": {
+    "summary_version": 1,
+    "status": "paper_tables_complete",
+    "study_population": {
+      "common_matched_parcels": 13042,
+      "patches": 2368,
+      "crop_classes": 18,
+      "support_audit_status": "verified"
+    },
+    "primary_experiment": {
+      "fits": 180,
+      "saved_models": 180,
+      "oof_prediction_rows": 1878048,
+      "oof_coverage_all_passed": true
+    },
+    "geometry": {
+      "negative_point_effects": 106,
+      "comparisons": 108,
+      "ci95_excludes_zero": 70,
+      "single_date_negative": 36,
+      "single_date_ci95_negative": 35,
+      "mean_delta_by_condition": {
+        "empirical_rwanda_single_date": -0.009769616395602934,
+        "empirical_rwanda_teacher": -0.006120229829792569,
+        "empirical_rwanda_two_date": -0.004687930100861844
+      }
+    },
+    "multiview": {
+      "input_fusion_positive_vs_s2": 36,
+      "input_fusion_comparisons": 36,
+      "input_fusion_ci95_positive": 36,
+      "feature_fusion_positive_vs_s2": 36,
+      "feature_fusion_comparisons": 36,
+      "feature_fusion_ci95_positive": 36,
+      "feature_minus_input_negative": 28,
+      "feature_minus_input_comparisons": 36,
+      "feature_minus_input_ci95_negative": 20
+    },
+    "spatial_split": {
+      "spatial_1000m": {
+        "mean_delta_vs_official": 0.00455212624122698,
+        "positive": 32,
+        "negative": 16,
+        "ci95_positive": 17,
+        "ci95_negative": 2
+      },
+      "spatial_5000m": {
+        "mean_delta_vs_official": 0.0036553502841679963,
+        "positive": 31,
+        "negative": 17,
+        "ci95_positive": 11,
+        "ci95_negative": 2
+      }
+    },
+    "estimator": {
+      "tempcnn_minus_rf_mean_s2": 0.06459915841481195,
+      "tempcnn_minus_rf_mean_s1": -0.10910656178990998,
+      "tempcnn_minus_rf_mean_input_fusion": -0.021265657020755706,
+      "tempcnn_better_cells": 36,
+      "rf_better_cells": 72
+    },
+    "scope": {
+      "geometry": "The three non-oracle geometries are empirical Rwanda-calibrated proxy conditions, not direct neural inference on PASTIS-R.",
+      "population": "Classification is evaluated on the fixed common matched-parcel cohort that survives all four geometry conditions.",
+      "uncertainty": "Paired cluster-bootstrap intervals are conditional on the frozen fitted OOF models and do not include between-seed retraining variance.",
+      "grid_and_view_note": "Grid and view contrasts compare independently fitted tasks and therefore include training stochasticity; geometry contrasts reuse the same fitted model across all four geometries.",
+      "one_kilometre_note": "Common-support 1 km groups are singleton and measure fold-assignment robustness, not spatial buffering.",
+      "five_kilometre_note": "The 5 km result is internal group-aware cross-validation, not external geographic transfer."
+    }
+  },
+  "tables": {
+    "primary_5km_native_scores": [
+      {
+        "view": "s1_only",
+        "geometry_condition": "empirical_rwanda_single_date",
+        "samples": 13042,
+        "macro_f1": 0.5653202612726511,
+        "balanced_accuracy": 0.6236731140054369,
+        "prediction_disagreement_vs_oracle": 0.0790522925931605
+      },
+      {
+        "view": "s1_only",
+        "geometry_condition": "empirical_rwanda_teacher",
+        "samples": 13042,
+        "macro_f1": 0.5686500188711177,
+        "balanced_accuracy": 0.6308288105533157,
+        "prediction_disagreement_vs_oracle": 0.0786689158104585
+      },
+      {
+        "view": "s1_only",
+        "geometry_condition": "empirical_rwanda_two_date",
+        "samples": 13042,
+        "macro_f1": 0.5735322235399722,
+        "balanced_accuracy": 0.63609962896987,
+        "prediction_disagreement_vs_oracle": 0.0803557736543475
+      },
+      {
+        "view": "s1_only",
+        "geometry_condition": "oracle_reference_instances",
+        "samples": 13042,
+        "macro_f1": 0.5757200934104912,
+        "balanced_accuracy": 0.6322233606636,
+        "prediction_disagreement_vs_oracle": 0.0
+      },
+      {
+        "view": "s1_s2_feature_fusion",
+        "geometry_condition": "empirical_rwanda_single_date",
+        "samples": 13042,
+        "macro_f1": 0.644504565740224,
+        "balanced_accuracy": 0.7082483543706208,
+        "prediction_disagreement_vs_oracle": 0.0479987731942953
+      },
+      {
+        "view": "s1_s2_feature_fusion",
+        "geometry_condition": "empirical_rwanda_teacher",
+        "samples": 13042,
+        "macro_f1": 0.6460927502618905,
+        "balanced_accuracy": 0.7133917165062805,
+        "prediction_disagreement_vs_oracle": 0.0522159178040177
+      },
+      {
+        "view": "s1_s2_feature_fusion",
+        "geometry_condition": "empirical_rwanda_two_date",
+        "samples": 13042,
+        "macro_f1": 0.6496663598113629,
+        "balanced_accuracy": 0.7132373235114122,
+        "prediction_disagreement_vs_oracle": 0.0535193988652047
+      },
+      {
+        "view": "s1_s2_feature_fusion",
+        "geometry_condition": "oracle_reference_instances",
+        "samples": 13042,
+        "macro_f1": 0.6544835097107227,
+        "balanced_accuracy": 0.7183181805680547,
+        "prediction_disagreement_vs_oracle": 0.0
+      },
+      {
+        "view": "s1_s2_input_fusion",
+        "geometry_condition": "empirical_rwanda_single_date",
+        "samples": 13042,
+        "macro_f1": 0.6401277357249011,
+        "balanced_accuracy": 0.7054116972911215,
+        "prediction_disagreement_vs_oracle": 0.0483821499769973
+      },
+      {
+        "view": "s1_s2_input_fusion",
+        "geometry_condition": "empirical_rwanda_teacher",
+        "samples": 13042,
+        "macro_f1": 0.6422050068691391,
+        "balanced_accuracy": 0.7071182061606449,
+        "prediction_disagreement_vs_oracle": 0.0491489035424014
+      },
+      {
+        "view": "s1_s2_input_fusion",
+        "geometry_condition": "empirical_rwanda_two_date",
+        "samples": 13042,
+        "macro_f1": 0.6444846780566629,
+        "balanced_accuracy": 0.7094344528411665,
+        "prediction_disagreement_vs_oracle": 0.0489955528293206
+      },
+      {
+        "view": "s1_s2_input_fusion",
+        "geometry_condition": "oracle_reference_instances",
+        "samples": 13042,
+        "macro_f1": 0.6504067190139764,
+        "balanced_accuracy": 0.7134301386967766,
+        "prediction_disagreement_vs_oracle": 0.0
+      },
+      {
+        "view": "s2_only",
+        "geometry_condition": "empirical_rwanda_single_date",
+        "samples": 13042,
+        "macro_f1": 0.565134229993488,
+        "balanced_accuracy": 0.6303726144902363,
+        "prediction_disagreement_vs_oracle": 0.0510657874559116
+      },
+      {
+        "view": "s2_only",
+        "geometry_condition": "empirical_rwanda_teacher",
+        "samples": 13042,
+        "macro_f1": 0.5650893755773599,
+        "balanced_accuracy": 0.6348809343798417,
+        "prediction_disagreement_vs_oracle": 0.0454684864284618
+      },
+      {
+        "view": "s2_only",
+        "geometry_condition": "empirical_rwanda_two_date",
+        "samples": 13042,
+        "macro_f1": 0.5656961484067575,
+        "balanced_accuracy": 0.6347338990744631,
+        "prediction_disagreement_vs_oracle": 0.0529826713694218
+      },
+      {
+        "view": "s2_only",
+        "geometry_condition": "oracle_reference_instances",
+        "samples": 13042,
+        "macro_f1": 0.5731402791959986,
+        "balanced_accuracy": 0.6382678530706207,
+        "prediction_disagreement_vs_oracle": 0.0
+      }
+    ],
+    "geometry_5km_native_fusion": [
+      {
+        "reference_view": "s1_s2_feature_fusion",
+        "alternative_geometry": "empirical_rwanda_single_date",
+        "point_delta": -0.0099789384338589,
+        "ci95_low": -0.0155442802028522,
+        "ci95_high": -0.0045219100597831,
+        "bootstrap_probability_delta_gt_zero": 0.0015,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference_view": "s1_s2_feature_fusion",
+        "alternative_geometry": "empirical_rwanda_teacher",
+        "point_delta": -0.0083907511499192,
+        "ci95_low": -0.0138630458050304,
+        "ci95_high": -0.0025026106586058,
+        "bootstrap_probability_delta_gt_zero": 0.003,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference_view": "s1_s2_feature_fusion",
+        "alternative_geometry": "empirical_rwanda_two_date",
+        "point_delta": -0.0048171480496723,
+        "ci95_low": -0.010705295846694,
+        "ci95_high": 0.0008838151892026,
+        "bootstrap_probability_delta_gt_zero": 0.048,
+        "ci_excludes_zero": false
+      },
+      {
+        "reference_view": "s1_s2_input_fusion",
+        "alternative_geometry": "empirical_rwanda_single_date",
+        "point_delta": -0.0102789832486046,
+        "ci95_low": -0.0154154060615433,
+        "ci95_high": -0.0048475307929846,
+        "bootstrap_probability_delta_gt_zero": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference_view": "s1_s2_input_fusion",
+        "alternative_geometry": "empirical_rwanda_teacher",
+        "point_delta": -0.0082017083962758,
+        "ci95_low": -0.0135904423892498,
+        "ci95_high": -0.0026567151976956,
+        "bootstrap_probability_delta_gt_zero": 0.002,
+        "ci_excludes_zero": true
+      },
+      {
+        "reference_view": "s1_s2_input_fusion",
+        "alternative_geometry": "empirical_rwanda_two_date",
+        "point_delta": -0.0059220426612429,
+        "ci95_low": -0.0116422514120738,
+        "ci95_high": -4.5923040145060135e-05,
+        "bootstrap_probability_delta_gt_zero": 0.024,
+        "ci_excludes_zero": true
+      }
+    ],
+    "view_5km_native_oracle": [
+      {
+        "alternative_view": "s1_only",
+        "point_delta": 0.0025798107186952,
+        "ci95_low": -0.0120641217463546,
+        "ci95_high": 0.0173322466926442,
+        "bootstrap_probability_delta_gt_zero": 0.6475,
+        "ci_excludes_zero": false,
+        "contrast": "alternative_vs_s2",
+        "reference_view": null
+      },
+      {
+        "alternative_view": "s1_s2_feature_fusion",
+        "point_delta": 0.0813432219955655,
+        "ci95_low": 0.0696509544427195,
+        "ci95_high": 0.0931393112159437,
+        "bootstrap_probability_delta_gt_zero": 1.0,
+        "ci_excludes_zero": true,
+        "contrast": "alternative_vs_s2",
+        "reference_view": null
+      },
+      {
+        "alternative_view": "s1_s2_input_fusion",
+        "point_delta": 0.0772664348284403,
+        "ci95_low": 0.0656700838150249,
+        "ci95_high": 0.0899259882668653,
+        "bootstrap_probability_delta_gt_zero": 1.0,
+        "ci_excludes_zero": true,
+        "contrast": "alternative_vs_s2",
+        "reference_view": null
+      },
+      {
+        "alternative_view": "s1_s2_feature_fusion",
+        "point_delta": 0.0040767871671252,
+        "ci95_low": -0.0064528806342018,
+        "ci95_high": 0.0150155317659179,
+        "bootstrap_probability_delta_gt_zero": 0.7835,
+        "ci_excludes_zero": false,
+        "contrast": "feature_vs_input",
+        "reference_view": "s1_s2_input_fusion"
+      }
+    ],
+    "spatial_split_global": [
+      {
+        "alternative_split": "spatial_1000m",
+        "comparisons": 48,
+        "mean_point_delta": 0.0045521262412269,
+        "minimum_point_delta": -0.0134165129727786,
+        "maximum_point_delta": 0.0177537053823471,
+        "positive_point_deltas": 32,
+        "negative_point_deltas": 16,
+        "ci95_excludes_zero": 19,
+        "ci95_positive": 17,
+        "ci95_negative": 2
+      },
+      {
+        "alternative_split": "spatial_5000m",
+        "comparisons": 48,
+        "mean_point_delta": 0.0036553502841679,
+        "minimum_point_delta": -0.0111544488204849,
+        "maximum_point_delta": 0.0195476785302162,
+        "positive_point_deltas": 31,
+        "negative_point_deltas": 17,
+        "ci95_excludes_zero": 13,
+        "ci95_positive": 11,
+        "ci95_negative": 2
+      }
+    ],
+    "estimator_5km_native_oracle": [
+      {
+        "comparison_id": "spatial_5000m__tempcnn_vs_rf__native_reference__s1_only__oracle_reference_instances",
+        "split_regime": "spatial_5000m",
+        "bootstrap_unit": "block_5000m_id",
+        "reference_estimator": "random_forest",
+        "alternative_estimator": "tempcnn",
+        "grid_condition": "native_reference",
+        "view": "s1_only",
+        "geometry_condition": "oracle_reference_instances",
+        "point_delta": -0.1018432627121607,
+        "bootstrap_mean_delta": -0.1016291873697191,
+        "ci95_low": -0.1178715643990371,
+        "ci95_high": -0.0854817259849774,
+        "bootstrap_probability_delta_gt_zero": 0.0,
+        "ci_excludes_zero": true
+      },
+      {
+        "comparison_id": "spatial_5000m__tempcnn_vs_rf__native_reference__s1_s2_input_fusion__oracle_reference_instances",
+        "split_regime": "spatial_5000m",
+        "bootstrap_unit": "block_5000m_id",
+        "reference_estimator": "random_forest",
+        "alternative_estimator": "tempcnn",
+        "grid_condition": "native_reference",
+        "view": "s1_s2_input_fusion",
+        "geometry_condition": "oracle_reference_instances",
+        "point_delta": -0.0228615394896931,
+        "bootstrap_mean_delta": -0.0225521374377939,
+        "ci95_low": -0.0393630871963169,
+        "ci95_high": -0.0066019599429435,
+        "bootstrap_probability_delta_gt_zero": 0.0045,
+        "ci_excludes_zero": true
+      },
+      {
+        "comparison_id": "spatial_5000m__tempcnn_vs_rf__native_reference__s2_only__oracle_reference_instances",
+        "split_regime": "spatial_5000m",
+        "bootstrap_unit": "block_5000m_id",
+        "reference_estimator": "random_forest",
+        "alternative_estimator": "tempcnn",
+        "grid_condition": "native_reference",
+        "view": "s2_only",
+        "geometry_condition": "oracle_reference_instances",
+        "point_delta": 0.078799143847492,
+        "bootstrap_mean_delta": 0.0792527954295898,
+        "ci95_low": 0.0619149161606199,
+        "ci95_high": 0.0955991636754738,
+        "bootstrap_probability_delta_gt_zero": 1.0,
+        "ci_excludes_zero": true
+      }
+    ]
+  }
+}

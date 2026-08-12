@@ -1,0 +1,14 @@
+{
+  "profile": "full",
+  "test_aoi_ids": [
+    "1592591",
+    "1592683",
+    "1592599"
+  ],
+  "figures": [
+    "boundary_f1_comparison.svg",
+    "fused_teacher_plus_rwanda_boundary_single_date_montage.png",
+    "fused_teacher_plus_rwanda_boundary_two_date_montage.png",
+    "official_ftw_ccby_zero_shot_montage.png"
+  ]
+}

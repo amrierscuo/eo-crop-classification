@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "tool_id": "direction1_tempcnn_parcel_timeseries_inference_v1",
+  "status": "frozen_before_smoke",
+  "primary_config": {
+    "path": "configs/direction1_tempcnn_primary_v1.json",
+    "sha256": "c83f06cc19bbe46fa44bb8f59c6620f27579c29b1dd563154528f0668b740819"
+  },
+  "model_registry": {
+    "root": "notebook_outputs/01_direction/tempcnn_primary",
+    "manifest_sha256": "5ea14a05343a3f86dcf2a2a135e1f12f07cd1bea203879b68006bcadea4e9e1f",
+    "index_sha256": "1c66f1849be3f246eda5d840573fa15dbd34d941076ac625cc9d207ff764a0d0"
+  },
+  "default_ensemble": {
+    "split_regime": "spatial_5000m",
+    "grid_condition": "native_reference",
+    "view": "s1_s2_input_fusion",
+    "fold_models": 5
+  },
+  "input_schema": {
+    "format": "NPZ without pickled objects",
+    "features": {
+      "shape": ["N", 16, 16],
+      "dtype": "numeric converted to float32",
+      "month_axis": [
+        "2018-09", "2018-10", "2018-11", "2018-12",
+        "2019-01", "2019-02", "2019-03", "2019-04",
+        "2019-05", "2019-06", "2019-07", "2019-08",
+        "2019-09", "2019-10", "2019-11", "2019-12"
+      ],
+      "channel_axis": [
+        "B02", "B03", "B04", "B05", "B06", "B07", "B08", "B8A", "B11", "B12",
+        "S1A_0", "S1A_1", "S1A_2", "S1D_0", "S1D_1", "S1D_2"
+      ],
+      "semantics": "parcel-mask monthly means already transformed to the grid condition expected by the chosen ensemble"
+    },
+    "presence": {
+      "shape": ["N", 16, 3],
+      "dtype": "binary uint8",
+      "sensor_axis": ["s2", "s1a", "s1d"]
+    },
+    "sample_id": {
+      "shape": ["N"],
+      "required": false,
+      "fallback": "sample_000000 style identifiers"
+    },
+    "missing_month_policy": "All feature channels belonging to an absent sensor-month must be exactly zero. Presence is appended after fold-specific normalization."
+  },
+  "output_schema": {
+    "class_ids": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
+    "class_names": "not assigned; official numeric semantic IDs are preserved",
+    "columns": [
+      "sample_id", "predicted_class", "confidence", "entropy_nats",
+      "normalized_entropy", "fold_vote_agreement", "selected_class_probability_std",
+      "probability_class_1 ... probability_class_18"
+    ]
+  },
+  "scientific_scope": "External inference helper for parcel-level monthly feature cubes. It must not be used to rescore PASTIS-R by averaging models that trained on those same benchmark samples.",
+  "smoke_source": {
+    "model_matrix_manifest_sha256": "2929d0b8821ba39766970301d41e6d3d8cdfa8bef268d53a9881e2ec95c9c18c",
+    "features_sha256": "e31616c38f38ee6ac0242c7d3def694da724242445ac230583b9f1f35ba66e3e",
+    "presence_sha256": "ba4dfd48f5c3825864930f122eb3551ce0862931a084f1465e24a494ee5f7ef7",
+    "sample_index_sha256": "132b3f69f2d237455da9a10e785cade1cae8192294bd5a62392694e672b361e7",
+    "sample_indices": [0, 187, 1024, 4096, 8191, 13041],
+    "geometry_index": 0,
+    "grid_index": 0
+  }
+}

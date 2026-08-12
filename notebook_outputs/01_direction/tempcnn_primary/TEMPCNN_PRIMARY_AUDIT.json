@@ -1,0 +1,17 @@
+{
+  "audit_version": 1,
+  "status": "verified",
+  "fit_tasks": 180,
+  "model_files": 180,
+  "prediction_files": 180,
+  "oof_prediction_rows": 1878048,
+  "expected_oof_prediction_rows": 1878048,
+  "oof_cells": 36,
+  "oof_coverage_all_passed": true,
+  "minimum_test_appearances": 1,
+  "maximum_test_appearances": 1,
+  "all_classes_in_every_fold_metric": true,
+  "total_training_seconds": 1855.9343888001022,
+  "median_best_epoch": 28.5,
+  "median_epochs_ran": 30.0
+}

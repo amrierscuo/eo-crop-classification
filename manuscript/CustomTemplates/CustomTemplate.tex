@@ -1,0 +1,354 @@
+% ==================== ELSEVIER-STYLE PREAMBLE ====================
+\documentclass[a4paper,10pt]{article}
+
+% ==== Basic packages ====
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[absolute,overlay]{textpos}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{color, xcolor}
+\usepackage{hyperref}
+\usepackage[all]{hypcap}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{amssymb,amsmath}
+\usepackage{titlesec}
+\usepackage[skins]{tcolorbox}
+\usepackage{tikz}
+\usepackage{calc}
+\usepackage{transparent}
+\usepackage{mathptmx}
+\usepackage{natbib}
+\usepackage{pdflscape}
+
+% Gestione microtipografica e spezzatura URL
+\usepackage[final]{microtype}
+\usepackage{xurl}
+\urlstyle{same}
+\Urlmuskip=0mu plus 2mu\relax
+
+% Link spezzabili
+\hypersetup{breaklinks=true}
+
+% Fallback elastico per paragrafi “stretti”
+\setlength{\emergencystretch}{1.5em}
+
+% (opzionale) dizionario di sillabazione
+%\hyphenation{BreizhCrops geo-spatial reprojection multi-CRS Sardinia Belle-Île}
+
+
+% ==== Box image parameters ====
+\setlength{\fboxsep}{2pt}
+\setlength{\fboxrule}{0.6pt}
+
+% ================== Section and subsection styles (Elsevier) ==================
+\titleformat{\section}
+  {\normalfont\bfseries\large}
+  {\thesection}
+  {1em}
+  {}
+
+\titleformat{\subsection}
+  {\normalfont\itshape\normalsize}
+  {\thesubsection}
+  {1em}
+  {}
+
+\titleformat{\subsubsection}
+  {\normalfont\normalsize}
+  {\thesubsubsection}
+  {1em}
+  {}
+
+% ==== Margins for Computers and Electronics in Agriculture ====
+\geometry{a4paper, left=0.6cm, right=0.6cm, top=2cm, bottom=2cm}
+
+% ==== Link colours ====
+\hypersetup{
+    colorlinks=true,
+    linkcolor=cyan!60!black,
+    urlcolor=cyan!60!black,
+    citecolor=cyan!60!black
+}
+
+% ==== Title spacing ====
+\titlespacing*{\section}{0pt}{1.6em}{1em}
+\titlespacing*{\subsection}{0pt}{1.2em}{0.8em}
+
+% ==== Thick horizontal rule ====
+\newcommand{\thickhline}{\noindent\rule[1ex]{\linewidth}{1.5pt}}
+
+% ==== Authors (modify as necessary) ====
+\newcommand{\authorblock}{%
+\begin{raggedright}
+    \textbf{First A. Author}\textsuperscript{\textcolor{blue}{a}},
+    \textbf{Second B. Author}\textsuperscript{\textcolor{blue}{b}},
+    \textbf{Third C. Author}\textsuperscript{\textcolor{blue}{a,b,*}}\\[3pt]
+    \textsuperscript{\textcolor{blue}{a}} Department of Computer Science, University X, City, Country \\
+    \textsuperscript{\textcolor{blue}{b}} Institute of ---, University Y, City, Country \\
+    \textsuperscript{\textcolor{blue}{*}}Corresponding author: author@email.com
+\end{raggedright}}
+
+% ==== Article Info + Abstract in Elsevier style ====
+\newenvironment{artinfoabstract}{%
+    \noindent
+    \begin{minipage}[t]{0.36\textwidth}
+        \vspace{0pt}
+        \small
+        \textbf{A R T I C L E \hspace{2pt} I N F O}\\[3pt]
+        \hrule
+        \vspace{0.2cm}
+        \textbf{Keywords:} \\
+        Precision agriculture; domain adaptation; transfer learning; remote sensing;\\
+        geometric reprojection; Sentinel-2; crop mapping\\[10pt]
+        \textbf{Article history:} \\
+        Received xxx; \\
+        Received in revised form xxx; \\
+        Accepted xxx; \\
+        Available online xxx\\
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.60\textwidth}
+        \vspace{0pt}
+        \small
+        \textbf{A B S T R A C T}\\[3pt]
+}{%
+    \end{minipage}
+    \vspace{5pt}
+}
+
+% ==== Column separation ====
+\setlength{\columnsep}{0.5cm}
+
+% ================== BEGIN DOCUMENT ==================
+\begin{document}
+
+% ---- Top info and logos ----
+\setlength{\TPHorizModule}{1cm}
+\setlength{\TPVertModule}{1cm}
+\begin{center}
+{\color{cyan!60!black}\small
+Computers and Electronics in Agriculture n° (2025)}
+\end{center}
+\hrule
+\vspace{3mm}
+
+\noindent
+\begin{minipage}[t]{0.18\textwidth}
+  \raggedright
+   \transparent{0}
+    \includegraphics[height=1.1cm]{img/logo/ElsevierLogo.jpg}%
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.64\textwidth}
+  \colorbox{gray!10}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \begin{center}
+      Contents lists available at
+      \href{https://www.sciencedirect.com/journal/computers-and-electronics-in-agriculture}{ScienceDirect}\\[2pt]
+      \textbf{Computers and Electronics in Agriculture}\\[2pt]
+      \textit{journal homepage:}
+      \href{https://www.elsevier.com/locate/compag}{\nolinkurl{elsevier.com/locate/compag}}
+      \end{center}
+    }
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.18\textwidth}
+  \raggedleft
+  \transparent{0}
+    \includegraphics[height=1.1cm]{img/logo/CEALogo.jpg}%
+\end{minipage}
+
+\vspace{0.28cm}
+\thickhline
+
+% --- Large logos, optional ---
+\begin{textblock*}{2.2cm}(1.2cm,3.1cm)
+  \fbox{ \includegraphics[height=2.2cm]{img/logo/ElsevierLogo.jpg} }
+\end{textblock*}
+\begin{textblock*}{2.2cm}(16.5cm,3.1cm)
+  \fbox{ \includegraphics[height=2.2cm]{img/logo/CEALogo.jpg} }
+\end{textblock*}
+
+% ================== TITLE, AUTHORS, ABSTRACT ==================
+\vspace{3mm}
+\begin{center}
+    \Large\textbf{Survey and Experimental Study on Geospatial Domain Shift:}\\[2pt]
+    \large\textbf{Reprojecting Remote Sensing Crop Datasets for Transfer Learning Robustness}
+\end{center}
+\authorblock
+\hrule
+\vspace{3mm}
+
+% ====== Article Info + Abstract ======
+\begin{sloppypar}
+\begin{artinfoabstract}
+\hrule
+\vspace{0.2cm}
+Geographic transferability is a core challenge for applying machine learning to remote sensing in precision agriculture. This paper surveys recent advances in domain adaptation and transfer learning for crop type mapping, with attention to how spectral, temporal, and geometric shifts affect robustness. We review commonly used map projections and group them into cylindrical, conic, and planar families, clarifying how coordinate reference systems influence spatial representation and feature extraction. Building on benchmark datasets such as BreizhCrops and LEM+, we design a synthetic geometric test by reprojecting crop parcel coordinates from Belle-Île (France) to Sardinia while preserving each parcel’s Sentinel-2 time series. Results show that pure geometric translation has a negligible effect on predictive performance; the observed variability is better explained by class imbalance and differences in spectral–temporal content. We also reproduce the BreizhCrops leave-one-region-out setup on FRH04 with an LSTM at L1C level, obtaining scores close to published baselines. Overall, our study argues for benchmarks that explicitly assess projection effects only when features are recomputed after reprojection and motivates a multi-CRS evaluation protocol for future work in agricultural remote sensing.
+\end{artinfoabstract}
+\end{sloppypar}
+
+\vspace{1mm}
+\thickhline
+
+%  \usepackage{booktabs, multirow, array}
+% ================== BEGIN TEXT IN TWO COLUMNS ==================
+\begin{multicols}{2}
+
+\section{Introduction}
+Machine learning applied to satellite time series is increasingly used in precision agriculture for crop type mapping, health monitoring and management support \citep{zhang2021monitoring,jindo2021potential}. Yet, models trained in one region often generalise poorly elsewhere because of domain shift. In agricultural remote sensing these shifts arise from spectral differences, temporal phenology and geometric factors related to spatial representation and map projections \citep{breizhcrops,oldoni2020lem}. While most works focus on spectral and temporal variability, projection choices also affect area, distance and shape distortions, with potential repercussions on polygon masks, raster resampling and feature computation \citep{snyder1987}.
+
+\section{Related Work}
+Datasets such as LEM+ and BreizhCrops have standardised evaluation under geographic transfer \citep{oldoni2020lem,breizhcrops}. Deep temporal models (TempCNN, InceptionTime, LSTM, Transformers) are commonly adopted \citep{breizhcrops}. Domain adaptation includes fine-tuning, invariant representations and adversarial alignment \citep{bengio2013representation,ganin2016dann,bendavid2010}. However, the isolated role of map projections is rarely assessed despite well-known cartographic distortions \citep{snyder1987}.
+
+\subsection{Taxonomy of domain shift}
+We consider spectral, temporal and geometric shifts. Projection surfaces can be grouped into cylindrical, conic and planar families, each trading off area, angle and distance distortions \citep{snyder1987}. When parcel features are recomputed after reprojection, such distortions may propagate to time series; if features are held fixed, pure coordinate changes should have little effect.
+
+\section{Datasets and CRSs}
+We use \textit{BreizhCrops} as primary benchmark \citep{breizhcrops}. Belle-Île (France) falls in UTM30N and Sardinia (Italy) in UTM32N. All vector layers are handled in WGS84/UTM (EPSG:,32630 and EPSG:,32632, metres), avoiding datum changes; EPSG:,4326 (degrees) is used only for map display. Parcels are polygons; per-date features are the parcel means of Sentinel-2 L1C reflectances provided by the dataset.
+
+\paragraph{Synthetic translation dataset.}
+To isolate the geometric component of domain shift, we build a \emph{synthetic reprojected dataset} by translating each Belle-Île parcel to Sardinia’s coordinate frame while preserving its shape, adjacency and identifiers. Crucially, \emph{parcel time series are kept fixed}: no raster reprojection or resampling is performed and no feature is recomputed. This produces a target with identical spectral–temporal content but different coordinates, allowing us to test whether geometry alone impacts performance.
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.35pt}%
+\fcolorbox{black!80}{white}{\includegraphics[width=\linewidth]{img/Reproj_ile_Sardinia.png}}}
+\captionof{figure}{Belle-Île (left) and its synthetic translation into Sardinia (right). Polygons are copied 1:1 in projected space (WGS84/UTM), centroids shown for reference. Per-parcel Sentinel-2 time series remain unchanged, so any performance variation reflects geometry-only effects.}
+\label{fig:reproj_translation}
+\end{minipage}
+\vspace{0.6em}
+
+\section{Methods}
+Figure~\ref{fig:workflow_crs} summarises the end-to-end pipeline used in this study: starting from dataset intake (BreizhCrops/LEM+, parcels with Sentinel-2 L1C time series), we \emph{inspect the geometry CRS} (Geographic/EPSG:4326 vs Projected WGS84, e.g., UTM 30N/32N) and recall the main projection categories (Transverse Mercator/UTM, conic LCC/Albers, azimuthal equal-area/equidistant). The workflow then branches into: (i) a \emph{synthetic geometric translation} where parcel time series are kept fixed (no resampling), and (ii) a \emph{projection-sensitive path} where rasters are reprojected and parcel means recomputed. Both paths converge to the common evaluation protocol and metrics.
+\end{multicols}
+
+\vspace{0.2cm}
+\hrule
+\vspace{0.2cm}
+\noindent\begin{minipage}{\linewidth}
+\centering
+{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.35pt}%
+\fcolorbox{black!80}{white}{\includegraphics[width=\linewidth]{img/Res.png}}}
+\captionof{figure}{Workflow used in the paper. Left: CRS inspection and selection of a regional projected CRS (WGS84, e.g., UTM 30N/32N). Centre: overview of projection categories (Transverse Mercator/UTM, Lambert Conformal Conic/Albers, azimuthal equal area/equidistant) and the tiling thought experiment (L\textsubscript{min} vs L\textsubscript{max}). Bottom: two branches: geometry only (features frozen) and projection sensitive (features recomputed), leading to evaluation and conclusions.}
+\label{fig:workflow_crs}
+\end{minipage}
+\vspace{0.2cm}
+\hrule
+\vspace{0.5em}
+
+\begin{multicols}{2}
+    
+\subsection{Synthetic geometric translation}
+We build a synthetic target by translating each Belle-Île polygon so it falls within Sardinia’s bounding box, in projected coordinates, and re-expressing in the target UTM zone. Crucially, we \emph{do not recompute} time series: per-date parcel means remain identical to the source. This tests the null hypothesis that coordinates alone do not alter performance.
+
+\subsection{Evaluation protocol}
+Three scenarios: (i) \textbf{In-domain} (train/test on Belle-Île), (ii) \textbf{Zero-shot} (train on Belle-Île, test on the translated copies in Sardinia), (iii) \textbf{Fine-tune} (train/test on the translated set). Train/test are disjoint at parcel ID level, avoiding leakage.
+
+\subsection{Models and metrics}
+We report a Random Forest (500 trees) baseline \citep{breizhcrops}. To contextualise results we reproduce FRH04 L1C with several temporal models. Metrics: overall accuracy, weighted F1, Cohen’s kappa; for the synthetic test we also report macro accuracy.
+
+\section{Results}
+
+\subsection{Synthetic geometric reprojection}
+Table~\ref{tab:synth_results} reports the Random Forest performance under three evaluation scenarios. Keeping parcel time series fixed and translating only the geometry from Belle-Île to Sardinia yields virtually unchanged overall accuracy, weighted F1 and Cohen’s $\kappa$ with respect to the in-domain split. The slight decrease in the fine-tune setting is consistent with class imbalance effects rather than with geometric changes. These outcomes indicate that, in isolation, a pure geometric shift does not explain the typical loss of generalisation observed across regions.
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Scenario & \begin{tabular}{@{}c@{}}Overall\\accuracy\end{tabular} &
+\begin{tabular}{@{}c@{}}Average\\accuracy\end{tabular} &
+\begin{tabular}{@{}c@{}}Weighted\\F1\end{tabular} & Cohen’s $\kappa$ \\
+\midrule
+In-domain (Belle-Île) & 0.77 & 0.53 & 0.75 & 0.69 \\
+Zero-shot (Bel.. $\rightarrow$ Sardinia) & 0.78 & 0.54 & 0.76 & 0.70 \\
+Fine-tune (Sardinia)  & 0.75 & 0.50 & 0.72 & 0.66 \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Random Forest on the synthetic geometric translation. Time series per parcel are unchanged; only coordinates are shifted. The negligible differences confirm that geometry alone does not degrade performance.}
+\label{tab:synth_results}
+\end{minipage}
+\vspace{0.9em}
+
+\subsection{Cross-region benchmark on BreizhCrops (L1C)}
+We next evaluate common architectures on the FRH04 leave-one-region-out split of BreizhCrops at L1C level, and compare our LSTM to the reference results reported in the benchmark paper \citep{breizhcrops}. All runs use batch size 256 and 50 epochs on CPU.
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Model & Overall accuracy & Weighted F1 & Cohen’s $\kappa$ \\
+\midrule
+Random Forest     & 0.75 & 0.73 & 0.67 \\
+TempCNN           & 0.77 & 0.75 & 0.71 \\
+MS-ResNet         & 0.76 & 0.74 & 0.69 \\
+InceptionTime     & 0.77 & 0.76 & 0.71 \\
+OmniScaleCNN      & 0.74 & 0.72 & 0.68 \\
+LSTM              & 0.77 & 0.76 & 0.69 \\
+StarRNN           & 0.76 & 0.74 & 0.69 \\
+Transformer       & 0.78 & 0.77 & 0.72 \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Our FRH04 L1C results on the leave-one-region-out split of BreizhCrops. Values are single-run scores.}
+\label{tab:ours_frh04_l1c}
+\end{minipage}
+\vspace{0.9em}
+
+To position our LSTM numbers against the published benchmark, Table~\ref{tab:lstm_l1c_compare} reports a direct comparison. Our figures are close to the reference accuracy~0.80, F1~0.79 and $\kappa$~0.74 reported for L1C on FRH04 \citep{breizhcrops}. The small gap is attributable to random initialisation and minor setup differences. The $\pm$ values denote the standard deviation over the last five epochs of the same run.
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Metric & \begin{tabular}{@{}c@{}}Benchmark LSTM\\FRH04, L1C \citep{breizhcrops}\end{tabular} &
+\begin{tabular}{@{}c@{}}Our LSTM\\FRH04, L1C\end{tabular} \\
+\midrule
+Overall accuracy & 0.80 & 0.78\,{\small$\pm$\,0.01} \\
+Weighted F1      & 0.79 & 0.76\,{\small$\pm$\,0.01} \\
+Cohen’s $\kappa$ & 0.74 & 0.70\,{\small$\pm$\,0.01} \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Direct comparison between the L1C FRH04 LSTM reported in \citep{breizhcrops} and our reproduction (50 epochs, batch 256, CPU).}
+\label{tab:lstm_l1c_compare}
+\end{minipage}
+\vspace{0.6em}
+
+\noindent\textit{Summary.} Across models, L1C performances on FRH04 cluster between 0.74 and 0.78 in overall accuracy with consistent trends in weighted F1 and $\kappa$. Together with the synthetic translation test, these results support the view that most cross-region degradation stems from spectral and temporal variability and class distribution, rather than from the choice of spatial coordinates alone.
+
+
+\section{Discussion}
+\paragraph{When projections matter.}
+Our synthetic design is a lower bound: since features are fixed, projection effects can only emerge when parcel means are recomputed after reprojection and resampling. Equal-area, conformal and equidistant projections trade off different distortions \citep{snyder1987}; which family is preferable depends on latitude, extent and statistic of interest.
+
+\paragraph{Leakage and design.}
+Zero-shot remains valid because parcel IDs do not overlap across splits; identical features across domains are intentional to prove that coordinates alone are not a driver.
+
+\paragraph{Toward a multi-CRS benchmark.}
+A stronger protocol should recompute features under three representative families (e.g., Transverse Mercator, Albers/Lambert azimuthal equal-area, Azimuthal equidistant), with fixed EPSG codes, consistent datums and standardised resampling, reporting uncertainty across seeds.
+
+\section{Conclusions}
+Under isolated geometric translation, performance does not change, indicating that projection choice only matters insofar as it alters feature extraction. FRH04 L1C reproduction aligns with prior work \citep{breizhcrops}. A multi-CRS benchmark would quantify real projection effects and guide robust transfer learning in agricultural remote sensing.
+
+\section*{Acknowledgements}
+We thank the maintainers of the BreizhCrops and LEM+ datasets \citep{breizhcrops,oldoni2020lem} and the communities behind open-source geospatial libraries.
+
+\end{multicols}
+\bibliographystyle{abbrvnat}
+\bibliography{references}
+
+
+\end{document}

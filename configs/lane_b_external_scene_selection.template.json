@@ -1,0 +1,25 @@
+{
+  "version": "lane_b_external_scene_selection_v1",
+  "study_id": "replace_with_region_year",
+  "parcels": "data/lane_b_external/prepared/replace_with_region_year_parcels.gpkg",
+  "year": 2018,
+  "source_grid_crs": "EPSG:32630",
+  "resolution_metres": 10,
+  "padding_metres": 100,
+  "tile_cloud_cover_limit_percent": 20,
+  "date_windows": [
+    {"name": "t01", "start": "03-28", "end": "04-07"},
+    {"name": "t02", "start": "04-08", "end": "04-17"},
+    {"name": "t03", "start": "04-18", "end": "04-27"},
+    {"name": "t04", "start": "07-11", "end": "07-21"},
+    {"name": "t05", "start": "07-31", "end": "08-10"},
+    {"name": "t06", "start": "09-09", "end": "09-19"},
+    {"name": "t07", "start": "09-29", "end": "10-09"},
+    {"name": "t08", "start": "10-10", "end": "10-19"},
+    {"name": "t09", "start": "11-03", "end": "11-10"},
+    {"name": "t10", "start": "11-11", "end": "11-18"},
+    {"name": "t11", "start": "11-23", "end": "12-02"},
+    {"name": "t12", "start": "12-03", "end": "12-13"}
+  ],
+  "selection_output": "data/lane_b_external/source/selected_items/SOURCE_ITEM_MANIFEST.json"
+}

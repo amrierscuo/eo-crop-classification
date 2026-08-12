@@ -1,0 +1,12 @@
+{
+  "version": "lane_b_external_compact_subset_v1",
+  "study_id": "frh04_mainland_cell_17_453_2017",
+  "geometry": "data/lane_b_external/source/breizhcrops/2017/frh04.shp",
+  "index": "data/lane_b_external/source/breizhcrops/frh04.csv",
+  "class_mapping": "data/lane_b_external/source/breizhcrops/classmapping.csv",
+  "group_crs": "EPSG:2154",
+  "cell_size_metres": 15000,
+  "cell_x": 17,
+  "cell_y": 453,
+  "output_directory": "data/lane_b_external/prepared"
+}

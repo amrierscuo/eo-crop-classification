@@ -1,0 +1,55 @@
+{
+  "manifest_version": 1,
+  "status": "completed",
+  "python": "3.12.13 | packaged by conda-forge | (main, Aug 11 2026, 10:18:27) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "inputs": [
+    {
+      "path": "configs/direction1_rf_screen_v1.json",
+      "bytes": 3053,
+      "sha256": "4deef34f028de4bd8f993c541c2a6e6d146c56213ed9ffc0e757a8a135c1fa5a"
+    },
+    {
+      "path": "notebook_outputs/01_direction/rf_screen/RUN_MANIFEST.json",
+      "bytes": 36941,
+      "sha256": "7daeb7b718f6e783d699baacfe297b88ccb32a3c78bdfe2a0459fb408b93c038"
+    },
+    {
+      "path": "notebook_outputs/01_direction/rf_screen/RF_SCREEN_DECISION.json",
+      "bytes": 2125,
+      "sha256": "088120438a7818f31592ef0ca847ccc20ef4278f31c80d43c6ab7697558e1b8c"
+    },
+    {
+      "path": "notebook_outputs/01_direction/rf_screen/RF_OOF_PREDICTIONS.csv.gz",
+      "bytes": 9237612,
+      "sha256": "9380d9556a02192d1266a1671d2cc4b21fb08172841e3c89f6e00a5c5ed3fc24"
+    },
+    {
+      "path": "notebook_outputs/01_direction/classification_support/COMMON_CLASSIFICATION_SUPPORT.csv",
+      "bytes": 2035819,
+      "sha256": "f2a815633dcbe430334b1939d6e281ff1c07a3d8865c58f07c6fb7ec0f444055"
+    },
+    {
+      "path": "src/bootstrap_direction1_rf_screen.py",
+      "bytes": 11363,
+      "sha256": "ab8a6a4a1f49cbbe988fb82ec3cdf4f0e2dc7ed1925f53ca2487b5c86004f917"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "notebook_outputs/01_direction/rf_bootstrap/RF_PAIRED_BOOTSTRAP_COMPARISONS.csv",
+      "bytes": 91787,
+      "sha256": "bd4cdc82a3b00b8f3fb8328c452206be52ab48fe02a7c8d4336ab4a3e59e29b4"
+    },
+    {
+      "path": "notebook_outputs/01_direction/rf_bootstrap/RF_PAIRED_BOOTSTRAP_DISTRIBUTIONS.npz",
+      "bytes": 1595767,
+      "sha256": "9cdc9263b46165cc7f877d7d4cd1869949fabfc5da1a1b4b808be84bc3b92256"
+    },
+    {
+      "path": "notebook_outputs/01_direction/rf_bootstrap/RF_PAIRED_BOOTSTRAP_AUDIT.json",
+      "bytes": 1419,
+      "sha256": "f99fab9895110857cadaef12ae63a0c9be8d26c8150dd199d7b3b3efd4563700"
+    }
+  ]
+}

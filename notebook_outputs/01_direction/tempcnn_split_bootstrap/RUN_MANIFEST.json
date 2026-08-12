@@ -1,0 +1,70 @@
+{
+  "manifest_version": 1,
+  "status": "completed",
+  "python": "3.12.13 | packaged by conda-forge | (main, Aug 11 2026, 10:18:27) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "inputs": [
+    {
+      "path": "configs/direction1_tempcnn_split_bootstrap_v1.json",
+      "bytes": 1505,
+      "sha256": "7de741aa58566622fb84e63315f123eb6301813dfbe3717905129c95d8d8aa76"
+    },
+    {
+      "path": "configs/direction1_tempcnn_primary_v1.json",
+      "bytes": 4197,
+      "sha256": "c83f06cc19bbe46fa44bb8f59c6620f27579c29b1dd563154528f0668b740819"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/RUN_MANIFEST.json",
+      "bytes": 145521,
+      "sha256": "5ea14a05343a3f86dcf2a2a135e1f12f07cd1bea203879b68006bcadea4e9e1f"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/TEMPCNN_PRIMARY_DECISION.json",
+      "bytes": 2045,
+      "sha256": "ee7a8f2c118542f5eeccf70913d1f60331be5fea2f2228bf005c46b826a536a8"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/TEMPCNN_PRIMARY_AUDIT.json",
+      "bytes": 482,
+      "sha256": "f9b164ad3640982aa7730c26fd09a29226ea9a33721d727e0ed7ace6c1fcaac1"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/TEMPCNN_OOF_PREDICTIONS.csv.gz",
+      "bytes": 12587821,
+      "sha256": "f51d7c33f1c75f823904f072e8e60da466919724241ecd7253cea015f5dad2ea"
+    },
+    {
+      "path": "notebook_outputs/01_direction/classification_support/COMMON_CLASSIFICATION_SUPPORT.csv",
+      "bytes": 2035819,
+      "sha256": "f2a815633dcbe430334b1939d6e281ff1c07a3d8865c58f07c6fb7ec0f444055"
+    },
+    {
+      "path": "src/direction1_paired_bootstrap.py",
+      "bytes": 2521,
+      "sha256": "8556872f8e3be2fa0c19010afe4c0d807a88bd4386609a8c082c64ca836bbcf8"
+    },
+    {
+      "path": "src/bootstrap_direction1_tempcnn_splits.py",
+      "bytes": 11479,
+      "sha256": "28d8530c241a5e68f8da96fd9f5426ce5f3b34072a5f6e719e689b68cf636115"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_split_bootstrap/TEMPCNN_SPLIT_BOOTSTRAP_COMPARISONS.csv",
+      "bytes": 35037,
+      "sha256": "b964effac3658d1fc85cea9ce76c07ead6f5fdc3c9037a671e68aa5e941940b8"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_split_bootstrap/TEMPCNN_SPLIT_BOOTSTRAP_DISTRIBUTIONS.npz",
+      "bytes": 691704,
+      "sha256": "34699161adb2ec3ec973527578b19c98c65ca6aadbb7f1006b40cb7ea2bc2edc"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_split_bootstrap/TEMPCNN_SPLIT_BOOTSTRAP_AUDIT.json",
+      "bytes": 1636,
+      "sha256": "2bfeadf28df1d22bf3cac067330a38d02fd76eb137d6c7e6d74e865d785f2849"
+    }
+  ]
+}

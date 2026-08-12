@@ -1,0 +1,47 @@
+{
+  "lock_version": 1,
+  "clone_policy": "shallow working clones; do not edit upstream checkouts",
+  "repositories": [
+    {
+      "name": "cropharvest",
+      "url": "https://github.com/nasaharvest/cropharvest.git",
+      "branch": "main",
+      "commit": "aa3c94a667a737bd14329b53da3b5475607bda5f",
+      "commit_date": "2024-04-30T22:10:53+08:00",
+      "shallow": true
+    },
+    {
+      "name": "MultiviewCropClassification",
+      "url": "https://github.com/fmenat/MultiviewCropClassification.git",
+      "branch": "main",
+      "commit": "5ef7817a365f49010047de87fbcda8327b4b0038",
+      "commit_date": "2025-05-11T15:31:47-04:00",
+      "shallow": true
+    },
+    {
+      "name": "pastis-benchmark",
+      "url": "https://github.com/VSainteuf/pastis-benchmark.git",
+      "branch": "main",
+      "commit": "43a0eceb9f40a6e6b0863b1a591407877812efcc",
+      "commit_date": "2024-08-20T16:00:01+02:00",
+      "shallow": true
+    },
+    {
+      "name": "torchgeo",
+      "url": "https://github.com/torchgeo/torchgeo.git",
+      "branch": "main",
+      "commit": "c1a045e785efd7ae4b4377d618a6e6cf1bbc4309",
+      "commit_date": "2026-08-11T20:13:32Z",
+      "shallow": true,
+      "checkout": "sparse: torchgeo, docs/tutorials, docs/api, tests/conf"
+    },
+    {
+      "name": "utae-paps",
+      "url": "https://github.com/VSainteuf/utae-paps.git",
+      "branch": "main",
+      "commit": "987874e27a98bb399277f2d55eb010744d26f881",
+      "commit_date": "2024-08-20T15:48:27+02:00",
+      "shallow": true
+    }
+  ]
+}

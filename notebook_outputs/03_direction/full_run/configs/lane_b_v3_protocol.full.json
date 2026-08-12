@@ -1,0 +1,79 @@
+{
+  "all_touched": false,
+  "block_sizes_metres": [
+    1000,
+    2000,
+    5000
+  ],
+  "comparisons": [
+    {
+      "alternative": "utm30_bilinear",
+      "name": "native_kernel_control",
+      "reference": "utm30_nearest"
+    },
+    {
+      "alternative": "lambert93_nearest",
+      "name": "crs_effect_nearest",
+      "reference": "utm30_nearest"
+    },
+    {
+      "alternative": "lambert93_bilinear",
+      "name": "crs_plus_kernel_effect",
+      "reference": "utm30_nearest"
+    },
+    {
+      "alternative": "lambert93_bilinear",
+      "name": "kernel_effect_lambert93",
+      "reference": "lambert93_nearest"
+    }
+  ],
+  "conditions": [
+    {
+      "name": "utm30_nearest",
+      "resampling": "nearest",
+      "target_crs": "EPSG:32630"
+    },
+    {
+      "name": "utm30_bilinear",
+      "resampling": "bilinear",
+      "target_crs": "EPSG:32630"
+    },
+    {
+      "name": "lambert93_nearest",
+      "resampling": "nearest",
+      "target_crs": "EPSG:2154"
+    },
+    {
+      "name": "lambert93_bilinear",
+      "resampling": "bilinear",
+      "target_crs": "EPSG:2154"
+    }
+  ],
+  "evaluation_output_directory": "C:\\Users\\Gysgh\\Documents\\Codex\\2026-08-10\\3\\outputs\\crop_recovered_project\\notebook_outputs\\03_direction\\full_run\\belle_v3\\spatial_cv",
+  "feature_output_directory": "C:\\Users\\Gysgh\\Documents\\Codex\\2026-08-10\\3\\outputs\\crop_recovered_project\\notebook_outputs\\03_direction\\full_run\\belle_v3\\features",
+  "folds": 5,
+  "grid_origin": [
+    0,
+    0
+  ],
+  "group_crs": "EPSG:2154",
+  "id_column": "parcel_id",
+  "label_column": "class_id",
+  "minimum_class_count": 10,
+  "parcels": "data/lane_b_pilot/prepared/belle_ile_2017_l2a_parcels.gpkg",
+  "reference_condition": "utm30_nearest",
+  "reflectance_scale": 0.0001,
+  "resolution_metres": 10,
+  "seeds": [
+    101,
+    203,
+    307,
+    409,
+    503
+  ],
+  "source_manifest": "data/lane_b_v3/source/sentinel2_l2a_extended/SOURCE_MANIFEST.json",
+  "split_registry_directory": "data/lane_b_v3/split_registries",
+  "study_id": "belle_ile_2017_extended",
+  "trees": 250,
+  "version": "lane_b_v3_locked_protocol_v1"
+}

@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "study_id": "direction1_geometry_grid_multiview_crop_classification_v4",
+  "status": "frozen_before_paper_table_generation",
+  "contracts": [
+    {
+      "id": "full_geometry_decision",
+      "path": "notebook_outputs/01_direction/full_geometry/FULL_GEOMETRY_DECISION.json",
+      "sha256": "73823df05c76cfedead48f570ebb194f840d71adc826bc74f7289767fb801613"
+    },
+    {
+      "id": "classification_support_audit",
+      "path": "notebook_outputs/01_direction/classification_support/CLASSIFICATION_SUPPORT_AUDIT.json",
+      "sha256": "94551eae0d18f5e00fce103bfa7f3480cda9ffa2c4c5aff4f2bc7b056a70431f"
+    },
+    {
+      "id": "classification_support",
+      "path": "notebook_outputs/01_direction/classification_support/COMMON_CLASSIFICATION_SUPPORT.csv",
+      "sha256": "f2a815633dcbe430334b1939d6e281ff1c07a3d8865c58f07c6fb7ec0f444055"
+    },
+    {
+      "id": "model_matrix_audit",
+      "path": "notebook_outputs/01_direction/model_matrix/MODEL_MATRIX_AUDIT.json",
+      "sha256": "5965902fa3c2e4228725fce64a8d7d0dc037c22cd7b02230f392c95e456fd376"
+    },
+    {
+      "id": "rf_manifest",
+      "path": "notebook_outputs/01_direction/rf_screen/RUN_MANIFEST.json",
+      "sha256": "7daeb7b718f6e783d699baacfe297b88ccb32a3c78bdfe2a0459fb408b93c038"
+    },
+    {
+      "id": "rf_bootstrap_manifest",
+      "path": "notebook_outputs/01_direction/rf_bootstrap/RUN_MANIFEST.json",
+      "sha256": "a37c84e2a3beffc07159082b596c605dbcdd6fa64404b438590ebd4fb0124a3d"
+    },
+    {
+      "id": "tempcnn_primary_manifest",
+      "path": "notebook_outputs/01_direction/tempcnn_primary/RUN_MANIFEST.json",
+      "sha256": "5ea14a05343a3f86dcf2a2a135e1f12f07cd1bea203879b68006bcadea4e9e1f"
+    },
+    {
+      "id": "tempcnn_primary_audit",
+      "path": "notebook_outputs/01_direction/tempcnn_primary/TEMPCNN_PRIMARY_AUDIT.json",
+      "sha256": "f9b164ad3640982aa7730c26fd09a29226ea9a33721d727e0ed7ace6c1fcaac1"
+    },
+    {
+      "id": "tempcnn_bootstrap_manifest",
+      "path": "notebook_outputs/01_direction/tempcnn_bootstrap/RUN_MANIFEST.json",
+      "sha256": "6099c4eb998fe8050997ad474d8a8ed9a7db0442ae7c1e7c492b0f0b04bb80e5"
+    },
+    {
+      "id": "tempcnn_bootstrap_audit",
+      "path": "notebook_outputs/01_direction/tempcnn_bootstrap/TEMPCNN_PAIRED_BOOTSTRAP_AUDIT.json",
+      "sha256": "96daf8f15f149133b7b7183076d88e6c3fadd46ae2088584a908819c2c90d94f"
+    },
+    {
+      "id": "tempcnn_bootstrap_comparisons",
+      "path": "notebook_outputs/01_direction/tempcnn_bootstrap/TEMPCNN_PAIRED_BOOTSTRAP_COMPARISONS.csv",
+      "sha256": "ea72f753355344ad743225df4992dd5ae69107067d8f9d73818898b97f1b15ca"
+    },
+    {
+      "id": "split_bootstrap_manifest",
+      "path": "notebook_outputs/01_direction/tempcnn_split_bootstrap/RUN_MANIFEST.json",
+      "sha256": "3ad79ab13d5a8c52f87cf19335385b4deb2df0ce5c4e130a7f5e527630cec0c0"
+    },
+    {
+      "id": "split_bootstrap_audit",
+      "path": "notebook_outputs/01_direction/tempcnn_split_bootstrap/TEMPCNN_SPLIT_BOOTSTRAP_AUDIT.json",
+      "sha256": "2bfeadf28df1d22bf3cac067330a38d02fd76eb137d6c7e6d74e865d785f2849"
+    },
+    {
+      "id": "split_bootstrap_comparisons",
+      "path": "notebook_outputs/01_direction/tempcnn_split_bootstrap/TEMPCNN_SPLIT_BOOTSTRAP_COMPARISONS.csv",
+      "sha256": "b964effac3658d1fc85cea9ce76c07ead6f5fdc3c9037a671e68aa5e941940b8"
+    },
+    {
+      "id": "estimator_bootstrap_manifest",
+      "path": "notebook_outputs/01_direction/tempcnn_vs_rf_bootstrap/RUN_MANIFEST.json",
+      "sha256": "329a7e76fff0e9b72bdf2cc5e41772b564d0e96456743f580b8847b04f7c8298"
+    },
+    {
+      "id": "estimator_bootstrap_audit",
+      "path": "notebook_outputs/01_direction/tempcnn_vs_rf_bootstrap/TEMPCNN_VS_RF_BOOTSTRAP_AUDIT.json",
+      "sha256": "f48e0050f587584b06d036743803c0f85833d14c070953478ab61c1a4d5f9c96"
+    },
+    {
+      "id": "estimator_bootstrap_comparisons",
+      "path": "notebook_outputs/01_direction/tempcnn_vs_rf_bootstrap/TEMPCNN_VS_RF_BOOTSTRAP_COMPARISONS.csv",
+      "sha256": "c25c9bc725024009dba872c713b02fb611b256d6e9dff342c7894b2d57898897"
+    }
+  ],
+  "primary_focus": {
+    "split_regime": "spatial_5000m",
+    "grid_condition": "native_reference",
+    "geometry_condition": "oracle_reference_instances"
+  },
+  "uncertainty_scope": "Paired cluster-bootstrap intervals are conditional on the frozen fitted OOF models and do not include between-seed retraining variance.",
+  "geometry_scope": "The three non-oracle geometries are empirical Rwanda-calibrated proxy conditions, not direct neural inference on PASTIS-R.",
+  "population_scope": "Classification is evaluated on the fixed common matched-parcel cohort that survives all four geometry conditions."
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "study_id": "direction1_geometry_grid_multiview_crop_classification_v3",
+  "status": "common_support_and_feature_extractor_verified_ready_for_full_extraction",
+  "base_full_stage": {
+    "path": "configs/direction1_full_stage_v2.json",
+    "sha256": "a49986fb079d77c92e5d3fc8e6c494f539dde11b700fce6a9291d65360107ed8"
+  },
+  "common_support": {
+    "path": "notebook_outputs/01_direction/classification_support/COMMON_CLASSIFICATION_SUPPORT.csv",
+    "audit": "notebook_outputs/01_direction/classification_support/CLASSIFICATION_SUPPORT_AUDIT.json",
+    "audit_sha256": "94551eae0d18f5e00fce103bfa7f3480cda9ffa2c4c5aff4f2bc7b056a70431f",
+    "manifest": "notebook_outputs/01_direction/classification_support/RUN_MANIFEST.json",
+    "manifest_sha256": "3eb1f0fefb55e64238bec3cbadf8ba98009cc1ebe265a58d3526a9eb1e239387",
+    "samples": 13042,
+    "geometry_conditions": 4,
+    "grid_conditions": 3,
+    "expected_feature_rows": 156504
+  },
+  "monthly_feature_contract": {
+    "months": [
+      "2018-09", "2018-10", "2018-11", "2018-12",
+      "2019-01", "2019-02", "2019-03", "2019-04",
+      "2019-05", "2019-06", "2019-07", "2019-08",
+      "2019-09", "2019-10", "2019-11", "2019-12"
+    ],
+    "channels": [
+      "B02", "B03", "B04", "B05", "B06", "B07", "B08", "B8A", "B11", "B12",
+      "S1A_0", "S1A_1", "S1A_2", "S1D_0", "S1D_1", "S1D_2"
+    ],
+    "sensor_presence_order": ["s2", "s1a", "s1d"],
+    "temporal_aggregation": "Per-pixel arithmetic mean of all acquisitions in each fixed calendar month.",
+    "missing_month_value": 0.0,
+    "missingness": "Retain a binary month-by-sensor presence matrix; never infer presence from feature values.",
+    "parcel_aggregation": "Arithmetic mean across pixels belonging to the condition-specific parcel instance after the grid condition.",
+    "stored_units": "Released source values converted to float32; fold-specific scaling is deferred to model preprocessing.",
+    "preprocessing_rule": "Fit imputation/scaling on each training fold only and reuse it unchanged on validation/test.",
+    "shard_unit": "One NPZ per PASTIS patch with common-support samples."
+  },
+  "feature_extractor_audit": {
+    "path": "notebook_outputs/01_direction/feature_extraction_audit/FEATURE_EXTRACTION_AUDIT.json",
+    "sha256": "a4418293b2c7df1354a779a4141930e4b77ce01a663bf0638bdda1f000be7e0e",
+    "manifest": "notebook_outputs/01_direction/feature_extraction_audit/RUN_MANIFEST.json",
+    "manifest_sha256": "fb92ed384aa5b6ef56554fe43fbbab3c6f758c01b5c6b54ee66976c6888b1be4",
+    "batched_equals_frozen_roundtrip_bitwise": true
+  },
+  "grid_registry_manifest": {
+    "path": "notebook_outputs/01_direction/grid_block_registry/RUN_MANIFEST.json",
+    "sha256": "efb879484d162223efac4f3c32862d7e5c085a469d99caf1440a506c872bf487"
+  },
+  "final_support_rule": "Primary factorial modelling uses only samples whose parcel mask remains non-empty in every one of the 12 geometry-by-grid cells. Vanished masks remain in the audit and end-to-end accounting."
+}

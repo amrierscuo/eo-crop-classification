@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "site_id": "direction1_crop_classification_results_v1",
+  "status": "verified",
+  "frozen_contracts": [
+    {
+      "path": "notebook_outputs/01_direction/paper_tables/RUN_MANIFEST.json",
+      "bytes": 9688,
+      "sha256": "b138f9fda04b04c206a3faabd41614921b0d1afcd193bd0163bcf03e936212fa"
+    },
+    {
+      "path": "notebook_outputs/01_direction/grid_block_registry/RUN_MANIFEST.json",
+      "bytes": 1887,
+      "sha256": "efb879484d162223efac4f3c32862d7e5c085a469d99caf1440a506c872bf487"
+    },
+    {
+      "path": "notebook_outputs/01_direction/spatial_folds/RUN_MANIFEST.json",
+      "bytes": 1687,
+      "sha256": "369f5d4f4d804bef4681d623075fb293cc8c408f80f32cf5088eb41317315637"
+    },
+    {
+      "path": "notebook_outputs/01_direction/notebook_final/NOTEBOOK_AUDIT.json",
+      "bytes": 756,
+      "sha256": "e89d3de7012be8b86f9f395ad7152ae201d4f00cd2120390e08e51e9894a40db"
+    },
+    {
+      "path": "notebook_outputs/01_direction/inference_tool_smoke/SMOKE_AUDIT.json",
+      "bytes": 789,
+      "sha256": "40fb8237f9a707ca0dbf1147e3685970f35abbf338cc16c805d4cc37f69b3376"
+    }
+  ],
+  "scope": {
+    "included": "Derived result tables, paper figures, notebooks, patch/block geometries and tool documentation.",
+    "excluded": "Raw Sentinel-1/Sentinel-2 rasters, parcel masks, caches and model checkpoints."
+  }
+}

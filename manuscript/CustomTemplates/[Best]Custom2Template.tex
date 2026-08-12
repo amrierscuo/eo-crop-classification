@@ -1,0 +1,417 @@
+% ==================== ELSEVIER-STYLE PREAMBLE ====================
+\documentclass[a4paper,10pt]{article}
+
+% ==== Basic packages ====
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[absolute,overlay]{textpos}
+\usepackage[square,numbers,sort&compress]{natbib}
+\setcitestyle{square,numbers}%optional
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{color, xcolor}
+\usepackage{hyperref}
+\usepackage[all]{hypcap}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{amssymb,amsmath}
+\usepackage{titlesec}
+\usepackage[skins]{tcolorbox}
+\usepackage{tikz}
+\usepackage{calc}
+\usepackage{transparent}
+\usepackage{mathptmx}
+\usepackage{pdflscape}
+\usepackage{float}
+
+
+% Gestione microtipografica e spezzatura URL
+\usepackage[final]{microtype}
+\usepackage{xurl}
+\urlstyle{same}
+\Urlmuskip=0mu plus 2mu\relax
+
+% Link spezzabili
+\hypersetup{breaklinks=true}
+
+% Fallback elastico per paragrafi “stretti”
+\setlength{\emergencystretch}{1.5em}
+
+% (opzionale) dizionario di sillabazione
+%\hyphenation{BreizhCrops geo-spatial reprojection multi-CRS Sardinia Belle-Île}
+
+
+% ==== Box image parameters ====
+\setlength{\fboxsep}{2pt}
+\setlength{\fboxrule}{0.6pt}
+
+% ================== Section and subsection styles (Elsevier) ==================
+\titleformat{\section}
+  {\normalfont\bfseries\large}
+  {\thesection}
+  {1em}
+  {}
+
+\titleformat{\subsection}
+  {\normalfont\itshape\normalsize}
+  {\thesubsection}
+  {1em}
+  {}
+
+\titleformat{\subsubsection}
+  {\normalfont\normalsize}
+  {\thesubsubsection}
+  {1em}
+  {}
+
+% ==== Margins for Computers and Electronics in Agriculture ====
+\geometry{a4paper, left=0.6cm, right=0.6cm, top=2cm, bottom=2cm}
+
+% ==== Link colours ====
+\hypersetup{
+    colorlinks=true,
+    linkcolor=cyan!60!black,
+    urlcolor=cyan!60!black,
+    citecolor=cyan!60!black
+}
+
+% ==== Title spacing ====
+\titlespacing*{\section}{0pt}{1.6em}{1em}
+\titlespacing*{\subsection}{0pt}{1.2em}{0.8em}
+
+% ==== Thick horizontal rule ====
+\newcommand{\thickhline}{\noindent\rule[1ex]{\linewidth}{1.5pt}}
+
+% ==== Authors (modify as necessary) ====
+\newcommand{\authorblock}{%
+\begin{raggedright}
+    \textbf{First A. Author}\textsuperscript{\textcolor{blue}{a}},
+    \textbf{Second B. Author}\textsuperscript{\textcolor{blue}{b}},
+    \textbf{Third C. Author}\textsuperscript{\textcolor{blue}{a,b,*}}\\[3pt]
+    \textsuperscript{\textcolor{blue}{a}} Department of Computer Science, University X, City, Country \\
+    \textsuperscript{\textcolor{blue}{b}} Institute of ---, University Y, City, Country \\
+    \textsuperscript{\textcolor{blue}{*}}Corresponding author: author@email.com
+\end{raggedright}}
+
+% ==== Article Info + Abstract in Elsevier style ====
+\newenvironment{artinfoabstract}{%
+    \noindent
+    \begin{minipage}[t]{0.36\textwidth}
+        \vspace{0pt}
+        \small
+        \textbf{A R T I C L E \hspace{2pt} I N F O}\\[3pt]
+        \hrule
+        \vspace{0.2cm}
+        \noindent\textbf{Keywords:}\\
+        Precision agriculture; remote sensing; Sentinel-2; crop mapping;
+        transferability; domain generalisation; map projections;
+        coordinate reference systems; reprojection\\[10pt]
+        \textbf{Article history:} \\
+        Received xxx; \\
+        Received in revised form xxx; \\
+        Accepted xxx; \\
+        Available online xxx\\
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.60\textwidth}
+        \vspace{0pt}
+        \small
+        \textbf{A B S T R A C T}\\[3pt]
+}{%
+    \end{minipage}
+    \vspace{5pt}
+}
+
+% ==== Column separation ====
+\setlength{\columnsep}{0.5cm}
+
+% ================== BEGIN DOCUMENT ==================
+\begin{document}
+
+% ---- Top info and logos ----
+\setlength{\TPHorizModule}{1cm}
+\setlength{\TPVertModule}{1cm}
+\begin{center}
+{\color{cyan!60!black}\small
+Computers and Electronics in Agriculture n° (2025)}
+\end{center}
+\hrule
+\vspace{3mm}
+
+\noindent
+\begin{minipage}[t]{0.18\textwidth}
+  \raggedright
+   \transparent{0}
+    \includegraphics[height=1.1cm]{img/logo/ElsevierLogo.jpg}%
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.64\textwidth}
+  \colorbox{gray!10}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \begin{center}
+      Contents lists available at
+      \href{https://www.sciencedirect.com/journal/computers-and-electronics-in-agriculture}{ScienceDirect}\\[2pt]
+      \textbf{Computers and Electronics in Agriculture}\\[2pt]
+      \textit{journal homepage:}
+      \href{https://www.elsevier.com/locate/compag}{\nolinkurl{elsevier.com/locate/compag}}
+      \end{center}
+    }
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.18\textwidth}
+  \raggedleft
+  \transparent{0}
+    \includegraphics[height=1.1cm]{img/logo/CEALogo.jpg}%
+\end{minipage}
+
+\vspace{0.28cm}
+\thickhline
+
+% --- Large logos, optional ---
+\begin{textblock*}{2.2cm}(1.2cm,3.1cm)
+  \fbox{ \includegraphics[height=2.2cm]{img/logo/ElsevierLogo.jpg} }
+\end{textblock*}
+\begin{textblock*}{2.2cm}(16.5 cm,3.1cm)
+  \fbox{ \includegraphics[height=2.2cm]{img/logo/CEALogo.jpg} }
+\end{textblock*}
+
+% ================== TITLE, AUTHORS, ABSTRACT ==================
+\vspace{3mm}
+\begin{center}
+    \Large\textbf{Beyond Coordinates: Geometry Reprojection and Spectral-Temporal Factors Shaping Transferability in Parcel-Level Crop Mapping}
+\end{center}
+\authorblock
+\hrule
+\vspace{3mm}
+
+% ====== Article Info + Abstract ======
+\begin{sloppypar}
+\begin{artinfoabstract}
+\hrule
+\vspace{0.2cm}
+Transferability across years and regions is a central challenge for machine learning on satellite image time series in precision agriculture. We review domain shift in crop type mapping with an emphasis on spectral, temporal, and geometric factors, clarifying when coordinate reference systems (CRSs) and map projections can affect feature extraction. We use \textit{transferability} in a domain-generalisation sense: performance on unseen temporal or spatial targets without target labels. To isolate geometry, we design a synthetic \emph{geometry-only} experiment that translates parcel polygons from Belle-Île (France) to Sardinia while freezing each parcel’s Sentinel-2 time series. The resulting performance differences are negligible (generalisation gap $\Delta \approx 0$), indicating that spatial coordinates alone do not degrade accuracy. We then reproduce the BreizhCrops FRH04 leave-one-region-out benchmark at L1C level, obtaining LSTM scores close to published baselines, and observe a compact performance band across diverse architectures. Taken together, the results show that cross-region degradation is driven mainly by spectral–temporal variability and class distribution, whereas projection choice matters only when features are recomputed after reprojection and resampling. We conclude with a practical protocol for multi-CRS evaluation that fixes EPSG, grid origin, resolution, and resampling, and we outline reporting practices (per-class variance, uncertainty) to make CRS effects measurable and reproducible.
+\end{artinfoabstract}
+\end{sloppypar}
+
+\vspace{1mm}
+\thickhline
+
+% \usepackage{booktabs, multirow, array}
+% ================== BEGIN TEXT IN TWO COLUMNS ==================
+\begin{multicols}{2}
+
+\section{Introduction}
+Machine learning applied to satellite image time series (SITS) is increasingly used in precision agriculture for crop-type mapping, crop health monitoring, and decision support \citep{zhang2021monitoring,jindo2021potential}. Yet, models trained in one region often generalise poorly elsewhere due to \emph{domain shift}. In agricultural remote sensing, such shifts arise from spectral differences (sensors/atmosphere), temporal phenology (climate, management calendars), and geometric factors linked to spatial representation and map projections \citep{breizhcrops2020isprs,oldoni2020lem}. While most works emphasise spectral–temporal variability, projection choices also change area, distance, and shape distortions, with repercussions on parcel masks, raster resampling, and feature computation \citep{snyder1987}.
+
+Recent public benchmarks have helped standardise cross-region evaluation and model comparison: \emph{BreizhCrops} for European parcels and \emph{LEM+} for tropical systems \citep{breizhcrops2020isprs,oldoni2020lem}, complemented by multi-year, multi-country resources such as \emph{Sen4AgriNet} that emphasise transfer across seasons and borders \citep{sykas2022sen4agrinet}. On the modelling side, time-series deep learners (e.g., TempCNN, InceptionTime, attention-based pixel-set encoders) are now strong SITS baselines \citep{pelletier2019tempcnn,fawaz2020inceptiontime,garnot2020pse}. To mitigate domain shift without extensive relabelling, the literature explores representation learning and domain adaptation from invariant features to adversarial alignment \citep{bengio2013representation,bendavid2010,ganin2016dann} yet practical transfer remains challenging, particularly when labels are scarce in the target \citep{cropmappingnolabels2023}.
+
+At the same time, operational case studies illustrate that robust SITS pipelines can already inform territorial management, e.g., mapping olive-grove abandonment with Sentinel-2 and machine learning and serving results via a web-GIS to stakeholders \citep{volpi2023detecting}. This operational perspective, together with broader reflections on interactive platforms for plant health and land management, has also been discussed in recent academic work \citep{aresu2024thesis}. Despite these advances, the isolated role of coordinate reference systems (CRSs) and projection families (cylindrical, conic, planar) is under-examined in crop mapping: if parcel-level features are \emph{recomputed} after reprojection, distortions and resampling may propagate to the learning signal; conversely, if features are held fixed and only coordinates change, accuracy should be largely unaffected \citep{snyder1987}.
+
+In this paper we: (i) clarify where CRS choices can affect SITS features; (ii) design a synthetic geometric test by translating parcel geometries from Belle-Île (UTM~30N) to Sardinia (UTM~32N) while \emph{freezing} each parcel’s Sentinel-2 time series; (iii) reproduce the \emph{BreizhCrops} FRH04 leave-one-region-out results at L1C level to anchor findings to a known benchmark \citep{breizhcrops2020isprs}; and (iv) motivate a multi-CRS evaluation protocol that recomputes features under representative projections only when needed, aligning methodological rigour with operational needs \citep{volpi2023detecting,aresu2024thesis}.
+
+\section{Related work}
+Public benchmarks standardised evaluation for crop-type mapping under geographic transfer. In Europe, \emph{BreizhCrops} provides parcel-level Sentinel-2 time series with leave-one-region-out splits, while \emph{LEM+} offers monthly land-use labels in tropical systems \citep{breizhcrops2020isprs,oldoni2020lem}. Broader, multi-year resources (ex:\emph{Sen4AgriNet}) emphasise robustness across seasons and borders with harmonised labels, encouraging tests of temporal \& spatial generalisation \citep{sykas2022sen4agrinet}.
+
+On the modelling side, deep time-series learners have become strong baselines for SITS: Temporal CNNs, Inception-style 1D CNNs, and attention-based pixel-/set-encoders consistently perform well on parcel reflectance sequences \citep{pelletier2019tempcnn,fawaz2020inceptiontime,garnot2020pse}. To mitigate domain shift when target labels are scarce, work on representation learning and domain adaptation explores invariant features and adversarial alignment \citep{bengio2013representation,bendavid2010,ganin2016dann}. Despite progress, recent studies still report gaps under cross-region or cross-year transfer, motivating training across multiple seasons and careful data curation \citep{cropmappingnolabels2023,sykas2022sen4agrinet}.
+
+Operational applications show that mature SITS pipelines can already support territory management: for example, Sentinel-2 with machine learning was used to map olive-grove abandonment and expose results through a web-GIS for stakeholders \citep{volpi2023detecting}. This aligns with a broader push toward interactive platforms connecting remote-sensing analytics with decision support in precision agriculture \citep{aresu2024thesis}.
+
+A comparatively under-explored piece is the cartographic layer. While reviews highlight spectral and temporal sources of shift \citep{zhang2021monitoring,jindo2021potential}, the isolated role of coordinate reference systems (CRSs) and map projection families is seldom tested. Projection choices (cylindrical, conic, planar) trade off area, angle, and distance, and when rasters are reprojected and parcel features recomputed, distortions and resampling can propagate into the learning signal \citep{snyder1987}. Conversely, when features are held fixed and only coordinates change, projection effects should be minimal, an assumption our experiments scrutinise alongside benchmark replications on \emph{BreizhCrops} cartographic distortions \citep{snyder1987}.
+
+\subsection{Taxonomy of domain shift}
+We consider spectral, temporal and geometric shifts. Projection surfaces can be grouped into cylindrical, conic and planar families, each trading off area, angle and distance distortions \citep{snyder1987}. When parcel features are recomputed after reprojection, such distortions may propagate to time series; if features are held fixed, pure coordinate changes should have little effect.
+
+\section{Datasets and CRSs}
+We use BreizhCrops as primary benchmark \citep{breizhcrops2020isprs}. Belle-Île (France) falls in UTM~30N and Sardinia (Italy) in UTM~32N. All vector layers are handled in WGS84/UTM (EPSG:32630 and EPSG:32632, metres), avoiding datum changes; EPSG:4326 (degrees) is used only for map display. Parcels are polygons.
+
+\paragraph{Time-series format.}
+Each parcel is associated with a Sentinel-2 sequence of reflectances: per-date parcel means are computed from cloud-screened images (TOA or BOA, depending on the source), yielding a tensor of shape $T \times B$ (time steps $\times$ bands) covering visible, NIR, red-edge and SWIR at 10–20\,m. Missing dates are handled via masking or linear interpolation; for cross-region comparability we also consider monthly median/medoid composites \citep{sykas2022sen4agrinet}. This representation is compatible with common SITS classifiers (e.g., TempCNN, Inception-style 1D CNNs, attention encoders) \citep{pelletier2019tempcnn,fawaz2020inceptiontime,garnot2020pse}.
+
+\paragraph{Synthetic translation dataset.}
+To isolate the geometric component of domain shift, we build a \emph{synthetic reprojected dataset} by translating each Belle-Île parcel to Sardinia’s coordinate frame while preserving its shape, adjacency and identifiers. Crucially, \emph{parcel time series are kept fixed}: no raster reprojection or resampling is performed and no feature is recomputed. This produces a target with identical spectral–temporal content but different coordinates, allowing us to test whether geometry alone impacts performance.
+
+\begin{figure}[H]
+  \centering
+  {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.35pt}%
+  \fcolorbox{black!80}{white}{\includegraphics[width=\columnwidth]{img/Reproj_ile_Sardinia.png}}}
+  \caption{Belle-Île (left) and its synthetic translation into Sardinia (right). Polygons are copied 1:1 in projected space (WGS84/UTM), centroids shown for reference. Per-parcel Sentinel-2 time series remain unchanged, so any performance variation reflects geometry-only effects.}
+  \label{fig:reproj_translation}
+\end{figure}
+
+\section{Methods}
+Figure~\ref{fig:workflow_crs} summarises the end-to-end pipeline used in this study: starting from dataset intake (BreizhCrops/LEM+, parcels with Sentinel-2 L1C time series), we \emph{inspect the geometry CRS} (Geographic/EPSG:4326 vs Projected WGS84, e.g., UTM 30N/32N) and recall the main projection categories (Transverse Mercator/UTM, conic LCC/Albers, azimuthal equal-area/equidistant). The workflow then branches into: (i) a \emph{synthetic geometric translation} where parcel time series are kept fixed (no resampling), and (ii) a \emph{projection-sensitive path} where rasters are reprojected and parcel means recomputed. Both paths converge to the common evaluation protocol and metrics.
+\end{multicols}
+
+\vspace{0.2cm}
+\hrule
+\vspace{0.2cm}
+\noindent\begin{minipage}{\linewidth}
+\centering
+{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.35pt}%
+\fcolorbox{black!80}{white}{\includegraphics[width=\linewidth]{img/Res.png}}}
+\captionof{figure}{Workflow used in the paper. Left: CRS inspection and selection of a regional projected CRS (WGS84, e.g., UTM 30N/32N). Centre: overview of projection categories (Transverse Mercator/UTM, Lambert Conformal Conic/Albers, azimuthal equal area/equidistant) and the tiling thought experiment (L\textsubscript{min} vs L\textsubscript{max}). Bottom: two branches: geometry only (features frozen) and projection sensitive (features recomputed), leading to evaluation and conclusions.}
+\label{fig:workflow_crs}
+\end{minipage}
+\vspace{0.2cm}
+\hrule
+\vspace{0.5em}
+
+\begin{multicols}{2}
+    
+\subsection{Synthetic geometric translation}
+We translate each Belle-Île polygon so it falls within Sardinia’s bounding box in projected coordinates and re-express it in UTM~32N. Time series per parcel are left untouched, testing the null hypothesis that coordinates alone do not alter performance.
+
+\subsection{Evaluation protocol}
+We consider three scenarios: (i) \textbf{In-domain} (train/test on Belle-Île), (ii) \textbf{Zero-shot} (train on Belle-Île, test on the translated copies in Sardinia), (iii) \textbf{Fine-tune} (train/test on the translated set). Train/test are disjoint at parcel ID level to avoid leakage.
+
+\subsection{Models and metrics}
+We report a Random Forest (e.g.,500 trees) baseline \citep{breizhcrops2020isprs}. To contextualise results we reproduce FRH04 L1C with several temporal models. Metrics: overall accuracy, \textit{macro} accuracy, weighted F1, and Cohen’s kappa.
+
+\section{Transferability after geometric reprojection}
+Our synthetic test shows that a \emph{geometry-only} shift (Belle-Île $\rightarrow$ Sardinia with parcel time series frozen) leaves performance essentially unchanged (Table~\ref{tab:synth_results}). This implies that cross-region degradation observed in practice is driven primarily by \emph{spectral–temporal} differences rather than spatial coordinates per se. In other words, \textit{transferability} in crop mapping depends on how well models accommodate interannual phenology, climate anomalies and crop management, much more than on the map projection in which features are expressed.
+
+\subsection{Time-series representation and dataset format}
+We follow common practices in public crop-mapping benchmarks such as \emph{BreizhCrops} and \emph{Sen4AgriNet} \citep{breizhcrops2020isprs,sykas2022sen4agrinet}. Each parcel is associated with a Sentinel-2 time series of reflectances: per-date parcel means are computed from cloud-screened images (Top-Of-Atmosphere or Bottom-Of-Atmosphere, depending on the source), producing a tensor of shape $T \times B$ (time steps $\times$ bands). We use the visible/NIR/red-edge/SWIR bands at 10–20\,m and retain acquisition dates after simple quality filtering; missing dates are handled via masking or linear interpolation. For comparability across regions and years, we optionally build monthly composited sequences (median/medoid), as done in large multi-year datasets (e.g., OAD ``object-aggregated'' features in Sen4AgriNet) \citep{sykas2022sen4agrinet}. This representation aligns with state-of-the-art time-series classifiers for SITS, including temporal CNNs, Inception-style 1D CNNs and attention-based encoders \citep{pelletier2019tempcnn,fawaz2020inceptiontime,garnot2020pse}.
+
+\paragraph{Compositing and transferability.}
+Monthly medians are a strong default for SITS, balancing coverage and noise suppression, but alternative pixel-based schemes (medoid, weighted-score, phenology-adaptive) can improve robustness under cloud/quality stress and anomaly years. Multi-year training generally outweighs compositing choice, yet spatio-temporal transfer can benefit from testing several schemes and early-season curves \citep{cropmappingnolabels2023}.
+
+\subsection{A domain-generalisation view}
+We adopt a domain-generalisation perspective: train on diverse \emph{source} seasons/areas to generalise to unseen \emph{target} years/regions without target labels. In line with multi-season Sentinel-2 studies, we (i) prioritise training on multiple years to capture ordinary interannual variability, and (ii) evaluate both temporal and spatial transfer \citep{sykas2022sen4agrinet,breizhcrops2020isprs}. Practically, this leads to a two-step scheme: \textbf{(1)} identify an \emph{optimal spatial domain} where crop distributions and management are well represented; \textbf{(2)} apply \emph{interannual training} on that domain to cover year-to-year variability before transferring to new years or neighbouring regions.
+
+\subsection{Operational implications for our pipeline}
+\noindent\textbf{Multi-year source training.} Use 3--5 seasons from the source region as default; this typically stabilises performance on unseen years while avoiding diminishing returns from very long histories. \par\smallskip
+\noindent\textbf{Early-season usability.} Build progressive models (April$\rightarrow$June). For complex 8-class settings, acceptable accuracy is usually reachable by late June; July adds signal but may be less critical than expected if earlier months are informative. \par\smallskip
+\noindent\textbf{Model portfolio \& confidence.} Combine at least three families (e.g., QDA/SVM/NN) and derive parcel-level agreement/confidence maps; ensembles are more reliable than single RF baselines under shift. \par\smallskip
+\noindent\textbf{Crop-wise expectations.} Rapeseed, grasslands and sugar beet transfer more stably across seasons/regions; maize, sunflower and soybean show larger interseasonal variability and are the first to degrade in tough years (e.g., drought). \par\smallskip
+\noindent\textbf{Features that travel well.} Keep red-edge (B5, B6, B7, B8A), NIR and SWIR; consider adding ancillary drivers (elevation, growing-degree-days) to explain timing differences and reduce spurious shift. \par\smallskip
+\noindent\textbf{Preprocessing choices.} Monthly medians are a strong baseline; for robustness, compare against medoid/weighted/phenology-adaptive compositing and verify whether these reduce transfer gaps under anomalies.
+
+\subsection{Transferability metrics we report}
+Alongside overall accuracy, weighted F1 and kappa, we report: (i) the \emph{generalisation gap} $\Delta$ (source in-domain vs.\ target) at macro- and class-level; (ii) \emph{per-class variance} across years/regions; (iii) an \emph{early-season curve} (accuracy vs.\ month). These indicators make gains from multi-year training or ensembling visible and isolate which classes are shift-sensitive.
+
+\subsection{Link to projection-sensitive experiments}
+Where features are recomputed after reprojection (our \emph{projection-sensitive} branch), we evaluate transferability under representative projection categories (Transverse Mercator, conic equal-area, azimuthal equidistant) using identical resampling and fixed EPSG codes. This isolates genuine projection-induced feature changes from the spectral–temporal domain shift captured above, yielding a complete picture of when CRS choices actually matter for model transfer.
+
+\section{Results}
+
+\noindent\textbf{Transferability framing.}
+Following \citet{cropmappingnolabels2023}, we use \emph{transferability} to denote performance on unseen \emph{temporal} (cross-year) or \emph{spatial} (cross-region) targets without target labels, i.e., a domain-generalisation setting. We operationalise transferability with (i) a zero-shot spatial test via geometry-only translation (Belle-Île$\rightarrow$Sardinia) and (ii) a leave-one-region-out protocol on FRH04 at L1C level. For each scenario we also report a generalisation gap $\Delta=\text{metric}_{\text{target}}-\text{metric}_{\text{source}}$.
+
+\subsection{Synthetic geometric reprojection (spatial transferability, geometry-only)}
+A \emph{geometry-only} shift-translating Belle-Île parcels into Sardinia while freezing each parcel’s Sentinel-2 time series yields $\Delta\!\approx\!0$ for all metrics, i.e., spatial transferability is preserved when only coordinates change (Table~\ref{tab:synth_results}). The small decrease in the fine-tune case (relative differences $\leq\!0.03$) is consistent with class-imbalance rather than geometric effects, reinforcing that projection choice impacts transferability only insofar as it changes feature extraction.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Scenario & \begin{tabular}{@{}c@{}}Overall\\accuracy\end{tabular} &
+\begin{tabular}{@{}c@{}}Macro\\accuracy\end{tabular} &
+\begin{tabular}{@{}c@{}}Weighted\\F1\end{tabular} & Kappa \\
+\midrule
+In-domain (Belle-Île)                         & 0.77 & 0.53 & 0.75 & 0.69 \\
+Zero-shot (Belle-Île $\rightarrow$ Sardinia)  & 0.78 & 0.54 & 0.76 & 0.70 \\
+Fine-tune (Sardinia)                          & 0.75 & 0.50 & 0.72 & 0.66 \\
+\bottomrule
+\end{tabular}
+\caption{Random Forest on the synthetic geometric translation. Parcel time series are unchanged; only coordinates are shifted. Spatial transferability is preserved under a geometry-only shift ($\Delta\!\approx\!0$).}
+\label{tab:synth_results}
+\end{table}
+
+\subsection{Cross-region benchmark on BreizhCrops (L1C): spatial transferability, \emph{Leave-One-Region-Out (LORO)}
+}
+
+We next assess \emph{cross-region transferability} on the FRH04 leave-one-region-out split at L1C and compare our LSTM reproduction to the reference in \citet{breizhcrops2020isprs}. Single-run scores in Table~\ref{tab:ours_frh04_l1c} show a compact “transfer band” (OA $0.74$–$0.78$) across diverse architectures, indicating consistent spatial transferability on FRH04. The side-by-side comparison in Table~\ref{tab:lstm_l1c_compare} shows a small reproduction gap (OA $-0.02$, F1$_w$ $-0.03$, $\kappa$ $-0.04$) relative to the benchmark, within typical variability, supporting methodological alignment while quantifying reproducible transfer. In line with \citet{cropmappingnolabels2023}, these results motivate multi-model evaluation when studying transferability.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Model & Overall acc. & Weighted F1 & Kappa \\
+\midrule
+Random Forest     & 0.75 & 0.73 & 0.67 \\
+TempCNN           & 0.77 & 0.75 & 0.71 \\
+MS-ResNet         & 0.76 & 0.74 & 0.69 \\
+InceptionTime     & 0.77 & 0.76 & 0.71 \\
+OmniScaleCNN      & 0.74 & 0.72 & 0.68 \\
+LSTM              & 0.77 & 0.76 & 0.69 \\
+StarRNN           & 0.76 & 0.74 & 0.69 \\
+Transformer       & 0.78 & 0.77 & 0.72 \\
+\bottomrule
+\end{tabular}
+\caption{FRH04 L1C cross-region transfer results (leave-one-region-out; single runs). Models occupy a consistent transfer band (OA $0.74$–$0.78$).}
+\label{tab:ours_frh04_l1c}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Metric & \begin{tabular}{@{}c@{}}Benchmark LSTM\\FRH04, L1C \end{tabular} &
+\begin{tabular}{@{}c@{}}Our LSTM\\FRH04, L1C\end{tabular} \\
+\midrule
+Overall accuracy & 0.80 & 0.78\,{\small$\pm$\,0.01} \\
+Weighted F1      & 0.79 & 0.76\,{\small$\pm$\,0.01} \\
+Kappa            & 0.74 & 0.70\,{\small$\pm$\,0.01} \\
+\bottomrule
+\end{tabular}
+\caption{Side-by-side LSTM comparison. The reproduction gap (OA $-0.02$, F1$_w$ $-0.03$, $\kappa$ $-0.04$) is within expected variability, confirming reproducible cross-region transfer on FRH04 \citep{breizhcrops2020isprs}.}
+\label{tab:lstm_l1c_compare}
+\end{table}
+
+\paragraph{Transferability takeaway.}
+Across experiments, (i) \emph{spatial transferability} is unaffected by geometry-only shifts (Table~\ref{tab:synth_results}); (ii) \emph{cross-region transferability} on FRH04 is consistent across architectures (Table~\ref{tab:ours_frh04_l1c}); and (iii) the LSTM reproduction closely tracks the published baseline (Table~\ref{tab:lstm_l1c_compare}). Together with \citet{cropmappingnolabels2023}, these findings indicate that transferability in crop mapping is governed mainly by spectral–temporal variability and class distribution, while projection choice matters only when it modifies feature extraction.
+
+\section{Discussion}
+
+We first clarify terminology that is often conflated. By \emph{geometry-only translation/reprojection} we mean changing parcel coordinates between CRSs (for example UTM~30N to UTM~32N) while keeping per-parcel features fixed, hence no raster reprojection or resampling. By \emph{projection-sensitive recomputation} we mean reprojecting rasters and recomputing parcel statistics, which can alter the learning signal. \emph{Transferability} refers to performance on unseen temporal or spatial targets without target labels, evaluated in absolute terms and via the generalisation gap $\Delta$ in a domain generalisation setting \citep{cropmappingnolabels2023}. Our experiments yield $\Delta \approx 0$ in the geometry-only case and reproduce cross-region results close to published baselines, indicating that coordinates alone are not the driver \citep{breizhcrops2020isprs}.
+
+When do projections matter in practice? Effects become visible once features are recomputed. This happens when statistics depend on area or shape, when distance or buffer based features are involved, when rasterisation and pixel to parcel overlaps are sensitive to grid alignment and the resampling kernel, and when mosaics span large extents or multiple UTM zones where scale and angular distortions accumulate \citep{snyder1987}. Equal-area projections stabilise area-weighted summaries, conformal projections preserve local angles that influence gradient and texture operators, and equidistant projections stabilise distances. The appropriate family depends on latitude, footprint, and the target statistic.
+
+Several pipeline choices modulate sensitivity to the CRS more than the CRS choice itself. The resampling kernel trades bias for smoothing; for parcel means, bilinear often reduces aliasing but softens boundaries. Fixing the target grid origin and resolution avoids run-to-run drift in large tiled areas. Keeping cloud masking and temporal compositing in the native sensor grid, and reprojecting only the composites, usually yields more stable features. Finally, using area-weighted vector to raster intersection reduces edge artefacts compared with hard clipping.
+
+The validity of our zero-shot synthetic translation follows from disjoint parcel IDs and intentionally identical features across domains, which isolates geometry from spectral and temporal variability. For projection-sensitive studies we recommend fixed seeds with repeated runs, consistent datums, explicit EPSG codes, a stable grid origin and resolution, and double-precision I/O for vectors and rasters. Benchmark protocols such as leave-one-region-out further reduce sampling bias and facilitate comparison \citep{breizhcrops2020isprs}.
+
+Transferability also varies by class. Consistent with prior work, classes like rapeseed, grasslands, and sugar beet tend to be more stable across years and regions, whereas maize, sunflower, and soybean show larger variability due to management and climate differences \citep{cropmappingnolabels2023}. Reporting class-wise $\Delta$ and uncertainty across seeds makes failure modes explicit and guides targeted data augmentation.
+
+Model choice matters less for the geometry-only ablation, since the decision boundary sees exactly the same inputs. Nevertheless, assessing multiple families such as QDA, SVM, and neural networks and reporting confidence intervals strengthens conclusions about transferability. In operational settings, simple decision-level ensembles can provide parcel-level agreement or confidence maps that are useful for quality control.
+
+From an applied perspective, a practical rule is as follows. For parcel means computed over moderate extents within a single UTM zone, keep UTM and prioritise multi-year training, robust compositing, and uncertainty estimation. For area-weighted landscape metrics or continent-scale mosaics, prefer equal-area projections. For distance or buffer analyses, prefer equidistant projections centred on the area of interest. For multi-zone mosaics, define a common equal-area grid and reproject once after compositing. In all cases, document CRS, grid specification, and resampling alongside model hyperparameters \citep{snyder1987}.
+
+Finally, we advocate a community multi-CRS benchmark that defines per-region triads of CRSs (local Transverse Mercator or UTM, a continental equal-area such as LAEA or Albers, and an azimuthal equidistant centered on the area of interest), fixes resampling method and grid specification, recomputes parcel features under each CRS with identical preprocessing, and publishes geometry, target grid, and derived features. Such a protocol would separate projection from resampling effects and make conclusions comparable across studies \citep{oldoni2020lem,breizhcrops2020isprs,sykas2022sen4agrinet}.
+
+
+\section{Conclusions}
+We isolated the geometric component of geospatial domain shift and showed that a \emph{geometry only} translation (Belle Île $\rightarrow$ Sardinia with frozen parcel time series) leaves overall accuracy, weighted F1 and kappa essentially unchanged ($\Delta\!\approx\!0$). In our framing, \emph{transferability} denotes performance on unseen spatial or temporal targets without target labels. Under this definition, our results indicate that map projection choice affects crop type classification only insofar as it modifies feature extraction (via reprojection and resampling). The dominant drivers of cross region degradation remain spectral and temporal variability and class distribution. Our reproduction of the BreizhCrops FRH04 L1C setup closely tracks the published baseline, supporting the validity and reproducibility of our pipeline \citep{breizhcrops2020isprs}.
+
+\noindent\textbf{Implications.}
+For parcel mean SITS features computed over moderate extents within a single UTM zone, CRS choice is rarely the main bottleneck. Priority should go to multi year training, robust compositing and uncertainty estimation, which are key levers for transferability, while projection selection becomes critical when area preserving, angle preserving or distance preserving properties are required, or whenever features are recomputed after reprojection. In those cases, the projection family should match the target statistic (equal area, conformal, equidistant) and CRS and resampling decisions should be documented alongside model hyperparameters \citep{snyder1987}.
+
+\noindent\textbf{Limitations and next steps.}
+Our synthetic experiment is a deliberate lower bound (features held fixed, single source to target pair, RF baseline for the ablation). A stronger evaluation should recompute features under representative CRSs with fixed EPSG codes, consistent datums, identical resampling and grid origin, and should report uncertainty across seeds. Extending the analysis to multi model portfolios and multi year settings, following domain generalisation practice, will better characterise transferability across seasons and regions \citep{oldoni2020lem,breizhcrops2020isprs}. We therefore advocate a multi CRS benchmark to quantify genuine projection effects and to guide robust transfer learning in agricultural remote sensing.
+
+
+
+\section*{Acknowledgements}
+We thank the BreizhCrops and LEM+ teams for curating and sharing their datasets \citep{breizhcrops2020isprs,oldoni2020lem}, and the Copernicus Programme/ESA for open Sentinel-2 data. This work benefited from the open-source geospatial and machine-learning ecosystem (e.g., GDAL, PROJ, Rasterio, GeoPandas, scikit-learn, PyTorch). We are grateful to colleagues for discussions on CRS design and transferability. The views expressed are those of the authors alone.
+
+\end{multicols}
+
+
+
+\bibliographystyle{abbrvnat}
+\bibliography{references}
+
+
+\end{document}

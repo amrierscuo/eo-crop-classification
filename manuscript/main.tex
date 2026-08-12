@@ -1,0 +1,219 @@
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xurl}
+\hypersetup{hidelinks}
+
+\journal{Computers and Electronics in Agriculture}
+
+\begin{document}
+\begin{frontmatter}
+
+\title{Separating Coordinate Translation from Raster Reprojection in Parcel-Level Crop Mapping: A Reproducibility Protocol}
+\author{Mirco Aresu}
+\address{Affiliation to be confirmed before submission}
+
+\begin{abstract}
+Transferability across years and regions is a central challenge for crop mapping from satellite image time series (SITS). This study separates two operations conflated in an earlier draft: (A) \emph{synthetic coordinate translation}, in which parcel polygons move while per-parcel tensors and labels remain unchanged; and (B) \emph{raster reprojection with feature recomputation}, in which target grid and resampling kernel can change model inputs. Lane~A is a deterministic identity check. Lane~B uses 1,050 Belle-\^Ile parcels and 12 Sentinel-2 L2A acquisitions, first with four bands and then with ten bands including red-edge and short-wave infrared. Five-fold spatial-group evaluations use immutable split registries at 1, 2, and 5\,km. A spatial replication applies the ten-band protocol to 1,183 mainland FRH04 parcels. Native-grid nearest-neighbour and bilinear controls are bit-identical in every run, whereas reprojection to Lambert-93 changes features and 2.8--8.1\% of predictions. The four-band macro-F1 effect changes sign with block size. With ten bands on Belle-\^Ile, five of six descriptive 95\% intervals include zero; on mainland FRH04 both Lambert intervals are negative only at 5\,km, where seven groups limit inference. Reprojection has a measurable processing effect, but no CRS has a universal predictive advantage. The recovered archive still cannot verify the historical benchmark tables.
+\end{abstract}
+
+\begin{keyword}
+crop type mapping \sep Sentinel-2 \sep satellite image time series \sep coordinate reference systems \sep reprojection \sep resampling \sep reproducibility
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}
+
+Satellite image time series support parcel-level crop classification, yet models often lose accuracy across seasons and regions because phenology, management, atmosphere, sensors, class proportions, and observation quality change. Public resources such as BreizhCrops and Sen4AgriNet make those shifts measurable \citep{breizhcrops2020isprs,sykas2022sen4agrinet}. Recent studies likewise show that temporal and spatial transfer cannot be inferred reliably from an in-domain score alone \citep{cropmappingnolabels2023,hoppe2024transferability,chang2024generalizability}.
+
+Coordinate reference systems (CRSs) enter this problem at two different points. A vector coordinate transformation changes how a parcel is represented spatially. A raster reprojection additionally selects an output grid and resampling operator, which can change the spectral values aggregated within a parcel. The earlier project draft used \emph{geometry reprojection} for both operations, obscuring which information reached the classifier.
+
+This recovery makes five bounded contributions:
+\begin{enumerate}
+  \item it distinguishes a coordinate-only transformation from raster reprojection with feature recomputation;
+  \item it formalises a synthetic translation from the Belle-\^Ile subset referenced by the legacy code into a Sardinian UTM~32N frame;
+  \item it turns the expected zero difference in the coordinate-only lane into an explicit software identity test; and
+  \item it executes and archives fixed-grid raster comparisons with paired features and classifier predictions; and
+  \item it tests sensitivity to 1/2/5\,km spatial blocks, ten-band inputs, and an external mainland region.
+\end{enumerate}
+Published benchmark values are context, not claimed reproductions.
+
+\section{Data and recovery status}
+
+\subsection{Benchmark context}
+
+BreizhCrops contains labelled parcel-level Sentinel-2 top- and bottom-of-atmosphere time series from Brittany and compares multiple temporal classifiers with a Random Forest baseline \citep{breizhcrops2020isprs}. The released package source explicitly lists a \texttt{belle-ile} subset for 2017 and still exposes its parcel geometry and L2A index. The exact package revision used by the historical work remains unknown.
+
+The legacy workflow specifies Belle-\^Ile in UTM~30N (EPSG:32630) and a synthetic target near Cagliari, Sardinia, in UTM~32N (EPSG:32632). Geographic WGS84 coordinates (EPSG:4326) are used only to declare the target anchor or for visualisation. Metric operations are performed in a projected CRS.
+
+\subsection{Recovered and missing artefacts}
+
+The recovered material includes the Overleaf source, two manuscript PDF revisions, a later question--answer review, \texttt{quick.py}, and nine Python scripts numbered 01--09. The scripts are preserved unchanged in the project archive for provenance. The original data directory, raster scenes, NumPy arrays, trained models, result tables, logs, exact package versions, and random seeds were not recovered. To test the repaired workflow without imputing historical results, a new pilot archive was assembled from the official BreizhCrops Belle-\^Ile geometry and index and documented Sentinel-2 L2A clips. Source URLs, STAC item records, dimensions, CRS, nodata value, and SHA-256 hashes are archived with the derivatives.
+
+Static inspection found two material inconsistencies. First, the legacy translation scripts use Web Mercator (EPSG:3857), whereas the manuscript specifies UTM~30N to UTM~32N. Second, the legacy script labelled as a geometric reprojection experiment transforms a GeoDataFrame but trains only on the unchanged \texttt{X\_original.npy}; the transformed geometry is not consumed by the model and no raster feature is recomputed. It therefore does not implement the projection-sensitive experiment.
+
+\section{Methods}
+
+\subsection{Lane A: synthetic coordinate translation}
+
+Let parcel $m$ have geometry $G_m$, precomputed SITS tensor $X_m$, and label $y_m$. The source geometry is re-expressed in EPSG:32632. In that common plane, let $c_{\mathrm{src}}$ be the centroid of the unioned source parcels and let $c_{\mathrm{tgt}}$ be a declared Sardinian anchor or area-of-interest centroid. The translation
+\begin{equation}
+  \mathbf{t}=c_{\mathrm{tgt}}-c_{\mathrm{src}}
+\end{equation}
+is applied to every vertex:
+\begin{equation}
+  G'_m=\{(x_k+t_x,y_k+t_y)\}_k .
+\end{equation}
+No raster is opened, resampled, or queried. For every stable parcel identifier, $X'_m=X_m$ and $y'_m=y_m$ bit-for-bit.
+
+Validation checks the input and output CRS, parcel count and identifiers, geometry validity, one common offset, unchanged area after the rigid shift, and centroid alignment within $10^{-3}$\,m or a declared relative tolerance. This lane is a pipeline sanity check. It cannot estimate the effect of map projection on imagery because imagery is absent from the operation.
+
+\subsection{Lane B: raster reprojection with feature recomputation}
+
+Lane~B begins from documented source rasters or analysis-ready composites. A condition is fully specified by:
+\begin{itemize}
+  \item source product and processing level;
+  \item target CRS and datum;
+  \item output resolution, extent, orientation, and fixed grid origin;
+  \item nodata and cloud-mask handling;
+  \item resampling kernel; and
+  \item parcel aggregation rule.
+\end{itemize}
+
+For each condition $q$, a source raster $I$ is reprojected once to grid $G_q$ with kernel $\kappa_q$:
+\begin{equation}
+  I_q=R_{G_q,\kappa_q}(I).
+\end{equation}
+Parcel features are then recomputed from $I_q$:
+\begin{equation}
+  X^{(q)}_m=A(I_q,\Omega_m),
+\end{equation}
+where $A$ is the declared parcel aggregator and $\Omega_m$ is the parcel mask in the same CRS. Recommended initial conditions are the native or reference grid, local UTM, and ETRS89--LAEA Europe (EPSG:3035), crossed with nearest-neighbour, bilinear, and cubic resampling. Evidence from land-change classification confirms that resampling sensitivity is data- and method-dependent, which motivates measuring rather than assuming its sign \citep{healey2025resampling}.
+
+\subsection{Controlled Lane B time-series experiment}
+
+The Belle-\^Ile experiments use the 1,050 parcels whose identifiers match the official 2017 L2A index. Twelve Sentinel-2 L2A acquisitions between 2 April and 8 December 2017 are cropped on the native EPSG:32630 grid at 10\,m. The v2 stack contains B02, B03, B04, and B08. The v3 stack adds B05, B06, B07, B8A, B11, and B12. Native 20\,m bands are resampled bilinearly once to the native 10\,m grid; native 10\,m bands and SCL use nearest neighbour. SCL classes 4--7 are retained and other classes become nodata. Reflectance remains as unscaled digital numbers with factor $10^{-4}$. Each v3 condition therefore has shape $1050\times12\times10$; 12,234 of 12,600 parcel--date pairs are observed and 695 parcels are complete.
+
+Four conditions cross EPSG:32630 and EPSG:2154 with nearest-neighbour and bilinear target resampling. Resolution is 10\,m, grid origin is $(0,0)$ in each target CRS, and features are pixel-centre parcel means. The EPSG:32630 bilinear condition is an aligned-grid identity control.
+
+For evaluation, parcel centroids in EPSG:2154 are assigned to absolute 1, 2, or 5\,km blocks. Five stratified group folds are generated for each of five seeds. Immutable registries store the fold assignment and hashes of parcel order, labels, geometries, and spatial groups. Classes with fewer than ten parcels are excluded from metric estimation. Missing spectral values are imputed by per-feature medians fitted on the training fold only. The classifier is a 250-tree Random Forest with balanced subsampling and single-threaded execution.
+
+\subsection{External spatial replication}
+
+The external run uses the official 2017 L2A geometry, index, and class mapping for FRH04. To bound raster volume, an absolute 15\,km cell in EPSG:2154 is selected deterministically. After geometry repair and common-footprint filtering, 1,183 mainland parcels remain; 1,180 parcels in six classes meet the minimum class count for evaluation.
+
+Rigid date windows initially selected locally unusable scenes. All eligible 2017 acquisitions are therefore scored from SCL within the study area, and a monotonic minimum-cost assignment balances local valid-pixel fraction against distance from the twelve Belle-\^Ile target dates. The selected dates span 13 March to 28 December, have mean local valid fraction 90.34\%, and deviate by at most 27 days from their targets. This is a same-year spatial replication with approximately matched phenological dates, not a cross-year experiment. Feature recomputation, split registries, classifier, and 1/2/5\,km evaluation otherwise follow the locked ten-band protocol.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & Lane A & Lane B \\
+\midrule
+Vectors & re-expressed and translated & reprojected to target grid \\
+Rasters & untouched & reprojected/resampled \\
+Parcel SITS & copied bit-for-bit & recomputed \\
+Expected identity & required & not assumed \\
+Scientific role & implementation check & empirical experiment \\
+\bottomrule
+\end{tabular}
+\caption{The two lanes answer different questions and must not be pooled as one experiment.}
+\label{tab:lanes}
+\end{table}
+
+\subsection{Paired evaluation}
+
+Parcel identifiers, labels, and train/validation/test partitions remain fixed across all conditions. Lane~A compares hashes, arrays, logits or probabilities, predictions, and metrics for paired parcels. Lane~B compares feature tensors before model fitting and evaluates every condition with the same splits and seed set.
+
+For any metric $M$, define the signed processing effect
+\begin{equation}
+  \Delta_M=M_{\mathrm{alternative}}-M_{\mathrm{reference}}.
+\end{equation}
+Both $\Delta_M$ and $|\Delta_M|$ are reported. The sign is not constrained: reprojection and resampling may improve or degrade a finite-sample score. Overall accuracy, balanced accuracy, macro and weighted F1, Cohen's $\kappa$, per-class precision and recall, and paired uncertainty intervals are recommended. Repeated seeds or a parcel-level paired bootstrap should be used for uncertainty.
+
+\section{Results and reproducibility status}
+
+\subsection{Coordinate-only identity}
+
+Assume that inference is deterministic, the model receives only $X_m$, and parcel order is aligned. Then
+\begin{equation}
+  X'_m=X_m \quad\Longrightarrow\quad f_\theta(X'_m)=f_\theta(X_m)
+\end{equation}
+for every parcel. Predictions and every deterministic metric are therefore identical. The coordinate-only result $\Delta_M=0$ is an identity implied by the inputs and model interface; it is not evidence of geographic transfer to Sardinia.
+
+The clean project includes a verifier that rejects differences in tensor shape, dtype, byte hash, labels, predictions, or probabilities. It also includes tests for exact equality, mismatch detection, and signed metric deltas.
+
+\subsection{Controlled empirical lane}
+
+On the aligned native grid, nearest-neighbour and bilinear outputs are bit-identical in every run, including the missing-value pattern. With ten bands, Lambert-93 nearest differs from native UTM by a mean absolute 7.688 digital numbers on Belle-\^Ile and 9.542 on mainland FRH04. The corresponding reflectance-scale differences are 0.000769 and 0.000954. Reprojection also changes between 2.8\% and 8.1\% of out-of-fold predictions, depending on dataset, block size, and kernel.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Dataset & Bands & Block & UTM30 & Lambert NN & Lambert BL \\
+\midrule
+Belle-\^Ile v2 & 4  & 1 km & 0.5936 & 0.6128 & 0.6080 \\
+Belle-\^Ile v2 & 4  & 2 km & 0.6117 & 0.5945 & 0.5955 \\
+Belle-\^Ile v2 & 4  & 5 km & 0.5524 & 0.5459 & 0.5430 \\
+Belle-\^Ile v3 & 10 & 1 km & 0.6357 & 0.6349 & 0.6274 \\
+Belle-\^Ile v3 & 10 & 2 km & 0.6224 & 0.6214 & 0.6193 \\
+Belle-\^Ile v3 & 10 & 5 km & 0.5529 & 0.5523 & 0.5604 \\
+FRH04 mainland & 10 & 1 km & 0.8003 & 0.7969 & 0.7985 \\
+FRH04 mainland & 10 & 2 km & 0.7869 & 0.7869 & 0.7857 \\
+FRH04 mainland & 10 & 5 km & 0.7918 & 0.7860 & 0.7893 \\
+\bottomrule
+\end{tabular}
+\caption{Mean macro-F1 from five seeded spatial-group cross-validations. NN and BL denote nearest-neighbour and bilinear target resampling. Absolute scores across regions are not transfer estimates because the samples and label distributions differ.}
+\label{tab:lane-b-integrated}
+\end{table}
+
+The four-band sensitivity reverses the sign of the Lambert effect at 1\,km: Lambert-93 exceeds UTM30 by 0.0193 (nearest) and 0.0144 (bilinear), whereas both Lambert conditions are lower at 2 and 5\,km. The earlier 2\,km result is therefore not robust to block size.
+
+With ten bands on Belle-\^Ile, five of the six descriptive 95\% intervals for the macro-F1 difference include zero. The exception is bilinear Lambert-93 at 1\,km, $-0.0083$ with interval $[-0.0141,-0.0023]$. In the mainland replication, differences are small at 1 and 2\,km and their macro-F1 intervals include zero. At 5\,km the nearest and bilinear differences are $-0.0059$ $[-0.0103,-0.0014]$ and $-0.0025$ $[-0.0055,-0.0005]$, respectively; only seven spatial groups are available at that scale. Historical FRH04 and multi-model scores remain only in \texttt{main\_legacy.tex} because their original provenance cannot be verified.
+
+\section{Discussion}
+
+The recovery changes the interpretation of the old result. Moving polygons while keeping $X$ fixed does not create a new remote-sensing domain. It verifies that a geometry-independent model does not accidentally read coordinates. That check is useful, but it should be presented as a unit or integration test rather than a transferability result.
+
+Projection becomes experimentally relevant when it changes the observations supplied to a model: raster resampling, pixel-to-parcel overlap, area weighting, buffer or distance features, or multi-zone mosaics. The experiments demonstrate that point directly, but also show why a single split scale is insufficient. At four bands the apparent direction reverses at 1\,km; at ten bands the Belle-\^Ile differences mostly contract around zero; on mainland FRH04 the native reference has a small, more consistent advantage. Grid origin, kernel, spectral set, region, and grouping scale therefore belong to the estimand alongside the EPSG code. Recent transferability work further indicates that phenology, environmental heterogeneity, class imbalance, and limited target labels remain major sources of cross-region error \citep{cropmappingnolabels2023,hoppe2024transferability,chang2024generalizability}.
+
+This protocol does not claim that one projection family is universally best. Local UTM is a practical reference for regional work, equal-area systems are appropriate when area preservation is part of the statistic, and task-centred equidistant systems are useful for distance-based operations. The effect on classification must nevertheless be measured from recomputed features.
+
+\subsection{Limitations and next step}
+
+The exact historical environment, original raster stack, splits, models, and logs are absent. Belle-\^Ile begins only in April and retains an imbalanced label distribution. The mainland scene assignment optimises local SCL quality around Belle-\^Ile target dates rather than matching acquisition dates exactly; the maximum deviation is 27 days. It is an external spatial replication in 2017, not cross-year validation or direct model transfer. Descriptive intervals use only five seeded group allocations, and the mainland 5\,km analysis contains seven groups. A stronger generalisation claim would require additional L2A years or regions, prospectively frozen protocols, and hierarchical uncertainty across sites rather than only seeds.
+
+\section{Conclusions}
+
+The old project is recoverable as a rigorous protocol and a completed set of controlled experiments, but not as a reconstruction of the historical empirical article. Lane~A is coordinate-only invariance. Lane~B recomputes real cloud-masked time series and shows measurable spectral and prediction changes. Sensitivity across block sizes, spectral sets, and two regions rejects a universal ranking: the sign can reverse and most paired intervals include zero. The defensible conclusion is methodological---CRS, grid, kernel, feature set, and validation geometry must be specified and evaluated jointly---rather than a claim that one projection is intrinsically superior.
+
+\section*{Code and data availability}
+
+The recovery package contains the legacy scripts, corrected utilities, tests, protocols, immutable split registries, source manifests, revision notes, Belle-\^Ile and FRH04 derivatives, cloud-masked Sentinel-2 L2A rasters, paired feature tensors, and machine-readable evaluation reports. Source URLs, STAC records, and SHA-256 hashes are preserved. BreizhCrops is available from the repository associated with its benchmark paper \citep{breizhcrops2020isprs}; Sentinel-2 items were accessed through the Planetary Computer STAC and Data APIs. Users remain responsible for the applicable source-data terms.
+
+\appendix
+\section{Identity and non-monotonicity}
+
+\subsection{Coordinate-only identity}
+
+Let $D=\{(X_m,G_m,y_m)\}_{m=1}^n$ and $D'=\{(X_m,\Phi(G_m),y_m)\}_{m=1}^n$. If $f_\theta$ does not consume $G_m$ and inference is deterministic, then $f_\theta(X_m)$ is the same for $D$ and $D'$ for every $m$. Any deterministic metric evaluated on the aligned labels is equal. This proves $\Delta_M=0$ for Lane~A without training another model.
+
+\subsection{Why Lane A is not a lower bound}
+
+For Lane~B, $X^{(q)}_m$ may differ from $X_m$. No general inequality forces $M(X^{(q)})$ to be lower than $M(X)$. A resampling operator can remove noise, introduce smoothing, alter boundary mixtures, or accidentally align data better with a learned decision boundary. Consequently, the correct generic statement is
+\begin{equation}
+  \Delta_M\in\mathbb{R},
+\end{equation}
+not $\Delta_M\geq0$ or $\Delta_M\leq0$. The magnitude and uncertainty of the paired effect must be estimated empirically.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+\end{document}

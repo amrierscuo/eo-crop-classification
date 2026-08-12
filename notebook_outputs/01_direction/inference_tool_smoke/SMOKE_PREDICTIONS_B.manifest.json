@@ -1,0 +1,85 @@
+{
+  "manifest_version": 1,
+  "status": "completed",
+  "tool_id": "direction1_tempcnn_parcel_timeseries_inference_v1",
+  "scientific_scope": "External inference helper for parcel-level monthly feature cubes. It must not be used to rescore PASTIS-R by averaging models that trained on those same benchmark samples.",
+  "python": "3.12.13 | packaged by conda-forge | (main, Aug 11 2026, 10:18:27) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "torch": "2.12.1+cu126",
+  "device": "cpu",
+  "gpu": null,
+  "ensemble": {
+    "split_regime": "spatial_5000m",
+    "grid_condition": "native_reference",
+    "view": "s1_s2_input_fusion",
+    "models": [
+      {
+        "test_fold": 1,
+        "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__native_reference__s1_s2_input_fusion__fold1.pt",
+        "sha256": "7d436ea8c89e213d2a514714906f9ec803f96117a975546e6bfe2df7412afe3a"
+      },
+      {
+        "test_fold": 2,
+        "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__native_reference__s1_s2_input_fusion__fold2.pt",
+        "sha256": "84b08963056f01117e1b08f1e712a34119ffb199450092909278c23c8fc96534"
+      },
+      {
+        "test_fold": 3,
+        "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__native_reference__s1_s2_input_fusion__fold3.pt",
+        "sha256": "1050bba8a11fb216b16ea05a8ae2d583792b27c6e09aa8ab2ebf6a73667d6450"
+      },
+      {
+        "test_fold": 4,
+        "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__native_reference__s1_s2_input_fusion__fold4.pt",
+        "sha256": "c4da8059d19d896bd907cd6a4eff7127f0c1295017b9b3854d9523a549a99efd"
+      },
+      {
+        "test_fold": 5,
+        "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__native_reference__s1_s2_input_fusion__fold5.pt",
+        "sha256": "9316258af992863a02e0e6efca93efac76b2c07eb6bb702af01b34762613809e"
+      }
+    ]
+  },
+  "input": {
+    "path": "notebook_outputs/01_direction/inference_tool_smoke/SMOKE_INPUT.npz",
+    "bytes": 5702,
+    "sha256": "35233c7b5e73e7fbdd4435e7e6de2f85f5a56cb4febe4276b06ed29f0de22711",
+    "samples": 6,
+    "features_shape": [
+      6,
+      16,
+      16
+    ],
+    "presence_shape": [
+      6,
+      16,
+      3
+    ]
+  },
+  "output": {
+    "path": "notebook_outputs/01_direction/inference_tool_smoke/SMOKE_PREDICTIONS_B.csv",
+    "bytes": 2364,
+    "sha256": "2a231f4369712d570ca5c34b22d0be4e81a8229875cd77a831372ca319a09e48",
+    "rows": 6,
+    "probability_sum_minimum": 0.9999999403953552,
+    "probability_sum_maximum": 1.0000001192092896
+  },
+  "contracts": [
+    {
+      "path": "configs/direction1_inference_tool_v1.json",
+      "sha256": "02acc7b499fd4a11531b1dcb8d4c9af6611290162f96e210b7782edd0ab38d7f"
+    },
+    {
+      "path": "configs/direction1_tempcnn_primary_v1.json",
+      "sha256": "c83f06cc19bbe46fa44bb8f59c6620f27579c29b1dd563154528f0668b740819"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/RUN_MANIFEST.json",
+      "sha256": "5ea14a05343a3f86dcf2a2a135e1f12f07cd1bea203879b68006bcadea4e9e1f"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/TEMPCNN_MODEL_INDEX.csv",
+      "sha256": "1c66f1849be3f246eda5d840573fa15dbd34d941076ac625cc9d207ff764a0d0"
+    }
+  ]
+}

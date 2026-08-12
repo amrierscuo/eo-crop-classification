@@ -1,0 +1,104 @@
+{
+  "study_id": "direction2_rwanda_field_boundaries_v1",
+  "question": "How do temporal support and transferable CNN features affect field-boundary and polygon quality in a label-limited smallholder landscape?",
+  "seed": 20260811,
+  "data": {
+    "ftw_root": "data/direction2/ftw",
+    "country": "rwanda",
+    "expected_chips": 70,
+    "expected_splits": {
+      "train": 57,
+      "val": 6,
+      "test": 7
+    },
+    "presence_only": true,
+    "ignore_label": 3,
+    "expected_background_pixels": 0,
+    "ftw_licence": "CC-BY-4.0",
+    "planet_nicfi": {
+      "enabled": false,
+      "participant_licence_accepted": false,
+      "redistribute_raw_imagery": false,
+      "months": [
+        "2021_03",
+        "2021_04",
+        "2021_08",
+        "2021_10",
+        "2021_11",
+        "2021_12"
+      ]
+    }
+  },
+  "experiments": [
+    {
+      "id": "official_ftw_ccby_zero_shot",
+      "source": "ftw_sentinel2",
+      "role": "three_class_teacher_and_field_support",
+      "temporal_mode": "stacked",
+      "channels": 8,
+      "architecture": "unet",
+      "encoder": "efficientnet-b3",
+      "checkpoint": "models/direction2/3_Class_CCBY_FTW_Pretrained.ckpt",
+      "checkpoint_url": "https://github.com/fieldsoftheworld/ftw-baselines/releases/download/v1/3_Class_CCBY_FTW_Pretrained.ckpt",
+      "checkpoint_sha256": "d04671c498c181a2bca4b9c1a82fb8dcc93384eaf55841cb6672692f6fb21d3c"
+    },
+    {
+      "id": "rwanda_boundary_single_date",
+      "source": "ftw_sentinel2",
+      "temporal_mode": "window_b",
+      "channels": 4,
+      "encoder": "resnet18",
+      "encoder_weights": null,
+      "target": "binary_boundary_with_ignore"
+    },
+    {
+      "id": "rwanda_boundary_two_date",
+      "source": "ftw_sentinel2",
+      "temporal_mode": "stacked",
+      "channels": 8,
+      "encoder": "resnet18",
+      "encoder_weights": null,
+      "target": "binary_boundary_with_ignore"
+    },
+    {
+      "id": "fused_teacher_plus_rwanda_boundary",
+      "role": "publication_and_polygonization",
+      "field_support": "official_ftw_ccby_zero_shot",
+      "boundary_refiners": [
+        "rwanda_boundary_single_date",
+        "rwanda_boundary_two_date"
+      ],
+      "fusion": "p_background=teacher_p0; p_boundary=(1-p_background)*refiner_p; p_interior=(1-p_background)*(1-refiner_p)"
+    }
+  ],
+  "training": {
+    "architecture": "unet",
+    "target": "binary_field_boundary",
+    "loss": "masked_pos_weighted_bce_plus_dice",
+    "batch_size": 4,
+    "max_epochs": 80,
+    "early_stopping_patience": 12,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "num_workers": 0,
+    "deterministic": true,
+    "mixed_precision": true
+  },
+  "evaluation": {
+    "thresholds": [0.3, 0.4, 0.5, 0.6, 0.7],
+    "boundary_tolerance_pixels": [0, 1, 2],
+    "bootstrap_repetitions": 2000,
+    "bootstrap_unit": "tile",
+    "ignore_label": 3,
+    "polygon_min_area_pixels": 4,
+    "polygon_match_iou": 0.5,
+    "object_metric_support": "field interiors only; unlabelled pixels and boundary pixels are excluded from matching"
+  },
+  "publication": {
+    "publish_code": true,
+    "publish_notebooks": true,
+    "publish_ftw_derived_outputs": true,
+    "publish_raw_planet_imagery": false,
+    "publish_split_registry": true
+  }
+}

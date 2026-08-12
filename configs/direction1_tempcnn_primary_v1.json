@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "experiment_id": "direction1_fixed_oracle_tempcnn_primary_v1",
+  "status": "frozen_before_smoke_and_primary_execution",
+  "seed": 20260811,
+  "input_contracts": [
+    {
+      "path": "notebook_outputs/01_direction/model_matrix/RUN_MANIFEST.json",
+      "sha256": "2929d0b8821ba39766970301d41e6d3d8cdfa8bef268d53a9881e2ec95c9c18c"
+    },
+    {
+      "path": "notebook_outputs/01_direction/rf_screen/RUN_MANIFEST.json",
+      "sha256": "7daeb7b718f6e783d699baacfe297b88ccb32a3c78bdfe2a0459fb408b93c038"
+    },
+    {
+      "path": "notebook_outputs/01_direction/rf_screen/RF_SCREEN_DECISION.json",
+      "sha256": "088120438a7818f31592ef0ca847ccc20ef4278f31c80d43c6ab7697558e1b8c"
+    },
+    {
+      "path": "notebook_outputs/01_direction/rf_bootstrap/RUN_MANIFEST.json",
+      "sha256": "a37c84e2a3beffc07159082b596c605dbcdd6fa64404b438590ebd4fb0124a3d"
+    },
+    {
+      "path": "notebook_outputs/01_direction/rf_bootstrap/RF_PAIRED_BOOTSTRAP_AUDIT.json",
+      "sha256": "f99fab9895110857cadaef12ae63a0c9be8d26c8150dd199d7b3b3efd4563700"
+    }
+  ],
+  "model_matrix_root": "notebook_outputs/01_direction/model_matrix",
+  "split_regimes": [
+    {"id": "official", "fold_column": "official_fold"},
+    {"id": "spatial_1000m", "fold_column": "spatial_fold_1000m"},
+    {"id": "spatial_5000m", "fold_column": "spatial_fold_5000m"}
+  ],
+  "validation_policy": "For outer test fold k, use outer fold (k mod 5)+1 as validation and the remaining three folds for training. No sample, patch or frozen spatial group crosses train/validation/test within a regime.",
+  "training_geometry": "oracle_reference_instances",
+  "evaluation_geometries": [
+    "oracle_reference_instances",
+    "empirical_rwanda_teacher",
+    "empirical_rwanda_single_date",
+    "empirical_rwanda_two_date"
+  ],
+  "grid_conditions": [
+    "native_reference",
+    "lambert93_roundtrip_nearest",
+    "lambert93_roundtrip_bilinear"
+  ],
+  "views": {
+    "s2_only": {
+      "model": "single_encoder",
+      "feature_channels": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "presence_sensors": [0],
+      "feature_sensor_map": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    },
+    "s1_only": {
+      "model": "single_encoder",
+      "feature_channels": [10, 11, 12, 13, 14, 15],
+      "presence_sensors": [1, 2],
+      "feature_sensor_map": [1, 1, 1, 2, 2, 2]
+    },
+    "s1_s2_input_fusion": {
+      "model": "single_encoder",
+      "feature_channels": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "presence_sensors": [0, 1, 2],
+      "feature_sensor_map": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 2, 2, 2]
+    },
+    "s1_s2_feature_fusion": {
+      "model": "dual_encoder",
+      "branches": {
+        "s2": {
+          "feature_channels": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+          "presence_sensors": [0],
+          "feature_sensor_map": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        },
+        "s1": {
+          "feature_channels": [10, 11, 12, 13, 14, 15],
+          "presence_sensors": [1, 2],
+          "feature_sensor_map": [1, 1, 1, 2, 2, 2]
+        }
+      }
+    }
+  },
+  "normalization": "Compute per-feature-channel mean and standard deviation on training-oracle samples and present months only. Missing months remain zero after normalization; presence channels are appended unscaled.",
+  "architecture": {
+    "hidden_channels": 64,
+    "kernel_size": 3,
+    "convolution_blocks": 2,
+    "dropout": 0.25,
+    "embedding_channels": 64,
+    "classes": 18
+  },
+  "optimization": {
+    "epochs_maximum": 30,
+    "early_stopping_patience": 6,
+    "batch_size": 256,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "loss": "inverse-frequency weighted cross entropy from the training subset only",
+    "selection_metric": "validation_macro_f1",
+    "mixed_precision": true,
+    "gradient_clip_norm": 5.0
+  },
+  "determinism": {
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true,
+    "same_fitted_model_for_all_evaluation_geometries": true
+  },
+  "smoke": {
+    "split_regime": "spatial_5000m",
+    "grid_condition": "native_reference",
+    "view": "s1_s2_feature_fusion",
+    "outer_fold": 1,
+    "epochs_maximum": 3
+  },
+  "expected_primary_fit_tasks": 180,
+  "bootstrap_repetitions": 2000
+}

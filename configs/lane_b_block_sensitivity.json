@@ -1,0 +1,31 @@
+{
+  "version": "lane_b_block_sensitivity_v1",
+  "feature_paths": {
+    "utm30_nearest": "outputs/lane_b_v2/features_utm30_nearest.npz",
+    "utm30_bilinear": "outputs/lane_b_v2/features_utm30_bilinear.npz",
+    "lambert93_nearest": "outputs/lane_b_v2/features_lambert93_nearest.npz",
+    "lambert93_bilinear": "outputs/lane_b_v2/features_lambert93_bilinear.npz"
+  },
+  "parcels": "data/lane_b_pilot/prepared/belle_ile_2017_l2a_parcels.gpkg",
+  "id_column": "parcel_id",
+  "label_column": "class_id",
+  "reference_condition": "utm30_nearest",
+  "group_crs": "EPSG:2154",
+  "block_sizes_metres": [
+    1000,
+    2000,
+    5000
+  ],
+  "seeds": [
+    101,
+    203,
+    307,
+    409,
+    503
+  ],
+  "folds": 5,
+  "minimum_class_count": 10,
+  "trees": 250,
+  "registry_directory": "data/lane_b_v3/split_registries",
+  "output_directory": "outputs/lane_b_v3/block_sensitivity"
+}

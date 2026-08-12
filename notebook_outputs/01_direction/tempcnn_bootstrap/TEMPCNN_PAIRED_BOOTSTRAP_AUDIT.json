@@ -1,0 +1,57 @@
+{
+  "audit_version": 1,
+  "status": "verified",
+  "bootstrap_id": "direction1_tempcnn_primary_paired_cluster_bootstrap_v1",
+  "method": "ordinary paired cluster bootstrap with replacement",
+  "repetitions": 2000,
+  "metric": "pooled multiclass macro_f1 reconstructed from bootstrapped cluster counts",
+  "comparison_rows": 348,
+  "expected_comparison_rows": 348,
+  "factors": {
+    "fusion_strategy": 36,
+    "geometry": 108,
+    "grid": 96,
+    "view": 108
+  },
+  "comparisons_with_ci_excluding_zero": {
+    "fusion_strategy": 20,
+    "geometry": 70,
+    "grid": 30,
+    "view": 82
+  },
+  "split_audits": {
+    "official": {
+      "split_regime": "official",
+      "unit_column": "patch_id",
+      "units": 2368,
+      "samples": 13042,
+      "repetitions": 2000,
+      "seed": 20280811,
+      "shared_resampling_across_all_cells": true,
+      "cell_count": 48
+    },
+    "spatial_1000m": {
+      "split_regime": "spatial_1000m",
+      "unit_column": "block_1000m_id",
+      "units": 2368,
+      "samples": 13042,
+      "repetitions": 2000,
+      "seed": 20290811,
+      "shared_resampling_across_all_cells": true,
+      "cell_count": 48
+    },
+    "spatial_5000m": {
+      "split_regime": "spatial_5000m",
+      "unit_column": "block_5000m_id",
+      "units": 1269,
+      "samples": 13042,
+      "repetitions": 2000,
+      "seed": 20300811,
+      "shared_resampling_across_all_cells": true,
+      "cell_count": 48
+    }
+  },
+  "pairing": "Within each split regime, one shared cluster-resampling matrix is reused across all geometry, grid and view cells.",
+  "interpretation": "Intervals describe the frozen fixed-oracle TempCNN primary experiment.",
+  "errors": []
+}

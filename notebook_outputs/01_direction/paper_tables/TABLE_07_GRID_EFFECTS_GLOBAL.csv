@@ -1,0 +1,7 @@
+alternative_grid,split_regime,comparisons,mean_point_delta,minimum_point_delta,maximum_point_delta,positive_point_deltas,negative_point_deltas,ci95_excludes_zero,ci95_positive,ci95_negative
+lambert93_roundtrip_bilinear,official,16,-0.0018099528840846311,-0.0106371376249525,0.0065151221222347,7,9,2,0,2
+lambert93_roundtrip_bilinear,spatial_1000m,16,-0.0029511384976406685,-0.0105860316091113,0.0057916732298003,5,11,1,0,1
+lambert93_roundtrip_bilinear,spatial_5000m,16,-0.0019490346312523062,-0.018072184589174,0.010760196381145,9,7,6,2,4
+lambert93_roundtrip_nearest,official,16,-0.002049567177891738,-0.0123659786250857,0.0144762910074657,5,11,9,3,6
+lambert93_roundtrip_nearest,spatial_1000m,16,-0.0075673893507983685,-0.0160505490170584,0.0001100020276175,1,15,8,0,8
+lambert93_roundtrip_nearest,spatial_5000m,16,-0.0015506556568046564,-0.0156822419828838,0.0090034206708272,8,8,4,0,4

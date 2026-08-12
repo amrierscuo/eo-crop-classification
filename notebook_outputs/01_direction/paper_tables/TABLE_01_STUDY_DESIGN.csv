@@ -1,0 +1,11 @@
+item,value
+common matched parcels,13042
+patches represented,2368
+crop classes,18
+geometry conditions,4
+grid conditions,3
+TempCNN views,4
+split regimes,3
+TempCNN fits/models,180
+TempCNN OOF prediction rows,1878048
+bootstrap repetitions,2000

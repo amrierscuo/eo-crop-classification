@@ -1,0 +1,2813 @@
+{
+  "manifest_version": 1,
+  "status": "completed",
+  "python": "3.12.13 | packaged by conda-forge | (main, Aug 11 2026, 10:18:27) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "torch": "2.12.1+cu126",
+  "cuda": "12.6",
+  "gpu": "NVIDIA GeForce RTX 3070",
+  "inputs": [
+    {
+      "path": "configs/direction1_tempcnn_primary_v1.json",
+      "bytes": 4197,
+      "sha256": "c83f06cc19bbe46fa44bb8f59c6620f27579c29b1dd563154528f0668b740819"
+    },
+    {
+      "path": "notebook_outputs/01_direction/model_matrix/FEATURES.npy",
+      "bytes": 160260224,
+      "sha256": "e31616c38f38ee6ac0242c7d3def694da724242445ac230583b9f1f35ba66e3e"
+    },
+    {
+      "path": "notebook_outputs/01_direction/model_matrix/PRESENCE.npy",
+      "bytes": 626144,
+      "sha256": "ba4dfd48f5c3825864930f122eb3551ce0862931a084f1465e24a494ee5f7ef7"
+    },
+    {
+      "path": "notebook_outputs/01_direction/model_matrix/SAMPLE_INDEX.csv",
+      "bytes": 375876,
+      "sha256": "132b3f69f2d237455da9a10e785cade1cae8192294bd5a62392694e672b361e7"
+    },
+    {
+      "path": "src/direction1_tempcnn.py",
+      "bytes": 10985,
+      "sha256": "19cbc6912cbde4c75fb1ac185f26c6388060279ac4c229d05f19c3e8bb3f8d2a"
+    },
+    {
+      "path": "src/smoke_direction1_tempcnn.py",
+      "bytes": 9527,
+      "sha256": "bbac8c7ef4699d7a01a364fbc45fba100a42715a8fbaf301a9011f36f6d3c0af"
+    },
+    {
+      "path": "src/run_direction1_tempcnn_primary.py",
+      "bytes": 27100,
+      "sha256": "53200a23d5a0b759de1c7db27f94d578b4e34548a96ddad6acd664206c7a4c5b"
+    },
+    {
+      "path": "notebook_outputs/01_direction/model_matrix/RUN_MANIFEST.json",
+      "bytes": 2238,
+      "sha256": "2929d0b8821ba39766970301d41e6d3d8cdfa8bef268d53a9881e2ec95c9c18c"
+    },
+    {
+      "path": "notebook_outputs/01_direction/rf_screen/RUN_MANIFEST.json",
+      "bytes": 36941,
+      "sha256": "7daeb7b718f6e783d699baacfe297b88ccb32a3c78bdfe2a0459fb408b93c038"
+    },
+    {
+      "path": "notebook_outputs/01_direction/rf_screen/RF_SCREEN_DECISION.json",
+      "bytes": 2125,
+      "sha256": "088120438a7818f31592ef0ca847ccc20ef4278f31c80d43c6ab7697558e1b8c"
+    },
+    {
+      "path": "notebook_outputs/01_direction/rf_bootstrap/RUN_MANIFEST.json",
+      "bytes": 2101,
+      "sha256": "a37c84e2a3beffc07159082b596c605dbcdd6fa64404b438590ebd4fb0124a3d"
+    },
+    {
+      "path": "notebook_outputs/01_direction/rf_bootstrap/RF_PAIRED_BOOTSTRAP_AUDIT.json",
+      "bytes": 1419,
+      "sha256": "f99fab9895110857cadaef12ae63a0c9be8d26c8150dd199d7b3b3efd4563700"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/TEMPCNN_FOLD_METRICS.csv",
+      "bytes": 353099,
+      "sha256": "0dcbb5a56ee289bf65e3cc1103bd63f635c9ddf72b2612dc18c4a4c56fa9da2d"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/TEMPCNN_OOF_SUMMARY.csv",
+      "bytes": 69024,
+      "sha256": "f9fac9bfe418836e3459ecb11409f97deb7efce94c084bd49c81e916e8d6c482"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/TEMPCNN_GEOMETRY_EFFECTS.csv",
+      "bytes": 61186,
+      "sha256": "26bd92ed334c401b1347c8b93cea746b83f777abad2639872078a4b41ab77a3b"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/TEMPCNN_OOF_PREDICTIONS.csv.gz",
+      "bytes": 12587821,
+      "sha256": "f51d7c33f1c75f823904f072e8e60da466919724241ecd7253cea015f5dad2ea"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/TEMPCNN_TRAINING_HISTORY.csv",
+      "bytes": 840811,
+      "sha256": "ed572cb31f04a23f36cfd46e5b19a4897c5fd1a731b4595bf3cd8d612017e7df"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/TEMPCNN_MODEL_INDEX.csv",
+      "bytes": 66395,
+      "sha256": "1c66f1849be3f246eda5d840573fa15dbd34d941076ac625cc9d207ff764a0d0"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/TEMPCNN_PRIMARY_AUDIT.json",
+      "bytes": 482,
+      "sha256": "f9b164ad3640982aa7730c26fd09a29226ea9a33721d727e0ed7ace6c1fcaac1"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/TEMPCNN_PRIMARY_DECISION.json",
+      "bytes": 2045,
+      "sha256": "ee7a8f2c118542f5eeccf70913d1f60331be5fea2f2228bf005c46b826a536a8"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_bilinear__s1_only__fold1.pt",
+      "bytes": 71885,
+      "sha256": "1e2694f0759a08b8e9bee0166ffdd1adab4d5ef1eafc5e99a8a4da797a31faea"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_bilinear__s1_only__fold2.pt",
+      "bytes": 71885,
+      "sha256": "db40c68e0e358382715677231b5984d9354424a934783f0e32777cf4b5920e52"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_bilinear__s1_only__fold3.pt",
+      "bytes": 71885,
+      "sha256": "5991777fa87ec9dbb5fca6441537ed06c110297b9d3bb548dd942860dc4d0671"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_bilinear__s1_only__fold4.pt",
+      "bytes": 71885,
+      "sha256": "805b43ff6ec59efaeacfe874d34c7a2a066f8809dfb054b05d69a5ae1db1e69b"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_bilinear__s1_only__fold5.pt",
+      "bytes": 71885,
+      "sha256": "0ff0dd569473ef42b6ca0d521dd7620103147779dd1ac2c8516cd479a27490cc"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold1.pt",
+      "bytes": 174241,
+      "sha256": "9f92da5378d84731dc01618bf2590584943ac9469fedeaa0f28eb61888a8b8bd"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold2.pt",
+      "bytes": 174241,
+      "sha256": "9deb7e7e54247ef3ce2f4813a53af8d5b57f39eca18b77a087c27fdf0473d2b6"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold3.pt",
+      "bytes": 174241,
+      "sha256": "907ddcad86986622d6a3e1067ecfb38957330b643ecd7ed8e60328fa99122c7a"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold4.pt",
+      "bytes": 174241,
+      "sha256": "c20b5a41eb4bab342494a818f4caf019424a911ad429a1078bceb3d7e3c2ee50"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold5.pt",
+      "bytes": 174241,
+      "sha256": "f6549ed03747736fe97928663b4ad01e99a333ab48e8e16d4284f75210ff3f15"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold1.pt",
+      "bytes": 80981,
+      "sha256": "231b8f35e87d6d473ab94f4ab609327c2ad198fa0710a201d207b124fe0c93dd"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold2.pt",
+      "bytes": 80981,
+      "sha256": "ea6f0ca86a0ce8daae2b190b1ec2b4b12dd8ba17a20a219d801f2a712fcd62d4"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold3.pt",
+      "bytes": 80981,
+      "sha256": "61c4c83c14741d0e3e224a33641c201e1447081fb2347c3a74a979bd1dc97d8f"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold4.pt",
+      "bytes": 80981,
+      "sha256": "df0216b853b4d0b08b3c2eebd0205a279fb16af303490b1c18dcea4394b940fd"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold5.pt",
+      "bytes": 80981,
+      "sha256": "207c6d44edd8a832ccc84ed217d6dcbb4feb85f6edb7effe3794d98c3f863e30"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_bilinear__s2_only__fold1.pt",
+      "bytes": 74253,
+      "sha256": "10cc592a28f64f808ab2552d9e05e3099d5423c811f0f9591338d2f79c28d6ac"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_bilinear__s2_only__fold2.pt",
+      "bytes": 74253,
+      "sha256": "ecb989ffdb8378de4e6a1811d7c36c32ed3117095358d9d6b758d3fa496b0786"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_bilinear__s2_only__fold3.pt",
+      "bytes": 74253,
+      "sha256": "e070cfc411ff16e6cd2c9c565458b0e944c90d962c47fb684e69b4564671b245"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_bilinear__s2_only__fold4.pt",
+      "bytes": 74253,
+      "sha256": "cff431deb94869569b93ee3fad8f514cc789eae859d217aa4156e4c3c1386ee1"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_bilinear__s2_only__fold5.pt",
+      "bytes": 74253,
+      "sha256": "aff1fb6ceec73303e14e13ecfa998ee9eafb5e4a529a5929a8e49beda3105d9c"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_nearest__s1_only__fold1.pt",
+      "bytes": 71797,
+      "sha256": "9c316a70c22d9caf48caf918b08222e16d4698c1d9650f7a7795ab8f7c763d54"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_nearest__s1_only__fold2.pt",
+      "bytes": 71797,
+      "sha256": "0188fc95604163c81f349cba8bc65f454b23fde741ed7fef5979df9229aa171b"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_nearest__s1_only__fold3.pt",
+      "bytes": 71797,
+      "sha256": "20e487c12e54719bbd54ddaa946677e44d9c87d77ab9bf7cc6cd757e82500eb1"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_nearest__s1_only__fold4.pt",
+      "bytes": 71797,
+      "sha256": "c7841b9a283d2e2919081c7c27e3f88b161af81c02ca6d53452813768952b1f6"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_nearest__s1_only__fold5.pt",
+      "bytes": 71797,
+      "sha256": "b0dd6ab795d8104563d0f0359c14f3e93d1de0fd2caa85b643d85c9521c3398c"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold1.pt",
+      "bytes": 173687,
+      "sha256": "7f6124d4eaa9294d8588e689e631e158d7f1eca4e8cc4959a20809008ade3cce"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold2.pt",
+      "bytes": 173687,
+      "sha256": "8d982169c18615fa8dafb58fa9e465d77de8a9edfbb0ea264a917b65b8ff65bb"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold3.pt",
+      "bytes": 173687,
+      "sha256": "fefcb0e1e1d02879085bdf72fc914207560d59deedfc6eb1c4cb97145eff0f08"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold4.pt",
+      "bytes": 173687,
+      "sha256": "f094b04a467268f720c80cd60830863b8bf6fe5984b1544f03943e8b68396231"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold5.pt",
+      "bytes": 173687,
+      "sha256": "b326e7be2057a34db572be771159c872ee6e2393d732d44d484d046239f47a9a"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold1.pt",
+      "bytes": 80957,
+      "sha256": "4ec426dbd331d75d7de50098e383457d3e7be9694e19aac80275ddd8b23b7a91"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold2.pt",
+      "bytes": 80957,
+      "sha256": "7bde095670cd38b99571af5dd76766d4710f552fe8258525ca9acbd207177e5e"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold3.pt",
+      "bytes": 80957,
+      "sha256": "9a1a5de6da83079322328b10568ba56f7c7479679e59cab7dda359f1bdc2dc84"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold4.pt",
+      "bytes": 80957,
+      "sha256": "801de0846d2ac7056265b1bbee292598fc1d246354fc4ecb3713d7c4782d3b8e"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold5.pt",
+      "bytes": 80957,
+      "sha256": "e1467d36415ac5f557e6681206b358709a3d89ea05b2399d76e6769d36fde739"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_nearest__s2_only__fold1.pt",
+      "bytes": 74165,
+      "sha256": "5cb0d33f7a90ab8dbb37693959e42fac3154037853ecfaee8316444df70f1512"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_nearest__s2_only__fold2.pt",
+      "bytes": 74165,
+      "sha256": "79431c00facad0fcf54f8aaeb46cb9c7b8f5abb7957068b0b916d9036a25c0e5"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_nearest__s2_only__fold3.pt",
+      "bytes": 74165,
+      "sha256": "dbfc2452d38d4e858fb4a1d91a1e14c003ba0dde7948bfc9c64f4373f9eecbcb"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_nearest__s2_only__fold4.pt",
+      "bytes": 74165,
+      "sha256": "29e18efee258c902275996f4fe471ffc062c3d520c0020524b50cdf66458e149"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__lambert93_roundtrip_nearest__s2_only__fold5.pt",
+      "bytes": 74165,
+      "sha256": "349b130e2d99ceb654de9821687a32a1371439b913e062059c8445a08e37ccf6"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__native_reference__s1_only__fold1.pt",
+      "bytes": 71469,
+      "sha256": "267b2b4a991c10661499207b3f18e0e8d0ec779a11e659a5f3ae3176c055b280"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__native_reference__s1_only__fold2.pt",
+      "bytes": 71469,
+      "sha256": "2a824a61826cd52c320a782731ad07be992ce547f8ed3da8e5ee32b345d4337e"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__native_reference__s1_only__fold3.pt",
+      "bytes": 71469,
+      "sha256": "50abbaf6766900618e810278bab1805b05e0657ddd388cd61dd582ed7ca30b83"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__native_reference__s1_only__fold4.pt",
+      "bytes": 71469,
+      "sha256": "c8169c71bbf3c6f9dfa6b366a9441420375f0f29a986bfe28acbff3514c26a45"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__native_reference__s1_only__fold5.pt",
+      "bytes": 71469,
+      "sha256": "0453eacaf40612d03e7710106bd4b26f0443ac832fc45c93f6d591843cf5343c"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__native_reference__s1_s2_feature_fusion__fold1.pt",
+      "bytes": 171561,
+      "sha256": "73f51a85e2d64a6a48c4a5759418bf769567eb88325ba8f14bc04d8733f16606"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__native_reference__s1_s2_feature_fusion__fold2.pt",
+      "bytes": 171561,
+      "sha256": "d71d682baf27e7fa6b71a9c6036cfec1da04799cced8502af3a7c6c6df4fa870"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__native_reference__s1_s2_feature_fusion__fold3.pt",
+      "bytes": 171561,
+      "sha256": "1129179bfae71a5da0c8681832e77bda403074b335799d0ec408e82fbeea01f4"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__native_reference__s1_s2_feature_fusion__fold4.pt",
+      "bytes": 171561,
+      "sha256": "ed771bf2a5d4af3db9a38f1f92ccd3cd769ca672f24fd00c82969cf6f3036cb3"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__native_reference__s1_s2_feature_fusion__fold5.pt",
+      "bytes": 171561,
+      "sha256": "308b7f88a3ec009fe6956d8fc4b28baab1ce3289e1a2decd287a398aeb4d7adc"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__native_reference__s1_s2_input_fusion__fold1.pt",
+      "bytes": 80309,
+      "sha256": "2a1e07670bed2e9278a2abe631840f530539404450f704a75f3dffdb3da349b9"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__native_reference__s1_s2_input_fusion__fold2.pt",
+      "bytes": 80309,
+      "sha256": "e13ed95c8d9b493e45e87ef063008f6c5557e699689bffc80ec4894b40190bc0"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__native_reference__s1_s2_input_fusion__fold3.pt",
+      "bytes": 80309,
+      "sha256": "b9953940b967316114e0aa09d07a332c868749bd9f5d3a52d167a990d554cf60"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__native_reference__s1_s2_input_fusion__fold4.pt",
+      "bytes": 80309,
+      "sha256": "c24a7b6b07237b599b97b0a48366cb589c358615e518d9f8e6d0cd0b6377abf8"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__native_reference__s1_s2_input_fusion__fold5.pt",
+      "bytes": 80309,
+      "sha256": "eb2b10a82ca2d8c0779c3ee3d831f354cf8d45809af12a21b062e659abd21233"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__native_reference__s2_only__fold1.pt",
+      "bytes": 73773,
+      "sha256": "5ee1c6e255c0d7560154041bd76c4e2407003acee74cca7f18403158c4e6e351"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__native_reference__s2_only__fold2.pt",
+      "bytes": 73773,
+      "sha256": "148ec776b757aaaaaf94e94b7ae4a83eb4825a690c5d9826f2305efc1b3d3ae8"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__native_reference__s2_only__fold3.pt",
+      "bytes": 73773,
+      "sha256": "568051848fa49d3084502cb7aea7150c9f2aae4842385f1b59070a9c34ef80f6"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__native_reference__s2_only__fold4.pt",
+      "bytes": 73773,
+      "sha256": "2e20449732b94e9ea45ff39f8bc19b4a24fba272b116f8eef2fcad6d373ee8a9"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/official__native_reference__s2_only__fold5.pt",
+      "bytes": 73773,
+      "sha256": "4e4d1507be7368b01afb0561816dc14f199a1e6fc4b8b4a329730fcb1989cda2"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_bilinear__s1_only__fold1.pt",
+      "bytes": 72261,
+      "sha256": "1c63c6ea08628582b394ed3fb3ea194a865eed7c83c00c019e048ded7a3bc68d"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_bilinear__s1_only__fold2.pt",
+      "bytes": 72261,
+      "sha256": "73f4bf7ed6cf570aafbbbd9fe1b5a00576cdf390e9305be496642d6d52b3c17d"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_bilinear__s1_only__fold3.pt",
+      "bytes": 72261,
+      "sha256": "e80ae4a18010da8c332fc63c77ae3766c2ffee804965993f52cb8f5f4683c0d4"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_bilinear__s1_only__fold4.pt",
+      "bytes": 72261,
+      "sha256": "a5e795ee62f56af041db771711b5661a7a4bf1e101ea075e1ddb6eadb64e8250"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_bilinear__s1_only__fold5.pt",
+      "bytes": 72261,
+      "sha256": "8e93b7e9ce09fb3e1a306a73645a0127e1faa4cd08e7a00c31fbfbff84a0720d"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold1.pt",
+      "bytes": 174451,
+      "sha256": "76d8969794460eafd25e47873a9ead8246dfca51e1964771dcf58c2e1e9baf73"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold2.pt",
+      "bytes": 174451,
+      "sha256": "1c76ff88c6447016c71bb1e6bf48c2c70d891351388b2db316ca5a301ec0ac07"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold3.pt",
+      "bytes": 174451,
+      "sha256": "7253ce40fd5215833374c8b8fd6bf74b990c4a6586661efcfd05e3d66cadd9d3"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold4.pt",
+      "bytes": 174451,
+      "sha256": "dbaea6e09407165bd92feec2eb1bc89d7101325545d204f1922d62592dd2e05c"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold5.pt",
+      "bytes": 174451,
+      "sha256": "0d39f096d881bba531ffa4a7b836189f5a7fbe0484cc5383949237bd87c3994c"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold1.pt",
+      "bytes": 82125,
+      "sha256": "6aa2311f25cbf4489d9e5e7745ce92354462b324aec273975d3cd33743475ac4"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold2.pt",
+      "bytes": 82125,
+      "sha256": "6fffdd69fe2d444a2df5bb466d7c1a9a01979bfabe7145f88f02f01130b2c707"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold3.pt",
+      "bytes": 82125,
+      "sha256": "3d9aefbfebaa226c0519eeae641ca26992f06ca7dc64b349bbf0add5539797ba"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold4.pt",
+      "bytes": 82125,
+      "sha256": "ede7036a61a43eef528895e6a1f7cd331a436944a8eefdfb69bd0e3b2ad3449e"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold5.pt",
+      "bytes": 82125,
+      "sha256": "96a0665ada2d555db3546e0aa457fa64a343519160fb9dec1f0f135682dcb60b"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_bilinear__s2_only__fold1.pt",
+      "bytes": 74565,
+      "sha256": "e58e9a3a47c3b0df3a06521c04dc8637b0198f45e0db289524d39b8ec0e69903"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_bilinear__s2_only__fold2.pt",
+      "bytes": 74565,
+      "sha256": "40e2b2f4a39dd3822b5f1d9770925be3832b1698010f33c284ece99d786677f6"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_bilinear__s2_only__fold3.pt",
+      "bytes": 74565,
+      "sha256": "9987dac2155232eac27d7314af761aa1cbe011a63cfe1dd1c82a91b954a9d81e"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_bilinear__s2_only__fold4.pt",
+      "bytes": 74565,
+      "sha256": "10d4de0a649292158ca24aa68cb12ecd560c89e18af04304f34ffce599453dc1"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_bilinear__s2_only__fold5.pt",
+      "bytes": 74565,
+      "sha256": "2dac8ea50b0ff2950b47e6925ca348fc51f12a9d92feac7b3780214bbfcea76a"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_nearest__s1_only__fold1.pt",
+      "bytes": 72173,
+      "sha256": "b346ac0ac74620c794a7320724eaab7d9daed53b25f2e5d6c5f79a050581aa95"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_nearest__s1_only__fold2.pt",
+      "bytes": 72173,
+      "sha256": "15697c53b485413e9435e09503ac2137ed29fefd4302fabf225e0bac2bf67f25"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_nearest__s1_only__fold3.pt",
+      "bytes": 72173,
+      "sha256": "5d263f72346c7363de1dac7c7d7a54c8e84ca2f5077cbbe06aaa33040b548c16"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_nearest__s1_only__fold4.pt",
+      "bytes": 72173,
+      "sha256": "0600980f7961289ce7a84e8f0f66ec5c457f1576630f715d2ad165234dfcf544"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_nearest__s1_only__fold5.pt",
+      "bytes": 72173,
+      "sha256": "4d6d2feda69853c5c53e73e660ed6e0583ea42f800804bc38a9b1330c92e313b"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold1.pt",
+      "bytes": 174409,
+      "sha256": "d336cbfa88d49bd0dbe5ad582dcc3b728c4bc86c7a7ed47507dce6b338819584"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold2.pt",
+      "bytes": 174409,
+      "sha256": "12f709aebe76d24376f9c90d16ba74b385e92bceebffb7e7b0dcca56ba6ffcfb"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold3.pt",
+      "bytes": 174409,
+      "sha256": "b3edc0ab7cb3374e629b7d8ba86416448e32d812ec4ff4703b2e46c1bec6d295"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold4.pt",
+      "bytes": 174409,
+      "sha256": "90ce2f0b9e4a842775ce9daa0b184a2bc99a56445a8376f1c00aa69b7505723d"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold5.pt",
+      "bytes": 174409,
+      "sha256": "5792708a89a9ec36896bd92c27286e8b7521ad476046b65f6db029b87e41e3c8"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold1.pt",
+      "bytes": 82101,
+      "sha256": "a01801f5ee016625533071018b6f3b9a803b8a98753d7a498a4eaec1b7777c62"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold2.pt",
+      "bytes": 82101,
+      "sha256": "2a000fc8db240d45cf554e3078d828d4da872da514aa85b6e1dd177d57582ad5"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold3.pt",
+      "bytes": 82101,
+      "sha256": "76f081612e085fc1f5e336c73292ed166daafd674c317007119ce542245f578c"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold4.pt",
+      "bytes": 82101,
+      "sha256": "6d6b723d499d6ea084baada3314c79b5b1f55c53b18b98bd5f75550be2f0a0ad"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold5.pt",
+      "bytes": 82101,
+      "sha256": "7c4bbfa2455d0a1c73b57a70fb26150ebba58ec1fccb960106d0ba0b31ba1f7c"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_nearest__s2_only__fold1.pt",
+      "bytes": 74477,
+      "sha256": "d5e841f8f4a0dcbdd4b00abbae0c7249771bcd383f89b430e927542c6476272c"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_nearest__s2_only__fold2.pt",
+      "bytes": 74477,
+      "sha256": "244973ccc7c47c3ac7ac4a0f4c01f7b160bcd6caf5f2b92b564b4fd59bb88bec"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_nearest__s2_only__fold3.pt",
+      "bytes": 74477,
+      "sha256": "aceb2e509f8be43beaddfcbd4451b264eaab36cd5d20ae5217cb1548813931ce"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_nearest__s2_only__fold4.pt",
+      "bytes": 74477,
+      "sha256": "c57ba8d0782858f0b0fe333f78e37ba56510eb859c71875b6d63715dd89e8bfe"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__lambert93_roundtrip_nearest__s2_only__fold5.pt",
+      "bytes": 74477,
+      "sha256": "d9c4dc979b23a34edf63d0f8af23cb1bf2e1a89ac3c70b7905291240b2e793c6"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__native_reference__s1_only__fold1.pt",
+      "bytes": 71589,
+      "sha256": "5f424d3fce76d647b75b4b787ee0289dfe2f202bdb240650f13e9b536df489ad"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__native_reference__s1_only__fold2.pt",
+      "bytes": 71589,
+      "sha256": "a0c97aaaed50fdccf39370534d2ff85b6221da403a0e148f965bb0b9a0ad48a0"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__native_reference__s1_only__fold3.pt",
+      "bytes": 71589,
+      "sha256": "67ff792a02f08e277170a631360cfa921d7e60e0c6f4684b3d6d5df6a1f5b62c"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__native_reference__s1_only__fold4.pt",
+      "bytes": 71589,
+      "sha256": "c11291ccccaa16de574872cdf8ce573749e4a3d30b78140fec24aaafa7db661e"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__native_reference__s1_only__fold5.pt",
+      "bytes": 71589,
+      "sha256": "6fb5333e62800d0d73eac71c75679981373d294d831d2572a0578ae0dfcc9d2a"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__native_reference__s1_s2_feature_fusion__fold1.pt",
+      "bytes": 172091,
+      "sha256": "440a6be502373874589b66853dcc2645254b8238a5996a01b579adefe1d29856"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__native_reference__s1_s2_feature_fusion__fold2.pt",
+      "bytes": 172091,
+      "sha256": "18c526a3b968fd389fc8f621f87833302fa33751f77fe43a0f8e303cdc78973a"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__native_reference__s1_s2_feature_fusion__fold3.pt",
+      "bytes": 172091,
+      "sha256": "7d029399fe7e3776c1736932dd55de72a2244a82ed23dcfe0361dd645fb9499c"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__native_reference__s1_s2_feature_fusion__fold4.pt",
+      "bytes": 172091,
+      "sha256": "8ee2aca3a86cf8a7fda75f1864d0d062a4332ff153f83e17e921bb1cea505ea0"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__native_reference__s1_s2_feature_fusion__fold5.pt",
+      "bytes": 172091,
+      "sha256": "05fb2cd574a98ca48f50b89959e46fe40d24035547a142a5fc6a2888689e8409"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__native_reference__s1_s2_input_fusion__fold1.pt",
+      "bytes": 80621,
+      "sha256": "5791ea7a17de83459a8ad54c60235151c84feb9c8c9cce5e6c8982a4473bdc14"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__native_reference__s1_s2_input_fusion__fold2.pt",
+      "bytes": 80621,
+      "sha256": "aa5628bbce7be71bf8666a17b68f526d2a675d72c6b2517adb7d5ff9bc8b8dbe"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__native_reference__s1_s2_input_fusion__fold3.pt",
+      "bytes": 80621,
+      "sha256": "9a2e08ca64b6f8d35c608697942aa671d93b581458a8da74ee122fb7150078e0"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__native_reference__s1_s2_input_fusion__fold4.pt",
+      "bytes": 80621,
+      "sha256": "d239c028928a8e796ec0da53040601027de2ce696be628c692353f816491e26c"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__native_reference__s1_s2_input_fusion__fold5.pt",
+      "bytes": 80621,
+      "sha256": "8f1afdec7610a49544333a60b848835aaf3918006e15a350c9865360038bd636"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__native_reference__s2_only__fold1.pt",
+      "bytes": 73893,
+      "sha256": "045f9bdca373a790fdb686dcd54be0af50841d4eb94efd4ee20b32b14c76d531"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__native_reference__s2_only__fold2.pt",
+      "bytes": 73893,
+      "sha256": "49e497fbe72acf10d966289011221c0033ec51895dd86b0608f234c8f46d3a51"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__native_reference__s2_only__fold3.pt",
+      "bytes": 73893,
+      "sha256": "729dbda752d0e3bb73025e369c86630f898cb6f8120f214565b0d71c7d330c76"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__native_reference__s2_only__fold4.pt",
+      "bytes": 73893,
+      "sha256": "4d8913d0623e625c5c92fac9efecd0d7629c6ea24a531e02eb0162ccb63c9dd9"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_1000m__native_reference__s2_only__fold5.pt",
+      "bytes": 73893,
+      "sha256": "618702186b71c5a561686a80851169632d2e8fbb58f2ad75f1b1d358c9e78733"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_bilinear__s1_only__fold1.pt",
+      "bytes": 72261,
+      "sha256": "5e79db96897bdae8b0dda1fb3c4ae862406cf90f7f7d3004fdd1910a379a3cf8"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_bilinear__s1_only__fold2.pt",
+      "bytes": 72261,
+      "sha256": "5d8672b73eb954ed006f8d2407f3bf782cef9afac5a1602ffee83d079754670d"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_bilinear__s1_only__fold3.pt",
+      "bytes": 72261,
+      "sha256": "a95a1437035363d9287e14c84ef643f6dffc9df69b1f80a8d0b79a5a63a57403"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_bilinear__s1_only__fold4.pt",
+      "bytes": 72261,
+      "sha256": "40491d4050eceee3ac462a90bb43f7c2c176131f483b436727a2b119a8694912"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_bilinear__s1_only__fold5.pt",
+      "bytes": 72261,
+      "sha256": "2eca3d98816a055d836f6cf3d05d772c15104fdb77efe2994b70102baf92083f"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold1.pt",
+      "bytes": 174451,
+      "sha256": "e2f3fe375745ce25abfe8ae4f3b8e3dbbf8783799928478fb86c7676475da88f"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold2.pt",
+      "bytes": 174451,
+      "sha256": "4fc01ba0f7731c66d8a37c5a3d2071369976bb86b4b0167391281ccd69eab57b"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold3.pt",
+      "bytes": 174451,
+      "sha256": "eb98872922dcd6c33ba1e0d87e18c07ad810db3b241b838351f35fe98047f288"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold4.pt",
+      "bytes": 174451,
+      "sha256": "0f9d57c01502a3a3334ca25438effe5971b59580b01c4c581eda93a7754fbc22"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold5.pt",
+      "bytes": 174451,
+      "sha256": "b72c5ff8020ff4d72337f42a10b79d555f0cf71dcf8a7591d2937593d695cb21"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold1.pt",
+      "bytes": 82125,
+      "sha256": "0aea2a1e48d80af6f4872b74e52e3d6faa1bbadd26e396380c10eca0f78ff15b"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold2.pt",
+      "bytes": 82125,
+      "sha256": "28289f9adcd92854afa0b8e531cd3e52359770281a066a23db566e8ec59d6597"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold3.pt",
+      "bytes": 82125,
+      "sha256": "d67f72381bf072d3cae8ebf24122d8ca3f7b3f0f9cd72fbaca04650adbf736ff"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold4.pt",
+      "bytes": 82125,
+      "sha256": "cc20fb4c6e360185f9dfc7b920077ebc681156e43ceb28994de9cd80c0bc1a01"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold5.pt",
+      "bytes": 82125,
+      "sha256": "c25eda33dbefde1fd0b0faf17eb8040e53030add44acf14dac1e6bce33c9e42d"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_bilinear__s2_only__fold1.pt",
+      "bytes": 74565,
+      "sha256": "1cdd5c3be3cd9c6509be033e62f155a1626bae364420697a6cee0aff86f6ce55"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_bilinear__s2_only__fold2.pt",
+      "bytes": 74565,
+      "sha256": "12c3b4031be5bfc9ddb3e2ecadf70c50396fb895e7ac2feab304b004f0a41411"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_bilinear__s2_only__fold3.pt",
+      "bytes": 74565,
+      "sha256": "232cb36a2601d610c6644df9e974bac718f704c15d217f88b3acd2ee3e599da8"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_bilinear__s2_only__fold4.pt",
+      "bytes": 74565,
+      "sha256": "6224286de9b1e70c63918312d726042f5a34da4de5e669c04782cac747508004"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_bilinear__s2_only__fold5.pt",
+      "bytes": 74565,
+      "sha256": "96d7efcf9f62178e90223d3178a6cf8bf71ac163e6625ff2763b62d8f35b83e6"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_nearest__s1_only__fold1.pt",
+      "bytes": 72173,
+      "sha256": "5d90a78c8b874539c993602b968948eb317eb2b58790036006fc7f7aa3774cec"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_nearest__s1_only__fold2.pt",
+      "bytes": 72173,
+      "sha256": "537e7d42454fc2b1c590f23e14f1b42bd81a5c9cb09d51ae46a11a597f77a795"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_nearest__s1_only__fold3.pt",
+      "bytes": 72173,
+      "sha256": "7cfed236e202159ecf3513fa36751e3fd9a3643ff2db8428be55841475dcaf22"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_nearest__s1_only__fold4.pt",
+      "bytes": 72173,
+      "sha256": "4f539c58a2f7e6811a512a08bef229fccec0963f1a4aafa08f8d1ba9b5221dd7"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_nearest__s1_only__fold5.pt",
+      "bytes": 72173,
+      "sha256": "2dbe450f8b32a44525256c003ed75bcf017602d503677b42759aae4c93a2999d"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold1.pt",
+      "bytes": 174409,
+      "sha256": "f1bad5b29d836fa1fe7781cd980c843ba8928461dfc320489a34e74d122501f6"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold2.pt",
+      "bytes": 174409,
+      "sha256": "13fbb885f86190b046d81e0253175ada81b56a68a0390570072928b21f85610e"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold3.pt",
+      "bytes": 174409,
+      "sha256": "78dccf91673d253465838aa392b62ef797aaa852cea135d17bb01e2fd9ec576b"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold4.pt",
+      "bytes": 174409,
+      "sha256": "96b117f30a88100dbd9b0abef1e27227e8d16ab3015c39fda01eb6006f8feaec"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold5.pt",
+      "bytes": 174409,
+      "sha256": "e9e796e460bb596770aef82b350da035de3a69c1a1f15e6437d7e3ad2497a0ae"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold1.pt",
+      "bytes": 82101,
+      "sha256": "33bdbd7e52fa2de79692b7537784f13a97c51f8543b1498e7587fecb187692ec"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold2.pt",
+      "bytes": 82101,
+      "sha256": "911c077e20d55136f77d1f36f7c47a923c78bff5ae615bc5619525813424c0d8"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold3.pt",
+      "bytes": 82101,
+      "sha256": "102ca985908471a3188b2366f18aa4fc807a39fe8ba3d238f651660e663683c1"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold4.pt",
+      "bytes": 82101,
+      "sha256": "301cd23d9d288d1a006c1ce757f8d54a8abeeb4134f9a8ab5c07570778ba45ac"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold5.pt",
+      "bytes": 82101,
+      "sha256": "0113879e281eea1758d109f42dcd8be0e1efa70173d1f0d2ec768cd8efacf2f4"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_nearest__s2_only__fold1.pt",
+      "bytes": 74477,
+      "sha256": "62cd38b8a386353617bb271f61338745160c310b4167547ad0e11bcf5da5edcc"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_nearest__s2_only__fold2.pt",
+      "bytes": 74477,
+      "sha256": "1611faa4f2e4ddd7d65d2ace060d4a1bd0503ba1f0cd4fb4c788c97fb5ec5ab6"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_nearest__s2_only__fold3.pt",
+      "bytes": 74477,
+      "sha256": "f87a4ca5e3ecaa0a4d78c72590abcf7dbe3081541e9bff9edff8b7831441fb17"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_nearest__s2_only__fold4.pt",
+      "bytes": 74477,
+      "sha256": "5b88fe72c853d5c3915a79e89e2af41856bbfb2e75b4790ddff73b8b2112a50c"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__lambert93_roundtrip_nearest__s2_only__fold5.pt",
+      "bytes": 74477,
+      "sha256": "e154b917c8cddf0b1b9fc99b20e39557606bb35cecea5486ffc490e4db1d11b2"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__native_reference__s1_only__fold1.pt",
+      "bytes": 71589,
+      "sha256": "3599d401b4c1ed45f8dccf736f9980ef3e0a6b7bbd40edc7d180c4567f0c6e26"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__native_reference__s1_only__fold2.pt",
+      "bytes": 71589,
+      "sha256": "35a77d6efc7c35f2b30527a39709625ebebaa68bcc9653ca3ab02ac13d35646d"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__native_reference__s1_only__fold3.pt",
+      "bytes": 71589,
+      "sha256": "0d3ec2dd1ef3e7a300866239d4a802bbd45c6d6de00f4d63943d3d91f0962d9a"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__native_reference__s1_only__fold4.pt",
+      "bytes": 71589,
+      "sha256": "ab8d5aedd77dccd9144b10601971c16201f0361950b5e9017989947c78378a2e"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__native_reference__s1_only__fold5.pt",
+      "bytes": 71589,
+      "sha256": "032b3919b58db1295b0db386cfdf33d0418689886f71165da5e45bdbf4e1d540"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__native_reference__s1_s2_feature_fusion__fold1.pt",
+      "bytes": 172091,
+      "sha256": "1c774b72add10e3079b7948bea977169070338bd42cdb22f9ad7f50e24e0b0d4"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__native_reference__s1_s2_feature_fusion__fold2.pt",
+      "bytes": 172091,
+      "sha256": "cc29608f931deb1b0c4174947cde843cb2f8b643599c70fb82288401ffb45b54"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__native_reference__s1_s2_feature_fusion__fold3.pt",
+      "bytes": 172091,
+      "sha256": "e679421e45a97ffcad6695266c93ae35a370dccb9ea8b566e508cc796882bb3d"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__native_reference__s1_s2_feature_fusion__fold4.pt",
+      "bytes": 172091,
+      "sha256": "2930f23d4fd179a23b718d030da81ce416e598af4b8be8713f4a8f58f09bac5d"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__native_reference__s1_s2_feature_fusion__fold5.pt",
+      "bytes": 172091,
+      "sha256": "af59730640759399de3a33add37f39422dbf32f8c7daf7b7711808a02ca14864"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__native_reference__s1_s2_input_fusion__fold1.pt",
+      "bytes": 80621,
+      "sha256": "7d436ea8c89e213d2a514714906f9ec803f96117a975546e6bfe2df7412afe3a"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__native_reference__s1_s2_input_fusion__fold2.pt",
+      "bytes": 80621,
+      "sha256": "84b08963056f01117e1b08f1e712a34119ffb199450092909278c23c8fc96534"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__native_reference__s1_s2_input_fusion__fold3.pt",
+      "bytes": 80621,
+      "sha256": "1050bba8a11fb216b16ea05a8ae2d583792b27c6e09aa8ab2ebf6a73667d6450"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__native_reference__s1_s2_input_fusion__fold4.pt",
+      "bytes": 80621,
+      "sha256": "c4da8059d19d896bd907cd6a4eff7127f0c1295017b9b3854d9523a549a99efd"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__native_reference__s1_s2_input_fusion__fold5.pt",
+      "bytes": 80621,
+      "sha256": "9316258af992863a02e0e6efca93efac76b2c07eb6bb702af01b34762613809e"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__native_reference__s2_only__fold1.pt",
+      "bytes": 73893,
+      "sha256": "4df49ebef6ec5081d2008cef90ea883ef04cc977ccb10d25043845538e824434"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__native_reference__s2_only__fold2.pt",
+      "bytes": 73893,
+      "sha256": "88484069ea6344ca750c608842b72536413fac5e15ecf7a10834ae68cb51c294"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__native_reference__s2_only__fold3.pt",
+      "bytes": 73893,
+      "sha256": "60464b4abdb0eed5ba11054f38ca061a6e8d00e78c8827a8eabbb832c442468f"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__native_reference__s2_only__fold4.pt",
+      "bytes": 73893,
+      "sha256": "2a8a4688028db0db10da01b5de7c9978a722aa884664cba891b8dfc2eaaaa024"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/models/spatial_5000m__native_reference__s2_only__fold5.pt",
+      "bytes": 73893,
+      "sha256": "74bb9e37122caa5dfa67e9e78ad01c14a87ce9fc62d66813a60d10f034247f16"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_bilinear__s1_only__fold1.npz",
+      "bytes": 9220,
+      "sha256": "67b1f161b76ae1471cbbf2dfb10a92f3cec11419493351ca1a5dc392909e411b"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_bilinear__s1_only__fold2.npz",
+      "bytes": 9275,
+      "sha256": "4740b24be8a2a530301c1258f2fdb5246fa41d8a243e55544d1116cdcf263bae"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_bilinear__s1_only__fold3.npz",
+      "bytes": 9608,
+      "sha256": "a385c880514635e9e64dfd86db76d14919aaa1a04492d5b98e595aa3dd7513a1"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_bilinear__s1_only__fold4.npz",
+      "bytes": 9546,
+      "sha256": "a05288aa70c90b77602d1ff9be9c0d9958c6bb7475ac0b571367637d81cf936b"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_bilinear__s1_only__fold5.npz",
+      "bytes": 9059,
+      "sha256": "d8b9a05f6703ab6e615a857d17a99f10bc340d34dd151453918508691ed380ea"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold1.npz",
+      "bytes": 8573,
+      "sha256": "19e67917022952c194cb968286e52f040447f3bfd5323216c40c1c912b9d6ee1"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold2.npz",
+      "bytes": 8624,
+      "sha256": "6839fc3cf6e86572eb94d451df48db03c6277abece91d80f016c49373497284a"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold3.npz",
+      "bytes": 9060,
+      "sha256": "6a4011c87036d82549992d37a46163c0037d28dbca75779673d699b1eb49057a"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold4.npz",
+      "bytes": 8987,
+      "sha256": "6ab5db43cd88d3451deb7ca4b30682a97be7c1d340e108499076e45c84189537"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold5.npz",
+      "bytes": 8387,
+      "sha256": "292e5b2082842a8c2bb8f6635795c49cdb89fd23eed9fea3e6d1ccfe9ef9a87b"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold1.npz",
+      "bytes": 8676,
+      "sha256": "5a4af406728e4d50e5072555157409bddbbea7a5ef5a7bcd8d174af1a43abb19"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold2.npz",
+      "bytes": 8566,
+      "sha256": "bc16ac0b3a7ffa38aebf80a78dac0fe57fe864d0e124d70dc764f29b746d8c87"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold3.npz",
+      "bytes": 9016,
+      "sha256": "7f72469864441fd4778b5074b6f225054371c5e8981c2a9a52569539e1ee4e00"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold4.npz",
+      "bytes": 9174,
+      "sha256": "2f576bf8249a95d108a5b83ca4fd1f6242405df8ec99668f58bc734112ff5953"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold5.npz",
+      "bytes": 8429,
+      "sha256": "d9a64fadb858ffe6c55bac68ed9b1fc3901c99c728f7f281ab7fcec5e84bbbcf"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_bilinear__s2_only__fold1.npz",
+      "bytes": 8402,
+      "sha256": "b7c1ae1d12780a743640c97128da873541be06fcd5e30a033048c80ccdd582a5"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_bilinear__s2_only__fold2.npz",
+      "bytes": 8601,
+      "sha256": "2afb70ec913f2d36bdb2b8460f6b35f298b25d0befa715178c95c44a58838c71"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_bilinear__s2_only__fold3.npz",
+      "bytes": 9083,
+      "sha256": "b12f0b0c6a3e299ae6921e1d688f81f2ec7dc0cde6046f9678ec6e5a70289eb9"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_bilinear__s2_only__fold4.npz",
+      "bytes": 9136,
+      "sha256": "b076b1fca24e03142c6655cc018f43c3ed6e04fd073fadd9d58c696d720afd47"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_bilinear__s2_only__fold5.npz",
+      "bytes": 8611,
+      "sha256": "3b5b4214a8ae69287440dd4995ff409b40d19e7d276e4bfac99b6515c324d3e2"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_nearest__s1_only__fold1.npz",
+      "bytes": 9331,
+      "sha256": "823fd4f3387e396219cb60b267353f8aee09e35f436f434a095d7957734e120c"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_nearest__s1_only__fold2.npz",
+      "bytes": 9214,
+      "sha256": "005b5e27fbd9e1fdda0d1d6cbed1ea4044e51c3e1694ad09cb6480eb145524ce"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_nearest__s1_only__fold3.npz",
+      "bytes": 9599,
+      "sha256": "c9f6e0040d79c2b32a8a3a49bb15e0d27ffa49beaedbd3b18667d66d56bcaade"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_nearest__s1_only__fold4.npz",
+      "bytes": 9589,
+      "sha256": "c48e74bf290169a00fc7c2454fa4cac53abda427e912cda20dd911bd09d30f1d"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_nearest__s1_only__fold5.npz",
+      "bytes": 9256,
+      "sha256": "8a8b8ba2ca5ae00c7c13f3ab7ea891282d59be8b236abc0ea53890f65e711017"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold1.npz",
+      "bytes": 8661,
+      "sha256": "e290fff20a06c9d153a6b0f210ec125f2b3657db8687002f23feec2fff52d788"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold2.npz",
+      "bytes": 8726,
+      "sha256": "dbab32e66d8f26f05ef6b3917efd23b9b417eb4cb74fe7d80bca49fcb5e8c062"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold3.npz",
+      "bytes": 9052,
+      "sha256": "e38401b911596ebe0185f5f476cd97e6d6083de007fdd988f62302733bc7c605"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold4.npz",
+      "bytes": 8975,
+      "sha256": "e5e218a3af4bbba754806c08c436e146b2170cc4392b3f9726a36f7044dbb93a"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold5.npz",
+      "bytes": 8450,
+      "sha256": "d930916495cd05d1464c68508c6099cd28ac415e8d01d47a203a357b8d8e413a"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold1.npz",
+      "bytes": 8592,
+      "sha256": "becd99c64c7a6f4c6bebc7c6ee664d916713ec75a678d5fa3169a44461d60e38"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold2.npz",
+      "bytes": 8723,
+      "sha256": "a67ad048b367916a2c05e9890af434a41b28f6f732f5aaafa94e32a467308b41"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold3.npz",
+      "bytes": 9043,
+      "sha256": "33b6c6fc3fa8e61c0ffbd41fe0d3c07ebfce5995b5490e2503cb082efec7888d"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold4.npz",
+      "bytes": 9097,
+      "sha256": "fc1af9b61235d578c02d5b4ad545b9bfb4a9728e2ecf652f3ba9dacda89b64c3"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold5.npz",
+      "bytes": 8745,
+      "sha256": "297a1013799f7e672b800d9ff5394fef21e4f25045d5c82b4a4c3f80557f3b5b"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_nearest__s2_only__fold1.npz",
+      "bytes": 8484,
+      "sha256": "00426ec70c751369c94d2e46346a4814c0276e5f6354efbba0db795298f8265b"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_nearest__s2_only__fold2.npz",
+      "bytes": 8632,
+      "sha256": "a7aa48fc501e08be899cf6d4a0a984e37a675d7cefde2904205648e71042f4d7"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_nearest__s2_only__fold3.npz",
+      "bytes": 8821,
+      "sha256": "839959a9003c7aeded8c90ae645e3cf9c501c678bfd31a1a0b012fb935372d9e"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_nearest__s2_only__fold4.npz",
+      "bytes": 8965,
+      "sha256": "6f58cb868218e4326ccda25c44503a6230d93702ff16beefaa559d8bae320752"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__lambert93_roundtrip_nearest__s2_only__fold5.npz",
+      "bytes": 8485,
+      "sha256": "8e48f1576f96be97e71ff39231cd2f326d806e4f46c69d51a0e3346b8ad88796"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__native_reference__s1_only__fold1.npz",
+      "bytes": 9314,
+      "sha256": "9efcdcddfcfe0d86d533105566531ef3e05421a71d252fba76b886b2e64efba3"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__native_reference__s1_only__fold2.npz",
+      "bytes": 9324,
+      "sha256": "8f228a61b4763acb2c7d676f08c9ac5e92ddb15ee9b919d17946b3a71ab0112c"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__native_reference__s1_only__fold3.npz",
+      "bytes": 9632,
+      "sha256": "96789e4bf2a36d90cfd000f544d2110ab0786a92dc24ad10b616c1e51050da9c"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__native_reference__s1_only__fold4.npz",
+      "bytes": 9555,
+      "sha256": "22166d00afe83c58b04486cf7d72d2ab3e2598ec72fe7776a5dce690f4809f18"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__native_reference__s1_only__fold5.npz",
+      "bytes": 9224,
+      "sha256": "5c9dceefad0a937be466cbfd1e899da8da04771493da0f53edd765c88dfd8e08"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__native_reference__s1_s2_feature_fusion__fold1.npz",
+      "bytes": 8680,
+      "sha256": "d958002eb7456bbd5cbc54b2672731a35532ae42895fad2e070c03515a1af33e"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__native_reference__s1_s2_feature_fusion__fold2.npz",
+      "bytes": 8698,
+      "sha256": "53ddc5db29c58befba58802441b03b4d4a742e52e259d261590a82dbef0ab6c9"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__native_reference__s1_s2_feature_fusion__fold3.npz",
+      "bytes": 8998,
+      "sha256": "feeda5fb4b9f6472677c4bb76c56fbd469b2356800381b8b293aa339a748f0e5"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__native_reference__s1_s2_feature_fusion__fold4.npz",
+      "bytes": 8980,
+      "sha256": "34cdce6137663e8f37cc0db4f67a5cb20569582a08eb616beaac8354462050fe"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__native_reference__s1_s2_feature_fusion__fold5.npz",
+      "bytes": 8665,
+      "sha256": "3928ef00705b754da26241cfa3d371af0887dd8f18f349c908a495269efc118d"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__native_reference__s1_s2_input_fusion__fold1.npz",
+      "bytes": 8689,
+      "sha256": "a3a43d2cb27982542d9a084d5cab5a5011444fdb11195a20260058e15dd1ad75"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__native_reference__s1_s2_input_fusion__fold2.npz",
+      "bytes": 8786,
+      "sha256": "c96991bb0872ec4888dd15d2530997723c5a3f7c37a918b1f5945c5cdde63c45"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__native_reference__s1_s2_input_fusion__fold3.npz",
+      "bytes": 9161,
+      "sha256": "efb0e91f80812c6dd7c15dd78f8f71f9cff861e6d66c8397267a8485a4a7e50b"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__native_reference__s1_s2_input_fusion__fold4.npz",
+      "bytes": 9009,
+      "sha256": "f832c3c38d14ad1d5cc56c90429703cb953521ae2bb51ee40a7b0ad29866e5f2"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__native_reference__s1_s2_input_fusion__fold5.npz",
+      "bytes": 8398,
+      "sha256": "017464b269c7cc220afa0135608c1a056f548d8ed0f9c63aff925c64793d6dad"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__native_reference__s2_only__fold1.npz",
+      "bytes": 8543,
+      "sha256": "397ebde13ecefa8f7a7984f4067d6ea297695d33475b124ce3ccd773792c4c47"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__native_reference__s2_only__fold2.npz",
+      "bytes": 8639,
+      "sha256": "ae7f755032d66bc1a34f3a4e0baa40f995f8389b78fe1163ec5a8e620fe86ae5"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__native_reference__s2_only__fold3.npz",
+      "bytes": 9015,
+      "sha256": "b7e952b5db4bc9f7c7abbc650aeeb527ae3baadf9de74576f4a205e92a48a073"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__native_reference__s2_only__fold4.npz",
+      "bytes": 9135,
+      "sha256": "3e2fcad8bbdffef4f6ba2da9f5168af9e0ccab1eaf96420c53d8fa0279a77b88"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/official__native_reference__s2_only__fold5.npz",
+      "bytes": 8488,
+      "sha256": "57fde91dccd3500217c211f9f3236dfec92298673c62e9b9be94ff96e2cd8889"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_bilinear__s1_only__fold1.npz",
+      "bytes": 8990,
+      "sha256": "f2cbe20bdef9110e3da0e482f246f8aa355b2a02fc832d87b327797cb70ca4ba"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_bilinear__s1_only__fold2.npz",
+      "bytes": 9254,
+      "sha256": "dc5ba8f5034418e382168dd3253c5bb9c851378529b4b7aed2e8aea410c500e3"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_bilinear__s1_only__fold3.npz",
+      "bytes": 9357,
+      "sha256": "9ecb85bc632b9aaa0118ad837b31d0ae4d0f11e3915685842fd9949490f56e39"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_bilinear__s1_only__fold4.npz",
+      "bytes": 9383,
+      "sha256": "4894fd10c8b4e884aa347e4edc13069ce0de7acdf5375e9fe0998b9b429abe0a"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_bilinear__s1_only__fold5.npz",
+      "bytes": 9386,
+      "sha256": "1218ff39a03f002cfc68b42966feadfed002b0a37a9ec3816abf92f81623f943"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold1.npz",
+      "bytes": 8482,
+      "sha256": "417b569e536c998ada320b5e5b984544260fb21b214eec3bdb4576131a1b6a2d"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold2.npz",
+      "bytes": 8881,
+      "sha256": "cfd951c5470bbe46a85154ed20ea325ded9a5f1c571f9ff4c96f473d7d06b496"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold3.npz",
+      "bytes": 8805,
+      "sha256": "cb67802e8849335e0a455eaf8b405f234651087ac6a4d39a12dd9e8c9e294fbc"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold4.npz",
+      "bytes": 8936,
+      "sha256": "78ef197370b22fa08daef107a1eb9c1dcc69d565bf08a8d685bc365a6bc809fc"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold5.npz",
+      "bytes": 8660,
+      "sha256": "b6733f1495721d601f278f0d820debcdf830e9678fc5f87854327742b2725730"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold1.npz",
+      "bytes": 8587,
+      "sha256": "e89f4a7db7810e5a83992259b7712bca1097624a186b90e72d2e69725023733a"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold2.npz",
+      "bytes": 8726,
+      "sha256": "1cf9377dfe67e9f5aa5db9a4333f6fc315664a0de36e130bcf27d8024d256765"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold3.npz",
+      "bytes": 8903,
+      "sha256": "550b54a23cf2b514a4e799e3243ffb2efc146913c23a2898e0f8ca2b044f1da2"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold4.npz",
+      "bytes": 8671,
+      "sha256": "2a610609951a1cdca91461a341fa49448afe0f18837a79ec1ce99da0bee679d4"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold5.npz",
+      "bytes": 8751,
+      "sha256": "8fed1587b5fc225dce67ac3847e002af8ca776ec8f87366ca2b2007f3046d0aa"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_bilinear__s2_only__fold1.npz",
+      "bytes": 8500,
+      "sha256": "600e752896d64a88b2fcb5a0438da70e4d2eebb9d7015ea97b5016c45ef390a0"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_bilinear__s2_only__fold2.npz",
+      "bytes": 8676,
+      "sha256": "37be0b25671fd3dc166cdb518604df641e50b98f7b9270a3f30e5ff912a25f36"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_bilinear__s2_only__fold3.npz",
+      "bytes": 8788,
+      "sha256": "79f83d267f77904d631776cace284a739c9f2a5cd7cd038da4b962853bbb6ad2"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_bilinear__s2_only__fold4.npz",
+      "bytes": 8741,
+      "sha256": "471b5fdb7bd9a9ead0bce176fe3fb713f8d70ba3826a6adcab1ac0343c9d1f0b"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_bilinear__s2_only__fold5.npz",
+      "bytes": 8735,
+      "sha256": "1fe32311175fee94723c9ace654eb19454b6537de0895ceb6c169f27f7409062"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_nearest__s1_only__fold1.npz",
+      "bytes": 9222,
+      "sha256": "4b05b247700c478f98ac5f1b6f6a6310ce93bf976f48e34eb78c75fc317c4c98"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_nearest__s1_only__fold2.npz",
+      "bytes": 9437,
+      "sha256": "773faea550e24339d3d952142738244ff69809729508f14f7a754b85b8bfe473"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_nearest__s1_only__fold3.npz",
+      "bytes": 9469,
+      "sha256": "4d3432c04d21ae9f682cf1b95d96d87d9babb07b074ea482925a354652f3dd44"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_nearest__s1_only__fold4.npz",
+      "bytes": 9448,
+      "sha256": "989c4f205a2f0706eff3335c10078af8c5369208173a23398019e4e4dbb06128"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_nearest__s1_only__fold5.npz",
+      "bytes": 9643,
+      "sha256": "f0d48913ecb6746d9d518b2d1d1b4044a7c31c6d050598bf5cc5192f52579489"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold1.npz",
+      "bytes": 8477,
+      "sha256": "0bfd409e09bd5bfbef66e20277061f7b73574b2bbeb06ee6daa1e8815bff4fa6"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold2.npz",
+      "bytes": 8682,
+      "sha256": "1a679380cd34b351d9af072e05a83930dc91e8df6b48c3688955482dd8070f29"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold3.npz",
+      "bytes": 9010,
+      "sha256": "a1e6ab777d7a0e6ebdf0c9a2be03c377728e5023173417fb524a126ec0f2dba4"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold4.npz",
+      "bytes": 8896,
+      "sha256": "e03ca0e283e4c0df1730e5c71bf8de2ec7cf8614c13e36d011f5f3043f08f292"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold5.npz",
+      "bytes": 8818,
+      "sha256": "7421f01032e073cf0e6106ec6576cf421a05eff66c79a96d5c6e820e25484664"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold1.npz",
+      "bytes": 8556,
+      "sha256": "9dbd19aa8aa9b902704d5e1112a1644bd5ea705e1082d31c3281b3bc1a62e5ff"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold2.npz",
+      "bytes": 8526,
+      "sha256": "f612155ef67be6badf36a8ac09fee909ca19f124411b8ece7c1a74ea78de5903"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold3.npz",
+      "bytes": 8945,
+      "sha256": "93b362c079248ebc4155854a5b7dfed62662c069b12bee46c743b45aaa946b5f"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold4.npz",
+      "bytes": 8672,
+      "sha256": "85161b8b38c24742f5fe5d1265d2ac5e99f50a12a99067178189b3eb8bd3d06e"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold5.npz",
+      "bytes": 8712,
+      "sha256": "a4e5b2674802a4e7b3bb4dbdb3c84ef30888952c28e0d8028a1e8d0389483f29"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_nearest__s2_only__fold1.npz",
+      "bytes": 8554,
+      "sha256": "00bec907373146f813f1338de01cb82f2d96dc1b03b984f05bea671016512605"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_nearest__s2_only__fold2.npz",
+      "bytes": 8638,
+      "sha256": "6240e83ec10b9491037a0cfb9165bfd3a472d2853bee2f0e8eb6d608698ae27d"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_nearest__s2_only__fold3.npz",
+      "bytes": 8802,
+      "sha256": "50c54e40972d78b448721c906b69151ada34db51cfc46a1594faece092f7f2c4"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_nearest__s2_only__fold4.npz",
+      "bytes": 8828,
+      "sha256": "cf515adf14c22109fb3502220f4f093b37a05594f9966b961329ce49b88f0a74"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__lambert93_roundtrip_nearest__s2_only__fold5.npz",
+      "bytes": 8717,
+      "sha256": "50b3518fa750f8797d275c0038c336e2d4cf32d0bf7dfcfdd68adea8a60ac5ad"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__native_reference__s1_only__fold1.npz",
+      "bytes": 9040,
+      "sha256": "b927ad7514cf4f65b5727476bcd3da06cfa902228ef031b1e84bcd88bc823d0a"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__native_reference__s1_only__fold2.npz",
+      "bytes": 9329,
+      "sha256": "b0481f67d7a962a600f285d3cfe84e65add9ccef7dcaddf4482e1cce00e214e0"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__native_reference__s1_only__fold3.npz",
+      "bytes": 9480,
+      "sha256": "1971a0a4613d57df4267ffd769768c2e23906bf874b94b9e7394b71b6cf1f5ae"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__native_reference__s1_only__fold4.npz",
+      "bytes": 9246,
+      "sha256": "c4d079552d2b718c8010d590f59ee28983afcea8c8d3af2c01c57fe99837f064"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__native_reference__s1_only__fold5.npz",
+      "bytes": 9556,
+      "sha256": "693caea4a3696a711a8d6e4755e671f28074575480070d5a24de995b01fb37a4"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__native_reference__s1_s2_feature_fusion__fold1.npz",
+      "bytes": 8596,
+      "sha256": "412b72ca05dd096e4355c73bfb984b60c18e6daccc3c430cbe47aefb3d0757b5"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__native_reference__s1_s2_feature_fusion__fold2.npz",
+      "bytes": 8751,
+      "sha256": "49c984ad3c2db17dec30e4ef24efdc3af3dd09b950b1b563b659b1732a58c883"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__native_reference__s1_s2_feature_fusion__fold3.npz",
+      "bytes": 8868,
+      "sha256": "5288af0ddf885deb3888fe97199578e40ed7edc28d31806d1e130d83490e7ff4"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__native_reference__s1_s2_feature_fusion__fold4.npz",
+      "bytes": 8852,
+      "sha256": "c93a7bd1de68f162f67e9b6a1a4c9b85650d0b1efaf6c2fb67a61d2e13046df5"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__native_reference__s1_s2_feature_fusion__fold5.npz",
+      "bytes": 8624,
+      "sha256": "8ec5c644c02d9bdf8ee13cdcc3a00bb3292403ef85423dbf78a70f543dd2bfbd"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__native_reference__s1_s2_input_fusion__fold1.npz",
+      "bytes": 8351,
+      "sha256": "dbd8fe89a6814939aa2fd6037eff07a8bc2e9833bc5e418f7b4b3e287d84ca57"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__native_reference__s1_s2_input_fusion__fold2.npz",
+      "bytes": 8717,
+      "sha256": "00b6bc67b31501a635e71f65b1aedad4a7b367ed774b7ab6bf655ec4f73f1dac"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__native_reference__s1_s2_input_fusion__fold3.npz",
+      "bytes": 8706,
+      "sha256": "4885236a55c9188899247165ed9e7ff2b0ec9d45e0b3de3b319707ae5ff86149"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__native_reference__s1_s2_input_fusion__fold4.npz",
+      "bytes": 8908,
+      "sha256": "32bb96b989aee93e3b28bf82ec4c78600f8783c842103f6b78b268f4b7d90954"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__native_reference__s1_s2_input_fusion__fold5.npz",
+      "bytes": 8758,
+      "sha256": "4274b1aae8a43fcbb6249aa758b209b19083e4e7cf3d16dc2e1ad024ff6abf72"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__native_reference__s2_only__fold1.npz",
+      "bytes": 8562,
+      "sha256": "3301bbccb11ce1202db324fe167a988f1484857f94396d1b722382c4b0ba9bbd"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__native_reference__s2_only__fold2.npz",
+      "bytes": 8883,
+      "sha256": "5fc5242c951ee0ac6382310e1be99fa7a9c8f5b67d89ce595faa3e7ec6f6d764"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__native_reference__s2_only__fold3.npz",
+      "bytes": 8745,
+      "sha256": "7ce6bc5e3007e112cb752f8f3c322effce2927e3f1ff6319a41d40b88167c1bc"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__native_reference__s2_only__fold4.npz",
+      "bytes": 8824,
+      "sha256": "d8c79de00ad80554a59be20d72921251e5c8699d3e06d6b4c6d6e9fc06a1f050"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_1000m__native_reference__s2_only__fold5.npz",
+      "bytes": 8884,
+      "sha256": "4ea1b2bb69886558702264372601439756a2c6e2ff9f3171b9e49c060b24da38"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_bilinear__s1_only__fold1.npz",
+      "bytes": 9231,
+      "sha256": "50b6be4a466a63f6c06d8ba5907c07e90af579baf62b6c3bf52e5611e26c2c83"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_bilinear__s1_only__fold2.npz",
+      "bytes": 9201,
+      "sha256": "686417960a9225f5edcdbc5ff66e99ebf87f908d2fe439b27c395a22905072f9"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_bilinear__s1_only__fold3.npz",
+      "bytes": 9386,
+      "sha256": "8059f63ad630b18cec0084f8e9af9b6d2f9d24920e979c87baf25cd367c8c615"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_bilinear__s1_only__fold4.npz",
+      "bytes": 9266,
+      "sha256": "ae8580d0b9541332ef115b5512542f99dac5cb5ea9aa2038f49c84ed094ee285"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_bilinear__s1_only__fold5.npz",
+      "bytes": 9346,
+      "sha256": "c654ba5c42ba48d5ae7ed27a549c1e209c81c77af0c14715e7b3e5f471363fce"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold1.npz",
+      "bytes": 8608,
+      "sha256": "2d86bb58be64c6ebb8a447088598cc811cf7b66212ad1a42daace8a721be2121"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold2.npz",
+      "bytes": 8601,
+      "sha256": "05cd48083cdb66a9212e83b2e9b2f64425f4fc4b969978f6118535835e271e05"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold3.npz",
+      "bytes": 8803,
+      "sha256": "91b503a50abedfd2a31122e9ba5c36b277d208fd67fb56bd1ab29835ab4753e7"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold4.npz",
+      "bytes": 8959,
+      "sha256": "ab9850be99105a55d91c657132e923694581b13a70781bcc9c1a2e24581cdeab"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold5.npz",
+      "bytes": 8933,
+      "sha256": "0f47bc1e799fc8fee42b5872a2f1dd4b6b2851d623198984d868ef5e48bf97df"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold1.npz",
+      "bytes": 8594,
+      "sha256": "0d667241ea60d496f0eabb6d6a0f119b4b03ce8026799660a1e10c745d04d1b5"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold2.npz",
+      "bytes": 8782,
+      "sha256": "4985d79b3411892a5b575e46cd376d68b5c4e8b53aae05e02085153242737dc5"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold3.npz",
+      "bytes": 8713,
+      "sha256": "b1ebb75dafe8805825ccf6b3fb639c48ffd086a68b606f45c5696de404326033"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold4.npz",
+      "bytes": 8824,
+      "sha256": "e0c1bd1c8c4f205fa8e35eab9c02f441f585f9a13efdd446ccceb7592db7d3d8"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold5.npz",
+      "bytes": 8796,
+      "sha256": "38bb81e9694e8fb37e5f53b51c46cb178bdba4a040d0af342e4bf398421a8e3f"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_bilinear__s2_only__fold1.npz",
+      "bytes": 8723,
+      "sha256": "cc197db79d1bc769cf316b201835b8186e9626603a6fc53a5c0b7ae5a17ce747"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_bilinear__s2_only__fold2.npz",
+      "bytes": 8553,
+      "sha256": "299c615ede832cfe3007a2cb4aea689fc2f8e6bbf11a5c7dbf9db168f691b4a0"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_bilinear__s2_only__fold3.npz",
+      "bytes": 8925,
+      "sha256": "7a2bb6289fcc0837c86630c9c8111e8f324d84ed2f2eddc34c9785f34e184d30"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_bilinear__s2_only__fold4.npz",
+      "bytes": 8662,
+      "sha256": "4a252c95dde0e9d25a78bd99f4604cf197e53c59d3c0bafb0f8d9ac3efd86c4e"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_bilinear__s2_only__fold5.npz",
+      "bytes": 8558,
+      "sha256": "901b1762d374ac5c3d7a6f529bca43c1abff10c8a5a03a7b54a9320854a018df"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_nearest__s1_only__fold1.npz",
+      "bytes": 9280,
+      "sha256": "33f1b94d808ef0e4e9543b3563f557501f4f4666f739dc5da26328fe01c901eb"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_nearest__s1_only__fold2.npz",
+      "bytes": 9364,
+      "sha256": "b19f81f8aa45af83000904f528426fa5ec5f371ef6902e0c68b5b91e384c6788"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_nearest__s1_only__fold3.npz",
+      "bytes": 9447,
+      "sha256": "4ab130af361b4cc778afd04573a19b2243064ad3a2eb6e5a01bd03513d0dcd6e"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_nearest__s1_only__fold4.npz",
+      "bytes": 9369,
+      "sha256": "10171d6188b30902b462833e6a7881b686eba906e9f47875ad19885c8a459ad0"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_nearest__s1_only__fold5.npz",
+      "bytes": 9474,
+      "sha256": "0fc2b0e065e176caef20c12f5a43c5c761b95387a74f574ff593b1dc9f4c9aba"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold1.npz",
+      "bytes": 8469,
+      "sha256": "07df3df5d94be3e658daf9fd62ee137e36b34b6b1ae649226bb0df382b1cc0a9"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold2.npz",
+      "bytes": 8911,
+      "sha256": "3d9d176a5f2205a4884e8061cb54f12987e1dd907386ba281c67ce1b64ba123a"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold3.npz",
+      "bytes": 9092,
+      "sha256": "495883d41e8ab1a1252ba859c2f3688bbf996fe9c3a2cc5f6b5817c3c734cf35"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold4.npz",
+      "bytes": 8822,
+      "sha256": "c189bb3f5b9687462b82d46c07434de5d0709009c697aabbbd3886ebefca979b"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold5.npz",
+      "bytes": 9074,
+      "sha256": "a40c50ec73fc853884e02654794d3904c8bc4a9e949d6f7a666e135210fd0787"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold1.npz",
+      "bytes": 8521,
+      "sha256": "097cd70f0ce1f523bf6c0999d23f9e397a0d51b6c026e50b8e31c3bb31f0cd76"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold2.npz",
+      "bytes": 8571,
+      "sha256": "b852b1d9302719c3f7bef8cd97217ac492fd237dce665247bd03dc7fc4d86246"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold3.npz",
+      "bytes": 8764,
+      "sha256": "397b938872e2546abeae621b0f0a3b182df015a5d6f1a7c641a04c6ec630d517"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold4.npz",
+      "bytes": 8735,
+      "sha256": "71866a52a53303ed9a3df0ea60ca86ecb7c358796e739baabdf2bcef9986e364"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold5.npz",
+      "bytes": 8983,
+      "sha256": "68088d2ca45b54ce28cf881ae7912d6e7681dc61dc2237cba98ab68f5e65f944"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_nearest__s2_only__fold1.npz",
+      "bytes": 8565,
+      "sha256": "80992a2f43e01d4fbf46329723fa325163a75aca29966a3a810bb9837a7db77a"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_nearest__s2_only__fold2.npz",
+      "bytes": 8687,
+      "sha256": "9538b7f49ea70ce0220098ce3f5e6cc4bfa1aa6398abc59e4d3f137814d52e95"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_nearest__s2_only__fold3.npz",
+      "bytes": 9057,
+      "sha256": "2a2fd254c2e1198f103a0edb79be4a9d21dc77c048e58b5c50fa2f559f66154e"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_nearest__s2_only__fold4.npz",
+      "bytes": 8611,
+      "sha256": "0e725080cfd79f4ed6f144517c61247cbc63d3bce643027536d3699ae685fcca"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__lambert93_roundtrip_nearest__s2_only__fold5.npz",
+      "bytes": 8835,
+      "sha256": "95f5993fe046bfceac6a6da021e1bc9047f321b61bc0403d9005a6be5b0a202e"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__native_reference__s1_only__fold1.npz",
+      "bytes": 9220,
+      "sha256": "d0e445b2fc729a9bfb701d8078e44cc75b157b1e3a16cc2667002bb1d4f8a68a"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__native_reference__s1_only__fold2.npz",
+      "bytes": 9285,
+      "sha256": "5ea27b0459abe4d3090098c052541e7e193a97af82c20cffadda5efebb6e76aa"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__native_reference__s1_only__fold3.npz",
+      "bytes": 9525,
+      "sha256": "9c556f12f666a76f09a3358470f931b3e751a7179503cb47c7c1da3c4892324b"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__native_reference__s1_only__fold4.npz",
+      "bytes": 9333,
+      "sha256": "3dfd7a62dc5cbd0d3c18b515fb8d382f6fe995883e2a7c4f18fc75d5f8f2760c"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__native_reference__s1_only__fold5.npz",
+      "bytes": 9477,
+      "sha256": "8c11ae629634bf5f94b15bb60ca77fc273b9ee0bfa04b3496f67bb4788176413"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__native_reference__s1_s2_feature_fusion__fold1.npz",
+      "bytes": 8552,
+      "sha256": "78c0901faedbb8e04a76b63aa2335c0383db05d5913cec262d54c6c861c65c43"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__native_reference__s1_s2_feature_fusion__fold2.npz",
+      "bytes": 8762,
+      "sha256": "e1ab1d1c93dfbf03e1673692d24b07245cf629beaa53fc97d77a3544c5ece69c"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__native_reference__s1_s2_feature_fusion__fold3.npz",
+      "bytes": 8890,
+      "sha256": "7d6bc693507cd1d793ee054b4676e90c2fc75fda5e5db1f7850a743ce83b0346"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__native_reference__s1_s2_feature_fusion__fold4.npz",
+      "bytes": 8788,
+      "sha256": "7501debce8b6700a56eece928ad788e490f4e28684c310c4a0a2361e36a39288"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__native_reference__s1_s2_feature_fusion__fold5.npz",
+      "bytes": 8893,
+      "sha256": "adbd841af07b4a24be55af335d08428aacf5066f39e6bf1cea6c5152ed6f982d"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__native_reference__s1_s2_input_fusion__fold1.npz",
+      "bytes": 8482,
+      "sha256": "6db8ae27d7ff952abc6cf085fba6f7f4d44cfacbb9bd5c54d380c132916d7664"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__native_reference__s1_s2_input_fusion__fold2.npz",
+      "bytes": 8782,
+      "sha256": "c80723cebe7d784f04b272c59ec7112c9b2857290468100663d94cd364b8a328"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__native_reference__s1_s2_input_fusion__fold3.npz",
+      "bytes": 8968,
+      "sha256": "10d935956563da4948ac938d0946cd87b8d1f5285bc0c6e867f4e220164a67f2"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__native_reference__s1_s2_input_fusion__fold4.npz",
+      "bytes": 8663,
+      "sha256": "882cd36404e9e4129fb70e3b73418e068989ab68a85bdd3bf9199582b09c3007"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__native_reference__s1_s2_input_fusion__fold5.npz",
+      "bytes": 8903,
+      "sha256": "c409eac98b6ff5207f8e77b4d2d72c96816e1a2219a0ad8f04696b57a1ef3132"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__native_reference__s2_only__fold1.npz",
+      "bytes": 8693,
+      "sha256": "1a0e362d210b1f6da1913bb64c3036f19694e033ddbe44f19a9bb038f78a72d9"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__native_reference__s2_only__fold2.npz",
+      "bytes": 8667,
+      "sha256": "6aba4424abb2d11e771c17427b22cb3a6e964ebc1b8ba1907fd3e0d4791f351a"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__native_reference__s2_only__fold3.npz",
+      "bytes": 8788,
+      "sha256": "856103c43d0684257785cba4c58a9e9d76d30578763e318bfb48863b49d5aae8"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__native_reference__s2_only__fold4.npz",
+      "bytes": 8757,
+      "sha256": "7a4c0e1dd0d37fe30119935f67d154ccd9d86cf865c45a4d6347754cb4038e35"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/predictions/spatial_5000m__native_reference__s2_only__fold5.npz",
+      "bytes": 8746,
+      "sha256": "3e8cc1095f942e94b11a15aee1029265b9fbb5150db8a3954bd98001b7d560a7"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/001_official__native_reference__s2_only__fold1.json",
+      "bytes": 5643,
+      "sha256": "535b30e624abd4e3d2c6721372e8c0dd6ca620a2d7a39572397a2f176b16b063"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/002_official__native_reference__s2_only__fold2.json",
+      "bytes": 5642,
+      "sha256": "5474a3f8d176df921dcfb388f3ddd7773270a8d0630f07e708e953d460fa74ab"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/003_official__native_reference__s2_only__fold3.json",
+      "bytes": 5645,
+      "sha256": "42e4edc99c463282602c16a77f18d7941411c923a885e6aae4903acba9514ab0"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/004_official__native_reference__s2_only__fold4.json",
+      "bytes": 5642,
+      "sha256": "4343c39eab04f4baa3063dde9b38684d66f61be6886c5db12e323f7096eee1d5"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/005_official__native_reference__s2_only__fold5.json",
+      "bytes": 5642,
+      "sha256": "2ffd7cd14af17f98ac28fd51cfe3da60c2544e527b0f9748931876c730fdd596"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/006_official__native_reference__s1_only__fold1.json",
+      "bytes": 5652,
+      "sha256": "c50e2f3855cc6a6af058694b1cde50c214847fdda83d1d3e2f7e35283ea8c3d4"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/007_official__native_reference__s1_only__fold2.json",
+      "bytes": 5642,
+      "sha256": "0886c9eb2cec892603b830dab6ddbaa4e388b33a729fed057bef287a76c8e739"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/008_official__native_reference__s1_only__fold3.json",
+      "bytes": 5650,
+      "sha256": "6c8fc01ed13743d74d1d74c4c67d443ceac618e5bd7d5ab52cdebad202906692"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/009_official__native_reference__s1_only__fold4.json",
+      "bytes": 5650,
+      "sha256": "66c6c1b8bcda9f8ae86a7ed54ff17b049bc96d74ae083c1806bcaf08e9e92087"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/010_official__native_reference__s1_only__fold5.json",
+      "bytes": 5651,
+      "sha256": "f1053cf0184e3ac1e8a5a8bb7d9bbef65eb238e0cd6b2f7cf37d6a3d5e8d0f80"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/011_official__native_reference__s1_s2_input_fusion__fold1.json",
+      "bytes": 5684,
+      "sha256": "e283b0fbc919137c5119ee487818cf019dc66b4d57fb3e0f81e6501968f81824"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/012_official__native_reference__s1_s2_input_fusion__fold2.json",
+      "bytes": 5692,
+      "sha256": "59ad71fcbd0e16a716a7896f3885be9225f158ecf2b463650f9e559d1292e25c"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/013_official__native_reference__s1_s2_input_fusion__fold3.json",
+      "bytes": 5690,
+      "sha256": "2f36cb4b22a279d4e979b4625c4625a5ab4f061b8b6328cfd99f7c63ac4e8def"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/014_official__native_reference__s1_s2_input_fusion__fold4.json",
+      "bytes": 5686,
+      "sha256": "92800aab6eb5451ef4ac0015dd8b6a7fdbd919a01d4bbebab196d2cf29351d41"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/015_official__native_reference__s1_s2_input_fusion__fold5.json",
+      "bytes": 5686,
+      "sha256": "caa09df3af0240711f7cb666e6b800649a11640c8033e79a0dc9b9ab0097c941"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/016_official__native_reference__s1_s2_feature_fusion__fold1.json",
+      "bytes": 5698,
+      "sha256": "7b157733c157366509827e2290951916267d175ccd0908527005ac68f0502ddf"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/017_official__native_reference__s1_s2_feature_fusion__fold2.json",
+      "bytes": 5697,
+      "sha256": "e5815cedeeb08770ebcaf66ca5c9cb8cfb0f4a8989dd443f682bfb58d92c1957"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/018_official__native_reference__s1_s2_feature_fusion__fold3.json",
+      "bytes": 5701,
+      "sha256": "af00de9689c14e637be73aa32ee9e02522f8f7a1f1c203659b89ce623285fbfd"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/019_official__native_reference__s1_s2_feature_fusion__fold4.json",
+      "bytes": 5703,
+      "sha256": "6d7e8d82d008255e3aae8ee1593ecfa0971bb1b214f481d931521da2ebb1d8ab"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/020_official__native_reference__s1_s2_feature_fusion__fold5.json",
+      "bytes": 5695,
+      "sha256": "f72bd8ff0826d9fad2bc034418b434382a6ca6fb4592d120c367b53417f9e3ca"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/021_official__lambert93_roundtrip_nearest__s2_only__fold1.json",
+      "bytes": 5684,
+      "sha256": "58e932b6e0fd9777c320b4dba038f494b9f9bf72ed6a6c67857dc7b3614b9e06"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/022_official__lambert93_roundtrip_nearest__s2_only__fold2.json",
+      "bytes": 5693,
+      "sha256": "0d6b6f56a33cbd71fec6db3a63e928820e65bd9b3dc44e46c1242dc929123843"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/023_official__lambert93_roundtrip_nearest__s2_only__fold3.json",
+      "bytes": 5689,
+      "sha256": "d7bb5b474c41e42be593c088914e8ce6e7294dbdf8f40b50ecfdb36be071df79"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/024_official__lambert93_roundtrip_nearest__s2_only__fold4.json",
+      "bytes": 5694,
+      "sha256": "e353226ba1a590f366390e8a3b843018b84d92bbda040782fd34c45d55f20497"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/025_official__lambert93_roundtrip_nearest__s2_only__fold5.json",
+      "bytes": 5693,
+      "sha256": "00aab4df6e011371468c4c40b5f088207898e8f52e181ef22008b391db51d058"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/026_official__lambert93_roundtrip_nearest__s1_only__fold1.json",
+      "bytes": 5692,
+      "sha256": "6c3da61403e5f7b0cbad7677a5f815f18d2930fc21b82585c021ffccb2aa2127"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/027_official__lambert93_roundtrip_nearest__s1_only__fold2.json",
+      "bytes": 5684,
+      "sha256": "08c6c309470351443e23e765bc13565a424648ef733b0af0f8daec144bc25d20"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/028_official__lambert93_roundtrip_nearest__s1_only__fold3.json",
+      "bytes": 5693,
+      "sha256": "4822ff9a18881530cc83f60e9b2ce3dab1685fd56c5935564b339ff826c8bd80"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/029_official__lambert93_roundtrip_nearest__s1_only__fold4.json",
+      "bytes": 5057,
+      "sha256": "a2c991829b925b0edd4030193e32b3047a56b3243d11ab39d6a8847974ee5074"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/030_official__lambert93_roundtrip_nearest__s1_only__fold5.json",
+      "bytes": 5698,
+      "sha256": "9fca816b7ef683012eee3309cb164cc529e0910a91028aa5fcf8c700660894dc"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/031_official__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold1.json",
+      "bytes": 5732,
+      "sha256": "5b3695fb3ed4bcbbd45ef99f53b972af2ceb976cda830082763b8bc5d1706cd8"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/032_official__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold2.json",
+      "bytes": 5726,
+      "sha256": "5721a19f8d3060d404acb4cf443e730fe6c5ac4bc4e4256ff995cab36576e3d6"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/033_official__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold3.json",
+      "bytes": 5737,
+      "sha256": "c3d032cfd9f9728aad39bfdfa21e8539808ec0f405ab2c7d6f86d2386f7dfa43"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/034_official__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold4.json",
+      "bytes": 5607,
+      "sha256": "d34b0a65182e0441c8577ecd404944af09b4e15a39fa0afb45c320fd323f2588"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/035_official__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold5.json",
+      "bytes": 5738,
+      "sha256": "2b67d466e1251cf3cb89a6efc0cb3dc439ced983700ae658d24269b9a86cac96"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/036_official__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold1.json",
+      "bytes": 5742,
+      "sha256": "533c229b62c5d26f62d57816669d2cfc77c5c7f761883997bbb702d4454d4cb5"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/037_official__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold2.json",
+      "bytes": 5739,
+      "sha256": "489e0e7d55db6751f95563be36b70e294d345def49d70efa975cf6732201b969"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/038_official__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold3.json",
+      "bytes": 5737,
+      "sha256": "5cceac389ba0aed11cda430aaa91c2de935f8971ed81aacb058c25b6a781ffb5"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/039_official__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold4.json",
+      "bytes": 5745,
+      "sha256": "1e02ba3e5a834af344910ed9108427dae622ee33f50bccfbaf3d99a6c0f102a7"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/040_official__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold5.json",
+      "bytes": 5745,
+      "sha256": "e55b93d1d4475acc884124fb7aba059e9c3f4181967efb9ed0346aef50fbaae2"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/041_official__lambert93_roundtrip_bilinear__s2_only__fold1.json",
+      "bytes": 5695,
+      "sha256": "de7b05671deca100d5aa6c9554802ccebb333e12181bd2d9c0606f7bc8136792"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/042_official__lambert93_roundtrip_bilinear__s2_only__fold2.json",
+      "bytes": 5692,
+      "sha256": "e45065537f359c98543e440124d85debe4842b09cdb8edcc7aca5bef67bcfb46"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/043_official__lambert93_roundtrip_bilinear__s2_only__fold3.json",
+      "bytes": 5699,
+      "sha256": "e9961d04c79b4c7508d01638ef6e1ace9fb52de39ab35dc1aef3197a2a5d2eb1"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/044_official__lambert93_roundtrip_bilinear__s2_only__fold4.json",
+      "bytes": 5699,
+      "sha256": "ff89add9a2d6d89e2bb6172dcf7e2e782a9561dafbd2dcf6e7e59aa1b051e80c"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/045_official__lambert93_roundtrip_bilinear__s2_only__fold5.json",
+      "bytes": 5697,
+      "sha256": "19fb6534b44e20d15b1d909837d93b6d79cab44855056dba2893af1bf8406005"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/046_official__lambert93_roundtrip_bilinear__s1_only__fold1.json",
+      "bytes": 5700,
+      "sha256": "d756737794002ff7bd1b31169b6d47e064c1aa60d3283536c093ece2dfe193e2"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/047_official__lambert93_roundtrip_bilinear__s1_only__fold2.json",
+      "bytes": 5696,
+      "sha256": "4702d8d5e5ee121d83ddeca1933bfccfa7bd2c1e40df925c0f129977289be43f"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/048_official__lambert93_roundtrip_bilinear__s1_only__fold3.json",
+      "bytes": 5695,
+      "sha256": "71bd86466996eecf5045558cc459aeb1d0e311bf1124aa16d5623892d9e5748e"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/049_official__lambert93_roundtrip_bilinear__s1_only__fold4.json",
+      "bytes": 5693,
+      "sha256": "36764c20de7ce2cef33f1d7cba4b6fd96cdc00f593ea9ba3365b9e2e3a3e984d"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/050_official__lambert93_roundtrip_bilinear__s1_only__fold5.json",
+      "bytes": 5696,
+      "sha256": "c08e41f6d3ac7076fad1ab0c48bc45340510094dd7e060acd8a2b22a6e1e9629"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/051_official__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold1.json",
+      "bytes": 5735,
+      "sha256": "0b9da436d713053700928db3b6603ef5b0e05d9eb920bbdc96040c808dd43049"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/052_official__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold2.json",
+      "bytes": 5737,
+      "sha256": "6945f46fc8e24146740c89bca437383fc154406dfc8fdb971c50c85a88363b1a"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/053_official__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold3.json",
+      "bytes": 5727,
+      "sha256": "fe26bb4df215ba4640038e3d3228d131e3717c5ee2387e84b6c60116b48c04a2"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/054_official__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold4.json",
+      "bytes": 5731,
+      "sha256": "f6cbb19f6bcf45159458b52f71eb6714564872b06987a80ea2a279b3597bd10c"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/055_official__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold5.json",
+      "bytes": 5738,
+      "sha256": "98022d62335f9e7a2603c8065006a1af7bbb749a0c0454c6363341d05ccd37b1"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/056_official__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold1.json",
+      "bytes": 5744,
+      "sha256": "bf4c4052004b395048e4148df4a58b359e8540ebd7debfc2cd017671d92aef70"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/057_official__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold2.json",
+      "bytes": 5743,
+      "sha256": "e96ab7846a4989b2c433282f0d05bf01c8d0409ef50898c92780610b043337fc"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/058_official__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold3.json",
+      "bytes": 5750,
+      "sha256": "311386e5dcaf922249df7d67c30e5b42e6325e29aec4a2139eb9625af1f56186"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/059_official__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold4.json",
+      "bytes": 5745,
+      "sha256": "d5c29ceb67e1e14571876d3684c9fc74555cfceda9d0b6c74534e8b1aa6c724b"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/060_official__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold5.json",
+      "bytes": 5747,
+      "sha256": "539e95446794e948bb43079ed4d0d761a6374926d004025989d172f524948df7"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/061_spatial_1000m__native_reference__s2_only__fold1.json",
+      "bytes": 5670,
+      "sha256": "881aa081da0a75a339bb5009d0283ac609813775324a7d6d9b6814db551e9922"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/062_spatial_1000m__native_reference__s2_only__fold2.json",
+      "bytes": 5664,
+      "sha256": "ab58ef7b9ef1a55dc6927ad5e2729f1f76904eacbe572f36f317cf03d6a172aa"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/063_spatial_1000m__native_reference__s2_only__fold3.json",
+      "bytes": 5666,
+      "sha256": "7a06fdc166cceedbfcb9181b9cdd0aeaac792ae6684d8edaf87da7c2cd82cdf2"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/064_spatial_1000m__native_reference__s2_only__fold4.json",
+      "bytes": 5672,
+      "sha256": "5c3ad712ada29bbd1f5c6e834c3dab866370fd1e7fdb0c88f92b9796a1a172e5"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/065_spatial_1000m__native_reference__s2_only__fold5.json",
+      "bytes": 5671,
+      "sha256": "9ee71934156993d5f56237b23d4f9cfdb1bcea708fd34e1886a829c1ef94b0c0"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/066_spatial_1000m__native_reference__s1_only__fold1.json",
+      "bytes": 5672,
+      "sha256": "1f68aa9e69619567752187044b1cb87b46199e4fa69225af105af0ed8b5db51d"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/067_spatial_1000m__native_reference__s1_only__fold2.json",
+      "bytes": 5672,
+      "sha256": "1e9f524ac78887b9484792befdfffaf2a8ceeca15d5ef22866dbe78c35d8fdd4"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/068_spatial_1000m__native_reference__s1_only__fold3.json",
+      "bytes": 5677,
+      "sha256": "7163e386efd7fc4bb44e11e663588139cbcf04c4d78132822afc72364a4b8e60"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/069_spatial_1000m__native_reference__s1_only__fold4.json",
+      "bytes": 5669,
+      "sha256": "e4dc3c2b701aecf5aa6f578247427d848e3bfcfc0771827e3c0fd7ad8397b99b"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/070_spatial_1000m__native_reference__s1_only__fold5.json",
+      "bytes": 5679,
+      "sha256": "263f434e02b2bd771a143615165ff1eaa58f3cfcda2e88a70ea239847a67f93b"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/071_spatial_1000m__native_reference__s1_s2_input_fusion__fold1.json",
+      "bytes": 5714,
+      "sha256": "6302634cbb10613b42e174b4130253abcb3ec80bbd8d2e263ea36dbcc7dda56c"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/072_spatial_1000m__native_reference__s1_s2_input_fusion__fold2.json",
+      "bytes": 5717,
+      "sha256": "4f0e1e20e848e9da2c4b1d0cfd28181ed138036e6dcacdf63ce26011bd2dd865"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/073_spatial_1000m__native_reference__s1_s2_input_fusion__fold3.json",
+      "bytes": 5584,
+      "sha256": "a8ceef45aee087387ab07471e390da6d1469fcd9be085fca0716e4e23316036b"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/074_spatial_1000m__native_reference__s1_s2_input_fusion__fold4.json",
+      "bytes": 5713,
+      "sha256": "eda22fcf50beb1163198004f31483fc38e7ee5d059d97b730f4ea25a2f0974d3"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/075_spatial_1000m__native_reference__s1_s2_input_fusion__fold5.json",
+      "bytes": 5715,
+      "sha256": "f1401204d2a751b33181cb205b61295277e1f84626cc8f59688341dbd96e36b4"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/076_spatial_1000m__native_reference__s1_s2_feature_fusion__fold1.json",
+      "bytes": 5727,
+      "sha256": "4eae9399bfd8091b2b49b44a6c954dbbb9a22a20232d5a8839a24a238eee31b1"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/077_spatial_1000m__native_reference__s1_s2_feature_fusion__fold2.json",
+      "bytes": 5719,
+      "sha256": "271df26f4a95c1f52c617f2be5119ec7fb0ada0a495750b34ec8e9ee03115531"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/078_spatial_1000m__native_reference__s1_s2_feature_fusion__fold3.json",
+      "bytes": 5598,
+      "sha256": "658ee1dceb2b3a8d6acae6702c5e4f5da327ccb8d7f2a082ac95981522a6f71e"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/079_spatial_1000m__native_reference__s1_s2_feature_fusion__fold4.json",
+      "bytes": 5728,
+      "sha256": "eec46ab43559b2cd186c3f5db38de411b9d51e7569ceb894db3c5cd802d8e6ca"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/080_spatial_1000m__native_reference__s1_s2_feature_fusion__fold5.json",
+      "bytes": 5723,
+      "sha256": "c6fe174bfaefe4383c39a6f48491f33ec027baba6fb21e706d9156deceded565"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/081_spatial_1000m__lambert93_roundtrip_nearest__s2_only__fold1.json",
+      "bytes": 5716,
+      "sha256": "bfa9e5c4a16bee0ddec0435b4f0b376bd3715f9f8de5518e930751f76985b2ed"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/082_spatial_1000m__lambert93_roundtrip_nearest__s2_only__fold2.json",
+      "bytes": 5707,
+      "sha256": "7b790d35f7b8f1d36eea7fabdd682c8c732142423bc16fa2bf418907d49cb471"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/083_spatial_1000m__lambert93_roundtrip_nearest__s2_only__fold3.json",
+      "bytes": 5714,
+      "sha256": "c1a378a2ee805c42a53aa4c79c02dbd957847ce3f5bc836daeef8edc6c4e0ebf"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/084_spatial_1000m__lambert93_roundtrip_nearest__s2_only__fold4.json",
+      "bytes": 5710,
+      "sha256": "eece52caa886d348bab876c090f0f1371705a3b4175407f1c70bce650c955080"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/085_spatial_1000m__lambert93_roundtrip_nearest__s2_only__fold5.json",
+      "bytes": 5206,
+      "sha256": "fa279d09fee1a63213745922585d40fae76f5cc52d77e4750d04e599a114081a"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/086_spatial_1000m__lambert93_roundtrip_nearest__s1_only__fold1.json",
+      "bytes": 5725,
+      "sha256": "fd97da378be382b52c75c6c5f770d215bf473b477ccae49d5f8e629337c03b71"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/087_spatial_1000m__lambert93_roundtrip_nearest__s1_only__fold2.json",
+      "bytes": 5720,
+      "sha256": "47e49716ba8606eda78975016d244d5116672bd31b076b3567d3f4c6031b29e5"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/088_spatial_1000m__lambert93_roundtrip_nearest__s1_only__fold3.json",
+      "bytes": 5720,
+      "sha256": "3eee19f23dc151f4fd47e3081e443a328519e38819d632fd6c400765ce5b49e3"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/089_spatial_1000m__lambert93_roundtrip_nearest__s1_only__fold4.json",
+      "bytes": 5711,
+      "sha256": "3b8c17de46d8eeb28b089261ba6c7de549ab399fba3d185035671efa29aa5dc6"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/090_spatial_1000m__lambert93_roundtrip_nearest__s1_only__fold5.json",
+      "bytes": 5205,
+      "sha256": "06995010fed05a0997f8c5bc57275bfe54043122fd3919e8111ce97e41d269b8"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/091_spatial_1000m__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold1.json",
+      "bytes": 5757,
+      "sha256": "e0c89dac08c68ace9d1720c275bbb0a6440f37a5944489d9088f300be60b9fb5"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/092_spatial_1000m__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold2.json",
+      "bytes": 5750,
+      "sha256": "ba46b2e8d6943750054527e38b34b0c6179b53305869b2cdc359e8636da07dfe"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/093_spatial_1000m__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold3.json",
+      "bytes": 5756,
+      "sha256": "8a4e7d9642083badaa045434bc8834012edfca6b4a74283e0b275039f2e1f57c"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/094_spatial_1000m__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold4.json",
+      "bytes": 5759,
+      "sha256": "dff6d8f89c42b5e3e8dd78bbfded4e3401d6fb2d536992a71246bce5a06cb41b"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/095_spatial_1000m__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold5.json",
+      "bytes": 5759,
+      "sha256": "d837481236d6cf9f3f21d3a3f5b8751f35985faa4b1ea7e86c1808ccad612110"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/096_spatial_1000m__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold1.json",
+      "bytes": 5376,
+      "sha256": "0d0314cd79a22c91ac20f87aef2b04f0eaaad779ace3a9c85c7961dd4c55175a"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/097_spatial_1000m__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold2.json",
+      "bytes": 5771,
+      "sha256": "dcd21a2459ad94998d6e7aad52cdb29ba4c27ab7beb42dc2d0ff7e66301ae568"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/098_spatial_1000m__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold3.json",
+      "bytes": 5258,
+      "sha256": "82d85b0bb0c749612220d97eb01dbca8a304dbb8879890d04435449927013c45"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/099_spatial_1000m__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold4.json",
+      "bytes": 5771,
+      "sha256": "81aa69330e502c211e39c92ec1177d7c9bc31b3195f3c282cd79da4298e09aae"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/100_spatial_1000m__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold5.json",
+      "bytes": 5774,
+      "sha256": "5af8e963fd06d6e4f00d534ce0c74207d29331b8aae8d8bc67ba7c0ac28cd64b"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/101_spatial_1000m__lambert93_roundtrip_bilinear__s2_only__fold1.json",
+      "bytes": 5713,
+      "sha256": "f9fed76bb76adf339a3bcc5d9e1ee8a5aa36026dc72c72f5aa3924f5ed0187ea"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/102_spatial_1000m__lambert93_roundtrip_bilinear__s2_only__fold2.json",
+      "bytes": 5714,
+      "sha256": "de0d1b4960776b23366fcec0a8042724b89fdef148ae7a1514d1d28adceec799"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/103_spatial_1000m__lambert93_roundtrip_bilinear__s2_only__fold3.json",
+      "bytes": 5719,
+      "sha256": "1374ee2f9624974f0ddc4088b810c47bbb2e92cf5496243db233ff35cbfc6a0e"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/104_spatial_1000m__lambert93_roundtrip_bilinear__s2_only__fold4.json",
+      "bytes": 4952,
+      "sha256": "8e719eae94bc0a61296b201251351314052609c95223a1e20702359ddb767cdb"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/105_spatial_1000m__lambert93_roundtrip_bilinear__s2_only__fold5.json",
+      "bytes": 5723,
+      "sha256": "3f2a2ab1f009c0d2154190f0bf90ea67f86c4bb9548632e1412b3caeb1a3ca96"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/106_spatial_1000m__lambert93_roundtrip_bilinear__s1_only__fold1.json",
+      "bytes": 5725,
+      "sha256": "4aa61cad80e65cbe215b247705ae6493986d8576b17b152c2cffaaba358f238b"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/107_spatial_1000m__lambert93_roundtrip_bilinear__s1_only__fold2.json",
+      "bytes": 5719,
+      "sha256": "583a422cb5e06a50dfc886f5b30a6f800c2626359c46fccf714b7c67e1326fee"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/108_spatial_1000m__lambert93_roundtrip_bilinear__s1_only__fold3.json",
+      "bytes": 5720,
+      "sha256": "83a8f0ea418296b611289b7dec46a6d05e6bd74c6c46f74ddbe126f8c303a401"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/109_spatial_1000m__lambert93_roundtrip_bilinear__s1_only__fold4.json",
+      "bytes": 5718,
+      "sha256": "b45073d27f5deee395288a5279763362a2fe8df874bb1b489bb0b244537ce416"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/110_spatial_1000m__lambert93_roundtrip_bilinear__s1_only__fold5.json",
+      "bytes": 5726,
+      "sha256": "22f12f23d7590b7dc9178d6ea854357519ef9e5725ec7ae2b94ec463a637d117"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/111_spatial_1000m__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold1.json",
+      "bytes": 5761,
+      "sha256": "b67db132109c2a5ac2d4830409c183e941ccf84c03202ff75b891c9125dd871a"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/112_spatial_1000m__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold2.json",
+      "bytes": 5757,
+      "sha256": "c08f95b96ce46fe9d802244d8f3496319554df3506109a0dc0e83f143c394ecf"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/113_spatial_1000m__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold3.json",
+      "bytes": 5768,
+      "sha256": "54db48ae221eb55ee9f6bb0adfa1f468c1a357067b058631fa414ad5199c22e1"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/114_spatial_1000m__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold4.json",
+      "bytes": 5764,
+      "sha256": "e34e335c7ebb0acb79f9bc57b6b4b3118117942871ecfb99492380fc9c1d9134"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/115_spatial_1000m__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold5.json",
+      "bytes": 5382,
+      "sha256": "3e37689db85d442dc11b7fc54918bed64a4e42a12ccb054dadb66844a8d205c9"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/116_spatial_1000m__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold1.json",
+      "bytes": 5642,
+      "sha256": "884b5d96ea9523120eeff4c586e024a6168d26b5e63d52a304bfb4c8af7bbeda"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/117_spatial_1000m__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold2.json",
+      "bytes": 5644,
+      "sha256": "6169ba8d114ae499e161c32ee6748c675d76aecd493448ed4753ec5d400c43fd"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/118_spatial_1000m__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold3.json",
+      "bytes": 5770,
+      "sha256": "d4cb7873566370acc2589b700b3531e6da2ce7e255566c687b7e70b251416944"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/119_spatial_1000m__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold4.json",
+      "bytes": 5772,
+      "sha256": "4162b59c3744e46c3a7d2e0b1bc147ee3db72f309ce03c74119e984d8dbd83b4"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/120_spatial_1000m__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold5.json",
+      "bytes": 5780,
+      "sha256": "59adff85efb7c3684ed8905c65e0fef8b1b24bfe0e6a12ee2bd9fd05f37d8c70"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/121_spatial_5000m__native_reference__s2_only__fold1.json",
+      "bytes": 5668,
+      "sha256": "f5509ce3c803f7f79eba06475e998e3df663fda2b362d7f9b325b3915881d283"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/122_spatial_5000m__native_reference__s2_only__fold2.json",
+      "bytes": 5677,
+      "sha256": "f529129914a39c86beee1eda73bf5bf22865ffd4524c2380cdd0128221d58363"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/123_spatial_5000m__native_reference__s2_only__fold3.json",
+      "bytes": 5674,
+      "sha256": "022312497ae5d90c18eb199b2a0a23396957297f2ab3b546441196a6c0e17244"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/124_spatial_5000m__native_reference__s2_only__fold4.json",
+      "bytes": 5412,
+      "sha256": "bc7bcef62b2e07eca20187e962b0f48d564407b2d5257baebbee00dfe214c2cc"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/125_spatial_5000m__native_reference__s2_only__fold5.json",
+      "bytes": 5677,
+      "sha256": "4c1b016ae38370f63b031ad8ee95454ef2174f7aa19056d04249d10519634d4b"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/126_spatial_5000m__native_reference__s1_only__fold1.json",
+      "bytes": 5675,
+      "sha256": "c8ef90040e2e608d8e9b90629083f0d038104468e3e6fb88b9f71874110c1170"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/127_spatial_5000m__native_reference__s1_only__fold2.json",
+      "bytes": 5670,
+      "sha256": "166b5d8ff26ea278e3f66d70490f6c8f088da4e8b5325ce2c91e2dfc5995475c"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/128_spatial_5000m__native_reference__s1_only__fold3.json",
+      "bytes": 5665,
+      "sha256": "77dac0842f149adcedef4ea8e6b519f775ab6779c6b882b118e2093eb37d61fd"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/129_spatial_5000m__native_reference__s1_only__fold4.json",
+      "bytes": 5675,
+      "sha256": "185600908b90ef951caf1f5830a90e640f462f1e8fe7ec4f2fd5c04d966e826a"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/130_spatial_5000m__native_reference__s1_only__fold5.json",
+      "bytes": 5672,
+      "sha256": "cc9f6b70e408d534b6cc59a59e610a8670a723e3b10c955991f9314efddfb3fa"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/131_spatial_5000m__native_reference__s1_s2_input_fusion__fold1.json",
+      "bytes": 5718,
+      "sha256": "e276cac3917056d02133c6df2ff7cc0a6520e013761b199a0006098568730f09"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/132_spatial_5000m__native_reference__s1_s2_input_fusion__fold2.json",
+      "bytes": 5716,
+      "sha256": "c029ab81a700a82c190b54550777b77edc73ebb1238431942edeb0d5f2d672d9"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/133_spatial_5000m__native_reference__s1_s2_input_fusion__fold3.json",
+      "bytes": 5713,
+      "sha256": "05d3774251c72c1059688da652889a46238c5ac01ac5dee2a1024468dfb518e0"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/134_spatial_5000m__native_reference__s1_s2_input_fusion__fold4.json",
+      "bytes": 5718,
+      "sha256": "7ba915c95d3398364d563904fd5adea88bbad76118353edb32269b6b55dc8432"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/135_spatial_5000m__native_reference__s1_s2_input_fusion__fold5.json",
+      "bytes": 4558,
+      "sha256": "13ed4c695e5a553aca063a3505b026b51ed7477a0d122eb9cba6e6225dcc9eb5"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/136_spatial_5000m__native_reference__s1_s2_feature_fusion__fold1.json",
+      "bytes": 5726,
+      "sha256": "50d4e41dbe183b66eea0eb1611cacf0d835047cc22181ec8e796d91d056fbd26"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/137_spatial_5000m__native_reference__s1_s2_feature_fusion__fold2.json",
+      "bytes": 5718,
+      "sha256": "2904a6ead154a0b44ef71557bb825e8e182891f0a97c188f852061bdf38a810b"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/138_spatial_5000m__native_reference__s1_s2_feature_fusion__fold3.json",
+      "bytes": 5726,
+      "sha256": "7e5fd66668071a72363a47d8c0aa0be6aa4434055c68b6ab14228d4e733fcab9"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/139_spatial_5000m__native_reference__s1_s2_feature_fusion__fold4.json",
+      "bytes": 5728,
+      "sha256": "af7838aeb3ce416b89f98805b1e766d2700e0a891b8d279a9bab9f67cd786549"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/140_spatial_5000m__native_reference__s1_s2_feature_fusion__fold5.json",
+      "bytes": 5726,
+      "sha256": "b0ee92dcc8b007d8dc7f31e4145ad1a559a1aa66b0d2dbc01ed4b25a402a78a7"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/141_spatial_5000m__lambert93_roundtrip_nearest__s2_only__fold1.json",
+      "bytes": 5711,
+      "sha256": "3f594f373e3ea9d0b86e00d5d4ffccade6ac24fd70f3c43be039a843ea026edc"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/142_spatial_5000m__lambert93_roundtrip_nearest__s2_only__fold2.json",
+      "bytes": 5721,
+      "sha256": "d0bad4605ea99cb23b4e2718f5347a0142630dbb69c3ef1085cb68fce737a05b"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/143_spatial_5000m__lambert93_roundtrip_nearest__s2_only__fold3.json",
+      "bytes": 5718,
+      "sha256": "0c021b71cdf09d98fdf4b954e415722779dd7bf620f997f9f3296f244ccdeeda"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/144_spatial_5000m__lambert93_roundtrip_nearest__s2_only__fold4.json",
+      "bytes": 5206,
+      "sha256": "41e1f78e790bc122bb57dd7a6b74e34ff8bd8594968123f86ea9bc1b3af6329f"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/145_spatial_5000m__lambert93_roundtrip_nearest__s2_only__fold5.json",
+      "bytes": 5722,
+      "sha256": "6f894bedd757643d59ee4037423d95741f1815f715ab1a3075e4d9bea31cc800"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/146_spatial_5000m__lambert93_roundtrip_nearest__s1_only__fold1.json",
+      "bytes": 5717,
+      "sha256": "8344965fb648052873487c072708d6f001badb29a7ecd4bc9f748ef5e24c55ca"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/147_spatial_5000m__lambert93_roundtrip_nearest__s1_only__fold2.json",
+      "bytes": 5081,
+      "sha256": "3e052cff4431e45fe895c5e804a843fe0b1d2cca81a0c03f061b7d194dadeac7"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/148_spatial_5000m__lambert93_roundtrip_nearest__s1_only__fold3.json",
+      "bytes": 5713,
+      "sha256": "491f6ba5f25a0e20dd2501fb7bddd3b0756fb876f460f5a25b02c8869b21af0e"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/149_spatial_5000m__lambert93_roundtrip_nearest__s1_only__fold4.json",
+      "bytes": 5716,
+      "sha256": "f82e831b5263ea726f48bbe865ef0fe459ba5809344d100a21c0669b7b633ee8"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/150_spatial_5000m__lambert93_roundtrip_nearest__s1_only__fold5.json",
+      "bytes": 5594,
+      "sha256": "ce885ad2905fb958e730869c3eae9c20cfb3b23c20be0b768e8186108b8ab3a6"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/151_spatial_5000m__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold1.json",
+      "bytes": 5759,
+      "sha256": "b6df7c111cb8b88c7e7b75f1831a4af6d211ea2c1d5d0f2cca7ea491b058cba5"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/152_spatial_5000m__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold2.json",
+      "bytes": 5766,
+      "sha256": "b7c48d3ce3141984725198095ef888ba3db72b92611df8ca89a2d4b30b6f36f7"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/153_spatial_5000m__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold3.json",
+      "bytes": 5755,
+      "sha256": "cb09068de7ec0620f9f073c724f74e8894436acb64c41b43e693e57d3afdf4f6"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/154_spatial_5000m__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold4.json",
+      "bytes": 5761,
+      "sha256": "4c892e3d486c060bf5f3230f9a79255d9e4f876081b75c18e7a24db040544355"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/155_spatial_5000m__lambert93_roundtrip_nearest__s1_s2_input_fusion__fold5.json",
+      "bytes": 5380,
+      "sha256": "da56ef6111728f61907b021fd729c4e982e4a0b76b5ae13ef16b2015e024774e"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/156_spatial_5000m__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold1.json",
+      "bytes": 5766,
+      "sha256": "6211906eac4cc3a6a69b83f1a29ebc97ee499f2d4768d0570fc5df76718600dc"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/157_spatial_5000m__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold2.json",
+      "bytes": 5764,
+      "sha256": "b0d92d51ce0fa34ead0cd4dbe772ab84bd22e1691101d76fdf0f6077802fa198"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/158_spatial_5000m__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold3.json",
+      "bytes": 5130,
+      "sha256": "86b2cc4874b78b94179788c623ee1052d10812ad7c11efd095ce35fe6e1c894e"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/159_spatial_5000m__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold4.json",
+      "bytes": 5763,
+      "sha256": "87c80bfe0900a00ea21c310937dc3c7c2919bf133e75758d521a15a82e192feb"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/160_spatial_5000m__lambert93_roundtrip_nearest__s1_s2_feature_fusion__fold5.json",
+      "bytes": 5768,
+      "sha256": "7e1010835e2732d9bb1eec798d80ee25f6099a0671a9645aad0f5cee544e7ca5"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/161_spatial_5000m__lambert93_roundtrip_bilinear__s2_only__fold1.json",
+      "bytes": 5340,
+      "sha256": "49a45e66b31084ac0a46463794395a1a65b83a100b22be3e464b5344dbd7fca7"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/162_spatial_5000m__lambert93_roundtrip_bilinear__s2_only__fold2.json",
+      "bytes": 5722,
+      "sha256": "e125ebae3a96886a10a459cd334e64c1962dcea85c495955c57bcc8fe4c7bfcf"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/163_spatial_5000m__lambert93_roundtrip_bilinear__s2_only__fold3.json",
+      "bytes": 5722,
+      "sha256": "3bfa690029b6a2ad012a35a308247eb7cead41e9ef82ec67098ad33f783c18e9"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/164_spatial_5000m__lambert93_roundtrip_bilinear__s2_only__fold4.json",
+      "bytes": 5717,
+      "sha256": "20b04ef4cea259b0af600d1a0453c023405e770e192122ae7ce744878a4a6b5f"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/165_spatial_5000m__lambert93_roundtrip_bilinear__s2_only__fold5.json",
+      "bytes": 5717,
+      "sha256": "770012a960ccfe2ad8cfe6f41cf5ec43204efcae150a8971856545be6542cfb1"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/166_spatial_5000m__lambert93_roundtrip_bilinear__s1_only__fold1.json",
+      "bytes": 5721,
+      "sha256": "758ddb6d24516ffffd06e3a57adb70e5a6a0b766ae792a71f30ebeb45ed4d47b"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/167_spatial_5000m__lambert93_roundtrip_bilinear__s1_only__fold2.json",
+      "bytes": 5721,
+      "sha256": "fc475b237f53d37114bf8db90aca84ef71f5a8559807f1421000c5c63e55d597"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/168_spatial_5000m__lambert93_roundtrip_bilinear__s1_only__fold3.json",
+      "bytes": 5718,
+      "sha256": "262a03536e525de3f7d3292bda011ec0d5b7c1f81ff0fd7d4b86878b8d94a56b"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/169_spatial_5000m__lambert93_roundtrip_bilinear__s1_only__fold4.json",
+      "bytes": 5716,
+      "sha256": "2dd4d670bd4f0d52369fea8173dd378a883522346102e3c9d461a99f01d90f7f"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/170_spatial_5000m__lambert93_roundtrip_bilinear__s1_only__fold5.json",
+      "bytes": 5719,
+      "sha256": "669a6104b0a60f0e39286f10338e1e8b43846b41a4526d4545c62fc224536765"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/171_spatial_5000m__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold1.json",
+      "bytes": 5765,
+      "sha256": "fda3c89e2fd0f902ffc20a32396663d8e687d4a092dd361cd020feb1a2cd57e8"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/172_spatial_5000m__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold2.json",
+      "bytes": 5768,
+      "sha256": "cc59b87114be81114f7f022e47466d4379e8ac2bf0619f82e6da8de34acbc95e"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/173_spatial_5000m__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold3.json",
+      "bytes": 5757,
+      "sha256": "ce78f2ce4d84cc0e075f25fdd74fc638b98d97f28e534b47abca8fc4fd7f04e6"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/174_spatial_5000m__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold4.json",
+      "bytes": 5765,
+      "sha256": "1ad5a78c89b789c372ce61105f128e1c679db3251794a58e9516a3e41bdfd6b5"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/175_spatial_5000m__lambert93_roundtrip_bilinear__s1_s2_input_fusion__fold5.json",
+      "bytes": 5764,
+      "sha256": "b5fcc9df0bb3ae33597a18ef343536c61c5612885285aa93f0e963923c215dcb"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/176_spatial_5000m__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold1.json",
+      "bytes": 5775,
+      "sha256": "1929aaf5c2b9f0c73dc13b7d3154671998a75848d252d09836dc47bc60a9ece3"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/177_spatial_5000m__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold2.json",
+      "bytes": 5767,
+      "sha256": "7aeeda3db91b42a88c48b364360ce243f8ca34ef0c836355deae3db8ab27d0e9"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/178_spatial_5000m__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold3.json",
+      "bytes": 5771,
+      "sha256": "d1fa0e93f4bf8721aceb294d3a1e8497f69195cbb13ddde8b34476ea4defc2aa"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/179_spatial_5000m__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold4.json",
+      "bytes": 4879,
+      "sha256": "46cac96eb4ce8c0b1bb0fc339e09a18af9356fdfddcfcc4f0bed876e9e9b0a75"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/_checkpoints/180_spatial_5000m__lambert93_roundtrip_bilinear__s1_s2_feature_fusion__fold5.json",
+      "bytes": 5777,
+      "sha256": "628f3fa6005b856168a4980b430f0c1dbab46aa4eec3fdd8f3cc6791a9dd68f2"
+    }
+  ]
+}

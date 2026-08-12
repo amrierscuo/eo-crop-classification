@@ -1,0 +1,232 @@
+{
+  "aggregation": "pixel-center mean",
+  "aligned_bounds": [
+    254870.0,
+    6794760.0,
+    270010.0,
+    6802270.0
+  ],
+  "feature_shape": [
+    1183,
+    12,
+    10
+  ],
+  "height": 751,
+  "id_column": "parcel_id",
+  "lane": "B_raster_reprojection_and_recomputation",
+  "origin_x": 0.0,
+  "origin_y": 0.0,
+  "output": "C:\\Users\\Gysgh\\Documents\\Codex\\2026-08-10\\3\\outputs\\crop_recovered_project\\notebook_outputs\\03_direction\\full_run\\frh04_mainland\\features\\features_lambert93_bilinear.npz",
+  "parcel_count": 1183,
+  "parcel_path": "C:\\Users\\Gysgh\\Documents\\Codex\\2026-08-10\\3\\outputs\\crop_recovered_project\\data\\lane_b_external\\prepared\\frh04_mainland_cell_17_453_2017_common_coverage_parcels.gpkg",
+  "rasters": [
+    {
+      "bands": 10,
+      "path": "C:\\Users\\Gysgh\\Documents\\Codex\\2026-08-10\\3\\outputs\\crop_recovered_project\\data\\lane_b_external\\source\\sentinel2_l2a_extended\\frh04_mainland_cell_17_453_2017_scl_selected\\2017-03-13_S2_L2A_extended_cloudmasked.tif",
+      "source_crs": "EPSG:32630",
+      "source_nodata": 0.0,
+      "source_transform": [
+        10.0,
+        0.0,
+        500480.0,
+        0.0,
+        -10.0,
+        5335410.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "bands": 10,
+      "path": "C:\\Users\\Gysgh\\Documents\\Codex\\2026-08-10\\3\\outputs\\crop_recovered_project\\data\\lane_b_external\\source\\sentinel2_l2a_extended\\frh04_mainland_cell_17_453_2017_scl_selected\\2017-03-16_S2_L2A_extended_cloudmasked.tif",
+      "source_crs": "EPSG:32630",
+      "source_nodata": 0.0,
+      "source_transform": [
+        10.0,
+        0.0,
+        500480.0,
+        0.0,
+        -10.0,
+        5335410.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "bands": 10,
+      "path": "C:\\Users\\Gysgh\\Documents\\Codex\\2026-08-10\\3\\outputs\\crop_recovered_project\\data\\lane_b_external\\source\\sentinel2_l2a_extended\\frh04_mainland_cell_17_453_2017_scl_selected\\2017-04-22_S2_L2A_extended_cloudmasked.tif",
+      "source_crs": "EPSG:32630",
+      "source_nodata": 0.0,
+      "source_transform": [
+        10.0,
+        0.0,
+        500480.0,
+        0.0,
+        -10.0,
+        5335410.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "bands": 10,
+      "path": "C:\\Users\\Gysgh\\Documents\\Codex\\2026-08-10\\3\\outputs\\crop_recovered_project\\data\\lane_b_external\\source\\sentinel2_l2a_extended\\frh04_mainland_cell_17_453_2017_scl_selected\\2017-07-06_S2_L2A_extended_cloudmasked.tif",
+      "source_crs": "EPSG:32630",
+      "source_nodata": 0.0,
+      "source_transform": [
+        10.0,
+        0.0,
+        500480.0,
+        0.0,
+        -10.0,
+        5335410.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "bands": 10,
+      "path": "C:\\Users\\Gysgh\\Documents\\Codex\\2026-08-10\\3\\outputs\\crop_recovered_project\\data\\lane_b_external\\source\\sentinel2_l2a_extended\\frh04_mainland_cell_17_453_2017_scl_selected\\2017-07-31_S2_L2A_extended_cloudmasked.tif",
+      "source_crs": "EPSG:32630",
+      "source_nodata": 0.0,
+      "source_transform": [
+        10.0,
+        0.0,
+        500480.0,
+        0.0,
+        -10.0,
+        5335410.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "bands": 10,
+      "path": "C:\\Users\\Gysgh\\Documents\\Codex\\2026-08-10\\3\\outputs\\crop_recovered_project\\data\\lane_b_external\\source\\sentinel2_l2a_extended\\frh04_mainland_cell_17_453_2017_scl_selected\\2017-08-25_S2_L2A_extended_cloudmasked.tif",
+      "source_crs": "EPSG:32630",
+      "source_nodata": 0.0,
+      "source_transform": [
+        10.0,
+        0.0,
+        500480.0,
+        0.0,
+        -10.0,
+        5335410.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "bands": 10,
+      "path": "C:\\Users\\Gysgh\\Documents\\Codex\\2026-08-10\\3\\outputs\\crop_recovered_project\\data\\lane_b_external\\source\\sentinel2_l2a_extended\\frh04_mainland_cell_17_453_2017_scl_selected\\2017-10-04_S2_L2A_extended_cloudmasked.tif",
+      "source_crs": "EPSG:32630",
+      "source_nodata": 0.0,
+      "source_transform": [
+        10.0,
+        0.0,
+        500480.0,
+        0.0,
+        -10.0,
+        5335410.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "bands": 10,
+      "path": "C:\\Users\\Gysgh\\Documents\\Codex\\2026-08-10\\3\\outputs\\crop_recovered_project\\data\\lane_b_external\\source\\sentinel2_l2a_extended\\frh04_mainland_cell_17_453_2017_scl_selected\\2017-10-14_S2_L2A_extended_cloudmasked.tif",
+      "source_crs": "EPSG:32630",
+      "source_nodata": 0.0,
+      "source_transform": [
+        10.0,
+        0.0,
+        500480.0,
+        0.0,
+        -10.0,
+        5335410.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "bands": 10,
+      "path": "C:\\Users\\Gysgh\\Documents\\Codex\\2026-08-10\\3\\outputs\\crop_recovered_project\\data\\lane_b_external\\source\\sentinel2_l2a_extended\\frh04_mainland_cell_17_453_2017_scl_selected\\2017-11-08_S2_L2A_extended_cloudmasked.tif",
+      "source_crs": "EPSG:32630",
+      "source_nodata": 0.0,
+      "source_transform": [
+        10.0,
+        0.0,
+        500480.0,
+        0.0,
+        -10.0,
+        5335410.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "bands": 10,
+      "path": "C:\\Users\\Gysgh\\Documents\\Codex\\2026-08-10\\3\\outputs\\crop_recovered_project\\data\\lane_b_external\\source\\sentinel2_l2a_extended\\frh04_mainland_cell_17_453_2017_scl_selected\\2017-11-13_S2_L2A_extended_cloudmasked.tif",
+      "source_crs": "EPSG:32630",
+      "source_nodata": 0.0,
+      "source_transform": [
+        10.0,
+        0.0,
+        500480.0,
+        0.0,
+        -10.0,
+        5335410.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "bands": 10,
+      "path": "C:\\Users\\Gysgh\\Documents\\Codex\\2026-08-10\\3\\outputs\\crop_recovered_project\\data\\lane_b_external\\source\\sentinel2_l2a_extended\\frh04_mainland_cell_17_453_2017_scl_selected\\2017-12-16_S2_L2A_extended_cloudmasked.tif",
+      "source_crs": "EPSG:32630",
+      "source_nodata": 0.0,
+      "source_transform": [
+        10.0,
+        0.0,
+        500480.0,
+        0.0,
+        -10.0,
+        5335410.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "bands": 10,
+      "path": "C:\\Users\\Gysgh\\Documents\\Codex\\2026-08-10\\3\\outputs\\crop_recovered_project\\data\\lane_b_external\\source\\sentinel2_l2a_extended\\frh04_mainland_cell_17_453_2017_scl_selected\\2017-12-28_S2_L2A_extended_cloudmasked.tif",
+      "source_crs": "EPSG:32630",
+      "source_nodata": 0.0,
+      "source_transform": [
+        10.0,
+        0.0,
+        500480.0,
+        0.0,
+        -10.0,
+        5335410.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "resampling": "bilinear",
+  "resolution": 10.0,
+  "target_crs": "EPSG:2154",
+  "width": 1514
+}

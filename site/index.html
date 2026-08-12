@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Risultati riproducibili di Direction 1: crop classification multivista S1/S2, geometria dei campi e validazione spaziale su PASTIS-R." />
+    <meta name="theme-color" content="#071b1a" />
+    <title>Direction 1 · Crop classification</title>
+    <link rel="preconnect" href="https://js.arcgis.com" />
+    <link rel="preconnect" href="https://services.arcgisonline.com" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="https://js.arcgis.com/5.1/"></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Vai ai risultati</a>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Direction 1, pagina iniziale">
+        <span class="brand-mark">D1</span>
+        <span>Crop classification</span>
+      </a>
+      <nav aria-label="Navigazione principale">
+        <a href="#risultati">Risultati</a>
+        <a href="#mappa">Mappa</a>
+        <a href="#riproducibilita">Riproducibilità</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow">Direction 1 · risultati verificati</p>
+          <h1>Quanto incidono geometria e fusione S1/S2 sulla classificazione colturale?</h1>
+          <p class="lede">
+            Un esperimento controllato su PASTIS-R collega segmentazione dei confini,
+            viste radar–ottiche e classificazione temporale. Ogni numero qui sotto deriva
+            da output congelati e auditabili.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#risultati">Esplora i risultati</a>
+            <a class="button secondary" href="downloads/01_Integrated_Crop_Classification_RUNNED.ipynb" download>Notebook eseguito</a>
+          </div>
+        </div>
+        <aside class="hero-panel" aria-label="Disegno dello studio">
+          <p class="panel-label">Disegno</p>
+          <ol>
+            <li><span>01</span> Confini e geometrie proxy calibrate sul Rwanda</li>
+            <li><span>02</span> Serie mensili Sentinel-1 e Sentinel-2</li>
+            <li><span>03</span> TempCNN, Random Forest e CV spaziale</li>
+          </ol>
+          <p class="status-line"><span class="status-dot"></span> Pipeline completa · audit verificati</p>
+        </aside>
+      </section>
+
+      <section class="metric-strip" aria-label="Dimensioni principali dello studio">
+        <div><strong data-stat="parcels">13.042</strong><span>particelle comuni</span></div>
+        <div><strong data-stat="classes">18</strong><span>classi colturali</span></div>
+        <div><strong data-stat="fits">180</strong><span>modelli TempCNN</span></div>
+        <div><strong>2.000</strong><span>repliche bootstrap</span></div>
+      </section>
+
+      <section class="section" id="risultati">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Risposta sperimentale</p>
+            <h2>La fusione aiuta; la geometria imperfetta costa accuratezza.</h2>
+          </div>
+          <p>
+            Il messaggio non è “un modello vince sempre”: TempCNN migliora la vista ottica,
+            mentre Random Forest resta più forte nella configurazione di fusione principale.
+          </p>
+        </div>
+
+        <div class="finding-grid">
+          <article class="finding accent">
+            <span class="finding-kicker">Fusione input S1/S2</span>
+            <strong data-stat="fusion-delta">+0,077</strong>
+            <p>Δ macro-F1 rispetto a S2-only, 5 km, griglia nativa, geometria oracle.</p>
+          </article>
+          <article class="finding">
+            <span class="finding-kicker">Geometria single-date</span>
+            <strong data-stat="geometry-delta">−0,010</strong>
+            <p>Δ macro-F1 nella fusione principale rispetto alle istanze oracle.</p>
+          </article>
+          <article class="finding">
+            <span class="finding-kicker">TempCNN vs RF · S2</span>
+            <strong data-stat="estimator-s2">+0,065</strong>
+            <p>Vantaggio medio TempCNN sulle celle ottiche S2-only.</p>
+          </article>
+          <article class="finding">
+            <span class="finding-kicker">CV spaziale 5 km</span>
+            <strong data-stat="spatial-5km">+0,0037</strong>
+            <p>Scarto medio rispetto ai fold ufficiali: stabilità interna, non transfer esterno.</p>
+          </article>
+        </div>
+
+        <div class="chart-grid">
+          <figure class="chart-card wide">
+            <img src="assets/FIGURE_01_GEOMETRY_EFFECTS_5KM_NATIVE.svg" alt="Forest plot degli effetti delle geometrie proxy sul macro-F1 per le configurazioni di fusione S1/S2" loading="lazy" />
+            <figcaption><strong>01 · Geometria.</strong> Le geometrie empiriche riducono quasi sempre il macro-F1; l’effetto single-date è il più netto.</figcaption>
+          </figure>
+          <figure class="chart-card">
+            <img src="assets/FIGURE_02_VIEW_EFFECTS_5KM_NATIVE_ORACLE.svg" alt="Forest plot degli effetti delle viste S1, S2 e delle due fusioni sul macro-F1" loading="lazy" />
+            <figcaption><strong>02 · Viste.</strong> Entrambe le fusioni superano S2-only in tutte le 36 celle confrontate.</figcaption>
+          </figure>
+          <figure class="chart-card">
+            <img src="assets/FIGURE_03_SPATIAL_SPLIT_EFFECTS_NATIVE_ORACLE.svg" alt="Forest plot del confronto tra fold ufficiali e validazione spaziale a uno e cinque chilometri" loading="lazy" />
+            <figcaption><strong>03 · Split.</strong> Nessun collasso medio passando a fold raggruppati a 5 km.</figcaption>
+          </figure>
+          <figure class="chart-card wide">
+            <img src="assets/FIGURE_04_TEMPCNN_VS_RF_5KM_NATIVE_ORACLE.svg" alt="Confronto delle differenze di macro-F1 tra TempCNN e Random Forest per S1, S2 e fusione" loading="lazy" />
+            <figcaption><strong>04 · Stimatore.</strong> TempCNN è più adatta a S2-only; RF conserva il vantaggio su S1 e sulla fusione primaria.</figcaption>
+          </figure>
+        </div>
+
+        <article class="score-panel">
+          <div>
+            <p class="eyebrow">Configurazione primaria</p>
+            <h3>5 km · griglia nativa · geometria oracle</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Vista</th><th>Macro-F1</th><th>Balanced accuracy</th></tr></thead>
+              <tbody id="primary-score-body"><tr><td colspan="3">Caricamento risultati…</td></tr></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="map-section" id="mappa">
+        <div class="section-heading light">
+          <div>
+            <p class="eyebrow">Registro spaziale interattivo</p>
+            <h2>Patch e blocchi metrici sulla basemap ArcGIS.</h2>
+          </div>
+          <p>
+            Cambia schema e fold per ispezionare l’assegnazione geografica. Il livello 5 km
+            mostra i gruppi realmente tenuti uniti durante la cross-validation.
+          </p>
+        </div>
+        <div class="map-shell">
+          <div class="map-toolbar" aria-label="Controlli della mappa">
+            <label>Schema
+              <select id="map-scheme">
+                <option value="official">Fold ufficiali · patch</option>
+                <option value="spatial_1000m">Blocchi spaziali · 1 km</option>
+                <option value="spatial_5000m" selected>Blocchi spaziali · 5 km</option>
+              </select>
+            </label>
+            <label>Fold
+              <select id="map-fold">
+                <option value="all">Tutti</option>
+                <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                <option value="4">4</option><option value="5">5</option>
+              </select>
+            </label>
+            <label>Tile
+              <select id="map-tile">
+                <option value="all">Tutti</option>
+                <option value="T30UXV">T30UXV</option>
+                <option value="T31TFJ">T31TFJ</option>
+                <option value="T31TFM" selected>T31TFM</option>
+                <option value="T32ULU">T32ULU</option>
+              </select>
+            </label>
+            <div class="fold-legend" aria-label="Colori dei fold">
+              <span><i style="--fold-color:#68d7b6"></i>1</span>
+              <span><i style="--fold-color:#f0c85a"></i>2</span>
+              <span><i style="--fold-color:#e57955"></i>3</span>
+              <span><i style="--fold-color:#7aa8f4"></i>4</span>
+              <span><i style="--fold-color:#bf8be8"></i>5</span>
+            </div>
+            <span id="map-count" class="map-count">Caricamento…</span>
+          </div>
+          <div id="map" role="region" aria-label="Mappa ArcGIS dei patch PASTIS-R e dei blocchi spaziali"></div>
+          <div id="map-message" class="map-message" hidden></div>
+        </div>
+        <div class="map-notes">
+          <p><strong>1 km.</strong> Sul supporto comune i gruppi sono singleton: misura la robustezza all’assegnazione dei fold, non un vero buffer spaziale.</p>
+          <p><strong>5 km.</strong> Validazione group-aware interna. Non equivale a trasferimento geografico su una regione esterna.</p>
+        </div>
+      </section>
+
+      <section class="section reproducibility" id="riproducibilita">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Riproducibilità</p>
+            <h2>Notebook, risultati e provenienza pubblicabili.</h2>
+          </div>
+          <p>Il sito non contiene raster grezzi né checkpoint. Pubblica solo derivati leggeri con contratti e checksum.</p>
+        </div>
+        <div class="download-grid">
+          <a href="downloads/01_Integrated_Crop_Classification_UNRUN.ipynb" download><span>Notebook sorgente</span><strong>UNRUN · .ipynb</strong><small>Codice pulito, celle senza output</small></a>
+          <a href="downloads/01_Integrated_Crop_Classification_RUNNED.ipynb" download><span>Notebook verificato</span><strong>RUNNED · .ipynb</strong><small>13 celle eseguite, nessun errore</small></a>
+          <a href="downloads/DIRECTION1_INFERENCE_TOOL.md"><span>Tool di inferenza</span><strong>Contratto · .md</strong><small>Input, output e limiti d’uso</small></a>
+          <a href="data/provenance.json"><span>Provenienza</span><strong>SHA-256 · .json</strong><small>Contratti degli input congelati</small></a>
+          <a href="data/BUILD_AUDIT.json"><span>Build pubblica</span><strong>Audit · .json</strong><small>Conteggi e hash degli artefatti</small></a>
+        </div>
+        <aside class="scope-box">
+          <strong>Limite scientifico da preservare</strong>
+          <p>Le tre geometrie non-oracle sono condizioni proxy calibrate empiricamente sul Rwanda Field Boundary Dataset; non sono inferenze neurali dirette eseguite sui raster PASTIS-R.</p>
+        </aside>
+      </section>
+    </main>
+
+    <footer>
+      <span>Direction 1 · Crop classification</span>
+      <span id="data-status">Verifica dati in corso…</span>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,227 @@
+{
+  "manifest_version": 1,
+  "status": "completed",
+  "python": "3.12.13 | packaged by conda-forge | (main, Aug 11 2026, 10:18:27) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "pandas": "2.3.3",
+  "matplotlib": "3.11.1",
+  "inputs": [
+    {
+      "path": "configs/direction1_results_stage_v4.json",
+      "bytes": 4693,
+      "sha256": "349fb0952aec653aa6603bdca17a2a7247ead9339d82dd780a9fbad2e7c4d7d6"
+    },
+    {
+      "path": "notebook_outputs/01_direction/full_geometry/FULL_GEOMETRY_DECISION.json",
+      "bytes": 1108,
+      "sha256": "73823df05c76cfedead48f570ebb194f840d71adc826bc74f7289767fb801613"
+    },
+    {
+      "path": "notebook_outputs/01_direction/classification_support/CLASSIFICATION_SUPPORT_AUDIT.json",
+      "bytes": 2147,
+      "sha256": "94551eae0d18f5e00fce103bfa7f3480cda9ffa2c4c5aff4f2bc7b056a70431f"
+    },
+    {
+      "path": "notebook_outputs/01_direction/classification_support/COMMON_CLASSIFICATION_SUPPORT.csv",
+      "bytes": 2035819,
+      "sha256": "f2a815633dcbe430334b1939d6e281ff1c07a3d8865c58f07c6fb7ec0f444055"
+    },
+    {
+      "path": "notebook_outputs/01_direction/model_matrix/MODEL_MATRIX_AUDIT.json",
+      "bytes": 1663,
+      "sha256": "5965902fa3c2e4228725fce64a8d7d0dc037c22cd7b02230f392c95e456fd376"
+    },
+    {
+      "path": "notebook_outputs/01_direction/rf_screen/RUN_MANIFEST.json",
+      "bytes": 36941,
+      "sha256": "7daeb7b718f6e783d699baacfe297b88ccb32a3c78bdfe2a0459fb408b93c038"
+    },
+    {
+      "path": "notebook_outputs/01_direction/rf_bootstrap/RUN_MANIFEST.json",
+      "bytes": 2101,
+      "sha256": "a37c84e2a3beffc07159082b596c605dbcdd6fa64404b438590ebd4fb0124a3d"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/RUN_MANIFEST.json",
+      "bytes": 145521,
+      "sha256": "5ea14a05343a3f86dcf2a2a135e1f12f07cd1bea203879b68006bcadea4e9e1f"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_primary/TEMPCNN_PRIMARY_AUDIT.json",
+      "bytes": 482,
+      "sha256": "f9b164ad3640982aa7730c26fd09a29226ea9a33721d727e0ed7ace6c1fcaac1"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_bootstrap/RUN_MANIFEST.json",
+      "bytes": 2744,
+      "sha256": "6099c4eb998fe8050997ad474d8a8ed9a7db0442ae7c1e7c492b0f0b04bb80e5"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_bootstrap/TEMPCNN_PAIRED_BOOTSTRAP_AUDIT.json",
+      "bytes": 1726,
+      "sha256": "96daf8f15f149133b7b7183076d88e6c3fadd46ae2088584a908819c2c90d94f"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_bootstrap/TEMPCNN_PAIRED_BOOTSTRAP_COMPARISONS.csv",
+      "bytes": 146733,
+      "sha256": "ea72f753355344ad743225df4992dd5ae69107067d8f9d73818898b97f1b15ca"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_split_bootstrap/RUN_MANIFEST.json",
+      "bytes": 2762,
+      "sha256": "3ad79ab13d5a8c52f87cf19335385b4deb2df0ce5c4e130a7f5e527630cec0c0"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_split_bootstrap/TEMPCNN_SPLIT_BOOTSTRAP_AUDIT.json",
+      "bytes": 1636,
+      "sha256": "2bfeadf28df1d22bf3cac067330a38d02fd76eb137d6c7e6d74e865d785f2849"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_split_bootstrap/TEMPCNN_SPLIT_BOOTSTRAP_COMPARISONS.csv",
+      "bytes": 35037,
+      "sha256": "b964effac3658d1fc85cea9ce76c07ead6f5fdc3c9037a671e68aa5e941940b8"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_vs_rf_bootstrap/RUN_MANIFEST.json",
+      "bytes": 2977,
+      "sha256": "329a7e76fff0e9b72bdf2cc5e41772b564d0e96456743f580b8847b04f7c8298"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_vs_rf_bootstrap/TEMPCNN_VS_RF_BOOTSTRAP_AUDIT.json",
+      "bytes": 1778,
+      "sha256": "f48e0050f587584b06d036743803c0f85833d14c070953478ab61c1a4d5f9c96"
+    },
+    {
+      "path": "notebook_outputs/01_direction/tempcnn_vs_rf_bootstrap/TEMPCNN_VS_RF_BOOTSTRAP_COMPARISONS.csv",
+      "bytes": 32409,
+      "sha256": "c25c9bc725024009dba872c713b02fb611b256d6e9dff342c7894b2d57898897"
+    },
+    {
+      "path": "src/build_direction1_paper_tables.py",
+      "bytes": 25590,
+      "sha256": "1a8363fc35c91c25c4a37fe584af82c7a6e2e0b7dd356e40599a7868cd442253"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "notebook_outputs/01_direction/paper_tables/TABLE_01_STUDY_DESIGN.csv",
+      "bytes": 251,
+      "sha256": "a5b03f89b0aeee24fb16f3133fb6fbffe4efd6f2a043e9a259da5c9811a1b69a"
+    },
+    {
+      "path": "notebook_outputs/01_direction/paper_tables/TABLE_02_PRIMARY_5KM_NATIVE_SCORES.csv",
+      "bytes": 1703,
+      "sha256": "fdb243b076a46b8306898eb1155cb64796f928ef9bbb0429c65e5ee3f2f8b86f"
+    },
+    {
+      "path": "notebook_outputs/01_direction/paper_tables/TABLE_03_GEOMETRY_EFFECTS_GLOBAL.csv",
+      "bytes": 1238,
+      "sha256": "0b8225dcb2f0f58b1546f87cfb81fb51bf76e8e702bce0d5b4c3e33f2ad5cfa2"
+    },
+    {
+      "path": "notebook_outputs/01_direction/paper_tables/TABLE_04_GEOMETRY_EFFECTS_5KM_NATIVE_FUSION.csv",
+      "bytes": 835,
+      "sha256": "6eaf7e223860a9b2f1dc8b2f11f8c6ec0476a37c129e98e1e3a4a50a893e5653"
+    },
+    {
+      "path": "notebook_outputs/01_direction/paper_tables/TABLE_05_VIEW_EFFECTS_GLOBAL.csv",
+      "bytes": 1122,
+      "sha256": "26885e0f6da17675fda48b47516720b14c1dff3d97dad97e49be176ea2863a61"
+    },
+    {
+      "path": "notebook_outputs/01_direction/paper_tables/TABLE_06_VIEW_EFFECTS_5KM_NATIVE_ORACLE.csv",
+      "bytes": 566,
+      "sha256": "f1fd64c1e0a6c7150ecb1ec57df05f7743066ea9d469613f20d2524d6f709807"
+    },
+    {
+      "path": "notebook_outputs/01_direction/paper_tables/TABLE_07_GRID_EFFECTS_GLOBAL.csv",
+      "bytes": 892,
+      "sha256": "3b88d69c69106b3e83fc1f197e85650e36044db37c3da76dd4febab9e7c4e7d5"
+    },
+    {
+      "path": "notebook_outputs/01_direction/paper_tables/TABLE_08_SPATIAL_SPLIT_EFFECTS_GLOBAL.csv",
+      "bytes": 363,
+      "sha256": "a1fdcc5ac2e603a449df47f026efdd7d2920991e97adb0680bd3c33e8f86737c"
+    },
+    {
+      "path": "notebook_outputs/01_direction/paper_tables/TABLE_09_SPATIAL_SPLIT_EFFECTS_NATIVE_ORACLE.csv",
+      "bytes": 2936,
+      "sha256": "96f245f92a9dfe5230b44d15076498980eaac0387abe4bc795c44d98f01ff0ff"
+    },
+    {
+      "path": "notebook_outputs/01_direction/paper_tables/TABLE_10_ESTIMATOR_EFFECTS_GLOBAL.csv",
+      "bytes": 1087,
+      "sha256": "9979fdc145643382d1aca0946e54ba64dfa6f2d3af29514bb79365acf48bc3f6"
+    },
+    {
+      "path": "notebook_outputs/01_direction/paper_tables/TABLE_11_ESTIMATOR_EFFECTS_5KM_NATIVE_ORACLE.csv",
+      "bytes": 1080,
+      "sha256": "d1b65c5122e870be71933ab3252a4e376b654b86ff60de53c69cb46d35bc05b0"
+    },
+    {
+      "path": "notebook_outputs/01_direction/paper_tables/TABLE_12_PER_CLASS_F1_5KM_NATIVE_ORACLE.csv",
+      "bytes": 2930,
+      "sha256": "b8a0a333b0066404fdb04f46d03668ded18a157668afe85b396d922e5e6311c6"
+    },
+    {
+      "path": "notebook_outputs/01_direction/paper_tables/TABLE_13_RF_TEMPCNN_ORACLE_SCORES.csv",
+      "bytes": 3009,
+      "sha256": "969ce3556a9aecdb7c8c3d8c7fb9b892cc73f12034e41c65238897b88d615d91"
+    },
+    {
+      "path": "notebook_outputs/01_direction/paper_tables/FIGURE_01_GEOMETRY_EFFECTS_5KM_NATIVE.svg",
+      "bytes": 54793,
+      "sha256": "09618b9d9ee05982d90cb1b06d1a7ef3ea7b6196d1dfa91fd5574b263fe62ee1"
+    },
+    {
+      "path": "notebook_outputs/01_direction/paper_tables/FIGURE_01_GEOMETRY_EFFECTS_5KM_NATIVE.png",
+      "bytes": 83451,
+      "sha256": "37d59db1a766bec2f9ad95efd5957f79e02f9d0945cce970b948d17aef8a1a10"
+    },
+    {
+      "path": "notebook_outputs/01_direction/paper_tables/FIGURE_02_VIEW_EFFECTS_5KM_NATIVE_ORACLE.svg",
+      "bytes": 42390,
+      "sha256": "28dd5540e4bd1f033678e3f33495e3e3f5343058b5015d2003f948ecb06e0329"
+    },
+    {
+      "path": "notebook_outputs/01_direction/paper_tables/FIGURE_02_VIEW_EFFECTS_5KM_NATIVE_ORACLE.png",
+      "bytes": 57147,
+      "sha256": "5cdd5e95f9f1c5ed701c9476b8b273b0517d00c35731bb4a7406b8655047bd90"
+    },
+    {
+      "path": "notebook_outputs/01_direction/paper_tables/FIGURE_03_SPATIAL_SPLIT_EFFECTS_NATIVE_ORACLE.svg",
+      "bytes": 53430,
+      "sha256": "53ce08e164b796f08aa1f3056dec42a76d565840b91e2a3544ff2eaac30262f3"
+    },
+    {
+      "path": "notebook_outputs/01_direction/paper_tables/FIGURE_03_SPATIAL_SPLIT_EFFECTS_NATIVE_ORACLE.png",
+      "bytes": 85298,
+      "sha256": "c95bcb8daaf37d3017126d3608a2912650bdbf7e2001c36185f26337ff88fa1d"
+    },
+    {
+      "path": "notebook_outputs/01_direction/paper_tables/FIGURE_04_TEMPCNN_VS_RF_5KM_NATIVE_ORACLE.svg",
+      "bytes": 40246,
+      "sha256": "2c69912fab8c9cf34384c52f1bffc840961dc90e8228211dc51abac6fc7b7f01"
+    },
+    {
+      "path": "notebook_outputs/01_direction/paper_tables/FIGURE_04_TEMPCNN_VS_RF_5KM_NATIVE_ORACLE.png",
+      "bytes": 56348,
+      "sha256": "6a62a3e95c96b1d24d182c5d791f82742f28e43667e427d954f4fdf8baa30ab4"
+    },
+    {
+      "path": "notebook_outputs/01_direction/paper_tables/DIRECTION1_PAPER_SUMMARY.json",
+      "bytes": 2756,
+      "sha256": "98656c5b33e63635458434093cb1065057af84e07b0cca16dc10e641175d5054"
+    },
+    {
+      "path": "notebook_outputs/01_direction/paper_tables/DIRECTION1_PAPER_RESULTS.md",
+      "bytes": 2780,
+      "sha256": "06a386a1b5174348c3e8bccaf6f180bb76edd228b6b0ca03d3d6d3e94b257ee0"
+    },
+    {
+      "path": "notebook_outputs/01_direction/paper_tables/PAPER_TABLES_AUDIT.json",
+      "bytes": 309,
+      "sha256": "f25a4c60794e1aac4d12b80275e443e90b363c7cffda911dbae4ffc27d7b20fb"
+    }
+  ]
+}

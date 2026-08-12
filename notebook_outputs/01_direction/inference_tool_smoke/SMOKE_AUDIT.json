@@ -1,0 +1,31 @@
+{
+  "audit_version": 1,
+  "status": "verified",
+  "tool_id": "direction1_tempcnn_parcel_timeseries_inference_v1",
+  "samples": 6,
+  "input_shape": [
+    6,
+    16,
+    16
+  ],
+  "presence_shape": [
+    6,
+    16,
+    3
+  ],
+  "output_columns": 25,
+  "probability_columns": 18,
+  "probability_sum_minimum": 0.99999997001,
+  "probability_sum_maximum": 1.000000036147977,
+  "predicted_classes_valid": true,
+  "confidence_valid": true,
+  "fold_vote_agreement_valid": true,
+  "repeat_csv_byte_identical": true,
+  "models_loaded": 5,
+  "device": "cpu",
+  "gpu_parity_checked": true,
+  "gpu_predicted_classes_identical": true,
+  "gpu_probability_maximum_absolute_difference": 0.00011551300000001152,
+  "gpu_probability_absolute_tolerance": 0.0002,
+  "errors": []
+}

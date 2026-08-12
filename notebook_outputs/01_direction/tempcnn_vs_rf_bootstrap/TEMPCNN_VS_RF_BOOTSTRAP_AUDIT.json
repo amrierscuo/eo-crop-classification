@@ -1,0 +1,49 @@
+{
+  "audit_version": 1,
+  "status": "verified",
+  "bootstrap_id": "direction1_tempcnn_minus_rf_paired_cluster_bootstrap_v1",
+  "method": "ordinary paired cluster bootstrap with replacement",
+  "metric": "pooled multiclass macro_f1 reconstructed from bootstrapped cluster counts",
+  "repetitions": 2000,
+  "comparison_rows": 108,
+  "expected_comparison_rows": 108,
+  "positive_point_deltas": 36,
+  "negative_point_deltas": 72,
+  "ci_excludes_zero_positive": 36,
+  "ci_excludes_zero_negative": 66,
+  "split_audits": {
+    "official": {
+      "split_regime": "official",
+      "unit_column": "patch_id",
+      "units": 2368,
+      "samples": 13042,
+      "repetitions": 2000,
+      "seed": 20280813,
+      "common_factor_cells_per_estimator": 36,
+      "shared_resampling_across_estimators_and_cells": true
+    },
+    "spatial_1000m": {
+      "split_regime": "spatial_1000m",
+      "unit_column": "block_1000m_id",
+      "units": 2368,
+      "samples": 13042,
+      "repetitions": 2000,
+      "seed": 20290813,
+      "common_factor_cells_per_estimator": 36,
+      "shared_resampling_across_estimators_and_cells": true
+    },
+    "spatial_5000m": {
+      "split_regime": "spatial_5000m",
+      "unit_column": "block_5000m_id",
+      "units": 1269,
+      "samples": 13042,
+      "repetitions": 2000,
+      "seed": 20300813,
+      "common_factor_cells_per_estimator": 36,
+      "shared_resampling_across_estimators_and_cells": true
+    }
+  },
+  "pairing": "Within each split regime, a shared cluster-resampling matrix is reused for both estimators and all 36 common factor cells.",
+  "interpretation": "Intervals are conditional on the fitted OOF model ensembles and do not include between-seed retraining variance.",
+  "errors": []
+}

@@ -1,0 +1,7 @@
+reference_view,alternative_geometry,point_delta,ci95_low,ci95_high,bootstrap_probability_delta_gt_zero,ci_excludes_zero
+s1_s2_feature_fusion,empirical_rwanda_single_date,-0.0099789384338589,-0.0155442802028522,-0.0045219100597831,0.0015,True
+s1_s2_feature_fusion,empirical_rwanda_teacher,-0.0083907511499192,-0.0138630458050304,-0.0025026106586058,0.003,True
+s1_s2_feature_fusion,empirical_rwanda_two_date,-0.0048171480496723,-0.010705295846694,0.0008838151892026,0.048,False
+s1_s2_input_fusion,empirical_rwanda_single_date,-0.0102789832486046,-0.0154154060615433,-0.0048475307929846,0.0,True
+s1_s2_input_fusion,empirical_rwanda_teacher,-0.0082017083962758,-0.0135904423892498,-0.0026567151976956,0.002,True
+s1_s2_input_fusion,empirical_rwanda_two_date,-0.0059220426612429,-0.0116422514120738,-4.5923040145060135e-05,0.024,True

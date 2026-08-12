@@ -1,0 +1,30 @@
+{
+  "manifest_version": 1,
+  "status": "completed",
+  "python": "3.12.13 | packaged by conda-forge | (main, Aug 11 2026, 10:18:27) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "inputs": [
+    {
+      "path": "notebooks/01_Integrated_Crop_Classification_UNRUN.ipynb",
+      "bytes": 24107,
+      "sha256": "aabdeab1cc950527b2e3ac964673c1737fe4e34650d12505e1391a0f0c306c65"
+    },
+    {
+      "path": "notebooks/01_Integrated_Crop_Classification_RUNNED.ipynb",
+      "bytes": 524287,
+      "sha256": "52e14504c985ad5c9fcbe870116a2f6c5e61990b506a5075df03165588af60ab"
+    },
+    {
+      "path": "src/audit_direction1_notebooks.py",
+      "bytes": 3981,
+      "sha256": "1f22195f9e3e5c775aa4af7bbde3ebbbe20a92d5b56a878c60d0cf09999ec9c3"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "notebook_outputs/01_direction/notebook_final/NOTEBOOK_AUDIT.json",
+      "bytes": 756,
+      "sha256": "e89d3de7012be8b86f9f395ad7152ae201d4f00cd2120390e08e51e9894a40db"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+class_id,class_name,pixels,fraction_all_pixels
+0,background,0,0.0
+1,field_interior,974694,0.2124664306640625
+2,field_boundary,154594,0.03369881766183036
+3,unlabelled_ignore,3458232,0.7538347516741072

@@ -1,0 +1,29 @@
+name: crop-direction1-legacy-minimal
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10.20
+  - pip=24.0
+  - setuptools=69.5.1
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu113
+      - torch==1.11.0+cu113
+      - torchvision==0.12.0+cu113
+      - pytorch-lightning==1.6.4
+      - torchmetrics==0.9.1
+      - tensorboard==2.9.0
+      - numpy==1.23.5
+      - pandas==1.5.3
+      - scikit-learn==1.1.3
+      - xarray==2022.3.0
+      - h5py==3.10.0
+      - geopandas==0.9.0
+      - rasterio==1.3.10
+      - matplotlib==3.7.5
+      - seaborn==0.13.2
+      - ipython==8.37.0
+      - fiona==1.9.6
+      - shapely==1.8.5.post1
+      - pyproj==3.4.1
+      - openpyxl==3.1.5
+      - cropharvest==0.3.0

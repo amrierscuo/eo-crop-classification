@@ -1,0 +1,31 @@
+{
+  "block_sizes_metres": [
+    1000,
+    2000,
+    5000
+  ],
+  "feature_paths": {
+    "lambert93_bilinear": "outputs/lane_b_v2/features_lambert93_bilinear.npz",
+    "lambert93_nearest": "outputs/lane_b_v2/features_lambert93_nearest.npz",
+    "utm30_bilinear": "outputs/lane_b_v2/features_utm30_bilinear.npz",
+    "utm30_nearest": "outputs/lane_b_v2/features_utm30_nearest.npz"
+  },
+  "folds": 5,
+  "group_crs": "EPSG:2154",
+  "id_column": "parcel_id",
+  "label_column": "class_id",
+  "minimum_class_count": 10,
+  "output_directory": "C:\\Users\\Gysgh\\Documents\\Codex\\2026-08-10\\3\\outputs\\crop_recovered_project\\notebook_outputs\\03_direction\\full_run\\belle_v2_block_sensitivity",
+  "parcels": "data/lane_b_pilot/prepared/belle_ile_2017_l2a_parcels.gpkg",
+  "reference_condition": "utm30_nearest",
+  "registry_directory": "data/lane_b_v3/split_registries",
+  "seeds": [
+    101,
+    203,
+    307,
+    409,
+    503
+  ],
+  "trees": 250,
+  "version": "lane_b_block_sensitivity_v1"
+}
