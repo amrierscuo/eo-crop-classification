@@ -47,6 +47,16 @@
       "sha256": "5584719b614bfc7a26aa33ac36717d5f4927dd5814a11b41d01d07ef4375cc82"
     },
     {
+      "path": "site/assets/gate_summary.png",
+      "bytes": 71516,
+      "sha256": "fc5fbff4ef8e02720da5f613d3a5a6297102f3c57e495d87bab03d2c5f1c4d44"
+    },
+    {
+      "path": "site/assets/geometry_examples.png",
+      "bytes": 3684920,
+      "sha256": "763f768e31d1cd9901979ba33f38e053cd755369bc1bf6357060100dda74cc03"
+    },
+    {
       "path": "site/assets/spatial-analysis-icon.svg",
       "bytes": 937,
       "sha256": "02098390ef643ef716ef29505c6b52fc68c07a8e8f94bf427f9a12f9d96f1e25"
@@ -68,23 +78,28 @@
     },
     {
       "path": "site/data/provenance.json",
-      "bytes": 1358,
-      "sha256": "d38fe764403ca8693dbecea6eacbebcb48cee24da031b57a5ed8ab69f4e8b58b"
+      "bytes": 1562,
+      "sha256": "ffb13c63f7b45c3dc19c7ff270e2505a8ce9ab510269a150d08b679f17e1198e"
     },
     {
       "path": "site/data/results.json",
-      "bytes": 14086,
-      "sha256": "d4277b2e402b166f674160b6b369a8515f435a884c86d7edd8cbb2729a34d098"
+      "bytes": 19066,
+      "sha256": "f0a3c330eb561aadcf3d521636a97a31cba559c001cb301038142dcc93634d9b"
     },
     {
       "path": "site/downloads/01_Integrated_Crop_Classification_RUNNED.ipynb",
-      "bytes": 524287,
-      "sha256": "52e14504c985ad5c9fcbe870116a2f6c5e61990b506a5075df03165588af60ab"
+      "bytes": 5570145,
+      "sha256": "79c9979f56acda0c36cf109b2403c7bab6c84a397b0390858be77e1855092969"
     },
     {
       "path": "site/downloads/01_Integrated_Crop_Classification_UNRUN.ipynb",
-      "bytes": 24107,
-      "sha256": "aabdeab1cc950527b2e3ac964673c1737fe4e34650d12505e1391a0f0c306c65"
+      "bytes": 26540,
+      "sha256": "3c90a53e34328a3189dd2b9250d6f1945f5d4739892331f787049ee94cbdf501"
+    },
+    {
+      "path": "site/downloads/DIRECTION1_BELLE_ILE_DIRECT_GATE_REPORT.md",
+      "bytes": 3480,
+      "sha256": "38dab409751e2a8904f94ef0cd55c8dcceb9bd99df67e94ed641ff6cad1bac0e"
     },
     {
       "path": "site/downloads/DIRECTION1_INFERENCE_TOOL.md",
@@ -93,13 +108,13 @@
     },
     {
       "path": "site/index.html",
-      "bytes": 12084,
-      "sha256": "d6c03ab7b12979cc663d533e6cf64b06a1045f5069c47c0992659fea8f2b18f8"
+      "bytes": 14938,
+      "sha256": "21ba016055b2bc6cbe9a6bafbe1e7e6c98ee7ebc007728fdabb274cb2ab27e84"
     },
     {
       "path": "site/styles.css",
-      "bytes": 10817,
-      "sha256": "3c8f0aec77371343bbbfa3a477ee1819207a8c3206e4add4459d3c94164c825b"
+      "bytes": 10932,
+      "sha256": "62a4a990028d16aa087d59e4a0232a72c17d349f2e44092b300df16fb31eb707"
     }
   ]
 }

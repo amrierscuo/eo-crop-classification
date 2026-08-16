@@ -3,7 +3,7 @@
 [Risultati interattivi](https://amrierscuo.github.io/eo-crop-classification/) ·
 [Repository](https://github.com/amrierscuo/eo-crop-classification)
 
-Questa cartella ricostruisce il vecchio lavoro su BreizhCrops senza alterare gli originali trovati in Download, Notion e negli ZIP. Il risultato non ripristina i benchmark storici non verificabili: li sostituisce con una pipeline controllata, dati tracciati e nuovi esperimenti riproducibili.
+Questa cartella ricostruisce il vecchio lavoro su BreizhCrops senza alterare gli originali trovati in Download, Notion e negli ZIP. Il risultato non ripristina i benchmark storici non verificabili: li sostituisce con una sequenza di calcolo controllata, dati tracciati e nuovi esperimenti riproducibili.
 
 ## Esito
 
@@ -137,6 +137,14 @@ pubblicato nelle versioni UNRUN/RUNNED sotto `notebooks/`.
 Il tool di inferenza su nuove serie parcel-level è `src/predict_direction1_tempcnn.py`; schema,
 uso e limiti sono documentati in `reports/DIRECTION1_INFERENCE_TOOL.md`. Lo smoke CPU/GPU è
 verificato e non modifica gli input originali.
+
+La verifica esterna diretta su Belle-Île è conclusa e resta separata dal risultato principale.
+I tre modelli dei confini hanno riconosciuto 22, 19 e 42 delle 1.044 parcelle ammissibili; una
+sola parcella è comune alle tre condizioni, contro il minimo preregistrato di 100. Il gate non
+autorizza quindi una crop classification diretta su Belle-Île. Codice, soglie e risultato sono in
+`src/run_direction1_belle_ile_direct_gate.py`,
+`configs/direction1_belle_ile_direct_gate_v1.json` e
+`reports/DIRECTION1_BELLE_ILE_DIRECT_GATE_REPORT.md`.
 
 ## Sito risultati Direction 1
 

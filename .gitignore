@@ -58,6 +58,19 @@ notebook_outputs/01_direction/*
 !notebook_outputs/01_direction/tempcnn_split_bootstrap/**
 !notebook_outputs/01_direction/tempcnn_vs_rf_bootstrap/
 !notebook_outputs/01_direction/tempcnn_vs_rf_bootstrap/**
+!notebook_outputs/01_direction/belle_ile_direct_gate/
+notebook_outputs/01_direction/belle_ile_direct_gate/*
+!notebook_outputs/01_direction/belle_ile_direct_gate/COMMON_CLASSIFICATION_SUPPORT.csv
+!notebook_outputs/01_direction/belle_ile_direct_gate/CONDITION_SUMMARY.csv
+!notebook_outputs/01_direction/belle_ile_direct_gate/GATE_DECISION.json
+!notebook_outputs/01_direction/belle_ile_direct_gate/GATE_REPORT.md
+!notebook_outputs/01_direction/belle_ile_direct_gate/MATCHES.csv
+!notebook_outputs/01_direction/belle_ile_direct_gate/REFERENCE_AUDIT.json
+!notebook_outputs/01_direction/belle_ile_direct_gate/RUN_MANIFEST.json
+!notebook_outputs/01_direction/belle_ile_direct_gate/TEMPORAL_SELECTION.csv
+!notebook_outputs/01_direction/belle_ile_direct_gate/TEMPORAL_SELECTION.json
+!notebook_outputs/01_direction/belle_ile_direct_gate/gate_summary.png
+!notebook_outputs/01_direction/belle_ile_direct_gate/geometry_examples.png
 
 notebook_outputs/02_direction/*
 !notebook_outputs/02_direction/audit/

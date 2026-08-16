@@ -21,6 +21,7 @@
       </a>
       <nav aria-label="Navigazione principale">
         <a href="#risultati">Risultati</a>
+        <a href="#belle-ile">Belle-Île</a>
         <a href="#mappa">Mappa</a>
         <a href="#riproducibilita">Materiali</a>
       </nav>
@@ -128,6 +129,53 @@
         </article>
       </section>
 
+      <section class="section belle-section" id="belle-ile">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Controllo su un'altra area</p>
+            <h2>La prova diretta su Belle-Île non sostiene una classificazione affidabile.</h2>
+          </div>
+          <p>
+            Abbiamo applicato i tre modelli dei confini alle immagini Sentinel-2 reali di
+            Belle-Île. Le regole del controllo erano state fissate prima di osservare i risultati.
+          </p>
+        </div>
+
+        <div class="finding-grid belle-findings">
+          <article class="finding">
+            <span class="finding-kicker">Miglior condizione</span>
+            <strong>42 / 1.044</strong>
+            <p>Parcelle riconosciute dal modello a due date con almeno il 50% di sovrapposizione.</p>
+          </article>
+          <article class="finding accent">
+            <span class="finding-kicker">Supporto condiviso</span>
+            <strong>1</strong>
+            <p>Una sola parcella è riconosciuta da tutti e tre i modelli; il minimo fissato era 100.</p>
+          </article>
+          <article class="finding">
+            <span class="finding-kicker">Decisione</span>
+            <strong>Non usare</strong>
+            <p>Un solo caso non permette di misurare in modo credibile l'effetto sulla classe colturale.</p>
+          </article>
+        </div>
+
+        <div class="chart-grid belle-charts">
+          <figure class="chart-card">
+            <img src="assets/gate_summary.png?v=20260815" alt="Numero e percentuale di parcelle Belle-Île riconosciute dai tre modelli rispetto alle soglie fissate" loading="lazy" />
+            <figcaption><strong>05 · Verifica.</strong> Tutte le condizioni restano molto sotto i minimi stabiliti prima dell'esecuzione.</figcaption>
+          </figure>
+          <figure class="chart-card wide">
+            <img src="assets/geometry_examples.png?v=20260815" alt="Immagine satellitare di Belle-Île, confini ufficiali e risultati dei tre modelli" loading="lazy" />
+            <figcaption><strong>06 · Immagini.</strong> I modelli individuano molte linee, ma non ricostruiscono le parcelle ufficiali come oggetti stabili.</figcaption>
+          </figure>
+        </div>
+
+        <aside class="scope-box">
+          <strong>Che cosa dimostra</strong>
+          <p>Il passaggio diretto dai dati Rwanda e FTW a Belle-Île è troppo debole per questa domanda. Il risultato resta utile perché separa chiaramente ciò che funziona sui dati di studio da ciò che non si trasferisce ancora a una nuova area.</p>
+        </aside>
+      </section>
+
       <section class="map-section" id="mappa">
         <div class="section-heading light">
           <div>
@@ -192,8 +240,9 @@
         </div>
         <div class="download-grid">
           <a href="downloads/01_Integrated_Crop_Classification_UNRUN.ipynb" download><span>Notebook senza risultati</span><strong>Codice · .ipynb</strong><small>Istruzioni e celle pronte da eseguire</small></a>
-          <a href="downloads/01_Integrated_Crop_Classification_RUNNED.ipynb" download><span>Notebook con risultati</span><strong>Analisi · .ipynb</strong><small>13 celle eseguite senza errori</small></a>
+          <a href="downloads/01_Integrated_Crop_Classification_RUNNED.ipynb" download><span>Notebook con risultati</span><strong>Analisi · .ipynb</strong><small>14 celle eseguite senza errori</small></a>
           <a href="downloads/DIRECTION1_INFERENCE_TOOL.md"><span>Uso del modello</span><strong>Guida · .md</strong><small>Formato dei dati, risultati e limiti</small></a>
+          <a href="downloads/DIRECTION1_BELLE_ILE_DIRECT_GATE_REPORT.md"><span>Controllo Belle-Île</span><strong>Rapporto · .md</strong><small>Dati, regole, risultati e decisione</small></a>
           <a href="data/provenance.json"><span>Origine dei dati</span><strong>SHA-256 · .json</strong><small>Elenco dei file usati nell’analisi</small></a>
           <a href="data/BUILD_AUDIT.json"><span>Controllo dei file</span><strong>SHA-256 · .json</strong><small>Numero e impronta digitale dei file</small></a>
         </div>

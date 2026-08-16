@@ -1,0 +1,36 @@
+{
+  "vector_parcels": 1342,
+  "rasterized_before_minimum_area": 1341,
+  "not_rasterized_ids": [
+    6113939
+  ],
+  "minimum_instance_area_pixels": 4,
+  "excluded_below_minimum_ids": [
+    6028966,
+    6028972,
+    6059592,
+    6077296,
+    6077373,
+    6077376,
+    6086463,
+    6086544,
+    6096248,
+    6096264,
+    6097603,
+    6113655,
+    6113732,
+    6113931,
+    6113935,
+    6113936,
+    6113938,
+    6114034,
+    6114114,
+    6114198,
+    6114302,
+    6161873,
+    6161954,
+    6172055
+  ],
+  "evaluated_reference_parcels": 1317,
+  "evaluated_reference_pixels": 321635
+}

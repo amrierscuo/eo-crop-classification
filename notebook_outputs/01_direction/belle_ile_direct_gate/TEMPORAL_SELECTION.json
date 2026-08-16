@@ -1,0 +1,15 @@
+{
+  "early": {
+    "date": "2017-04-02",
+    "path": "data/lane_b_v3/source/sentinel2_l2a_extended/2017-04-02_S2_L2A_extended_cloudmasked.tif",
+    "sha256": "7dd10d4980664e10492319ebd221805052e9063367cf14654f1eefdb7f6b5d79",
+    "quality_score": 0.09411079279513906
+  },
+  "late": {
+    "date": "2017-11-13",
+    "path": "data/lane_b_v3/source/sentinel2_l2a_extended/2017-11-13_S2_L2A_extended_cloudmasked.tif",
+    "sha256": "2b83e54cb1c80b9a9938c994e91af382fb2a31e4738385571d1623e799936cb1",
+    "quality_score": 0.042779322265437895
+  },
+  "crop_labels_or_reference_geometry_consulted": false
+}

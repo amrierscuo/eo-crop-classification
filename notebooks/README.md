@@ -13,8 +13,12 @@ impatto congiunto sulla crop classification. Per ogni direzione vengono pubblica
 - `build_direction1_notebook.py`: generatore deterministico dell'UNRUN.
 
 La modalità predefinita verifica hash e risultati senza ripetere i 180 fit. Per rieseguire
-l'intera pipeline checkpointed usare `CROP_DIRECTION1_RUN_LONG=1`; il download dell'archivio
+l'intera sequenza con salvataggi intermedi usare `CROP_DIRECTION1_RUN_LONG=1`; il download dell'archivio
 PASTIS-R richiede separatamente `CROP_DIRECTION1_ALLOW_DOWNLOAD=1`.
+
+Il notebook include anche il gate esterno diretto su Belle-Île. Il gate è fallito con una sola
+parcella comune alle tre segmentazioni, perciò il notebook riporta il risultato ma non calcola una
+crop classification esterna su un supporto insufficiente.
 
 ```powershell
 python -m nbconvert --to notebook --execute `

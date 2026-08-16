@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "study_id": "direction1_belle_ile_direct_segmentation_gate_v1",
+  "status": "frozen_before_inference",
+  "seed": 20260815,
+  "contracts": [
+    {
+      "path": "data/lane_b_v3/source/sentinel2_l2a_extended/SOURCE_MANIFEST.json",
+      "sha256": "dc29d10ed86937011a1e15412d435ba52be3089fdc2880c6fb46243aedf9784b"
+    },
+    {
+      "path": "data/lane_b_pilot/prepared/belle_ile_2017_l2a_parcels.gpkg",
+      "sha256": "3733e1ba0cacdae9b28232fb022e657f3db3b83240133190a8058530214421fd"
+    },
+    {
+      "path": "data/lane_b_v3/split_registries/spatial_folds_5000m.json",
+      "sha256": "74df5b65b821e0b3fe3a7f8d936e3f579b6b0eef6f0db38ca99c427f7e68a9e4"
+    },
+    {
+      "path": "notebook_outputs/02_direction/full/DIRECTION1_MODEL_CONTRACT.json",
+      "sha256": "89f8a80096a3afce91245f55ad23b6378e2c39146d63be44ac4259bead95fc28"
+    },
+    {
+      "path": "data/lane_b_pilot/source/breizhcrops/2017/belle-ile.shp",
+      "sha256": "54a556856abe1ca290e38a6afb83bcf5adf433fd5fc7e9a75e5477887552d312"
+    },
+    {
+      "path": "data/lane_b_pilot/source/breizhcrops/2017/belle-ile.shx",
+      "sha256": "965cb62cf98c8e5b661886a1f8026a3585ca576923f62a0923a29627bde4b24b"
+    },
+    {
+      "path": "data/lane_b_pilot/source/breizhcrops/2017/belle-ile.dbf",
+      "sha256": "9cf84408a381fcca5bfc72c85a51a1741878621dcb6a3f37618d27b505524cda"
+    },
+    {
+      "path": "data/lane_b_pilot/source/breizhcrops/2017/belle-ile.prj",
+      "sha256": "a15332116d448924678fa444adeccf25a8b9c670ff74a51dc6a495524cb62de2"
+    },
+    {
+      "path": "data/lane_b_pilot/source/breizhcrops/2017/belle-ile.cpg",
+      "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824"
+    }
+  ],
+  "inputs": {
+    "source_manifest": "data/lane_b_v3/source/sentinel2_l2a_extended/SOURCE_MANIFEST.json",
+    "raster_directory": "data/lane_b_v3/source/sentinel2_l2a_extended",
+    "reference_parcels": "data/lane_b_pilot/source/breizhcrops/2017/belle-ile.shp",
+    "classification_parcels": "data/lane_b_pilot/prepared/belle_ile_2017_l2a_parcels.gpkg",
+    "spatial_split_registry": "data/lane_b_v3/split_registries/spatial_folds_5000m.json",
+    "spatial_split_seed": 101,
+    "model_contract": "notebook_outputs/02_direction/full/DIRECTION1_MODEL_CONTRACT.json"
+  },
+  "temporal_adapter": {
+    "band_order": ["B04", "B03", "B02", "B08"],
+    "window_policy": "best quality observation in each chronological half; ties by distance to the 25/75 percent anchor, then date",
+    "quality_support": "full raster scene; reference geometry and crop labels are not consulted",
+    "reflectance_divisor": 3000.0,
+    "invalid_nonpositive_or_saturated_threshold": 10000.0,
+    "white_visible_minimum": 2500.0,
+    "white_relative_spread_maximum": 0.18,
+    "bright_visible_minimum": 4500.0,
+    "dark_visible_maximum": 200.0,
+    "low_ndvi_bright_visible_minimum": 2000.0,
+    "low_ndvi_maximum": 0.05,
+    "weights": {
+      "invalid_fraction": 1.0,
+      "white_fraction": 1.0,
+      "bright_fraction": 0.25,
+      "dark_fraction": 0.25,
+      "low_ndvi_bright_fraction": 0.25
+    }
+  },
+  "inference": {
+    "tile_size": 256,
+    "stride": 192,
+    "batch_size": 4,
+    "blend_edge_floor": 0.05,
+    "minimum_instance_area_pixels": 4
+  },
+  "gate": {
+    "instance_match_iou": 0.5,
+    "minimum_matched_classification_parcels_per_condition": 150,
+    "minimum_classification_match_rate_per_condition": 0.1,
+    "minimum_matches_per_fold_per_condition": 10,
+    "minimum_common_classification_parcels_all_conditions": 100,
+    "minimum_crop_classes_with_at_least_ten_common_matches": 4,
+    "authorized_next_path": "belle_ile_direct_crop_classification",
+    "failed_next_path": "retain_pastis_empirical_primary_and_report_belle_ile_domain_shift"
+  },
+  "labelling": {
+    "primary_if_passed": "direct zero-shot Direction 2 segmentation on Belle-Ile",
+    "failure_policy": "A failed gate remains a reported cross-domain result and thresholds must not be relaxed after inference."
+  }
+}

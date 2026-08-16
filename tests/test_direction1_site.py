@@ -53,6 +53,11 @@ class Direction1SiteTests(unittest.TestCase):
         self.assertEqual(payload["summary"]["study_population"]["common_matched_parcels"], 13042)
         self.assertEqual(payload["summary"]["primary_experiment"]["fits"], 180)
         self.assertEqual(len(payload["tables"]["primary_5km_native_scores"]), 16)
+        belle = payload["external_belle_ile_gate"]
+        self.assertEqual(belle["status"], "direct_belle_ile_gate_failed")
+        self.assertFalse(belle["passed"])
+        self.assertEqual(belle["common_classification_parcels"], 1)
+        self.assertEqual(len(belle["conditions"]), 3)
 
     def test_copied_figures_and_notebooks_are_exact(self):
         paper = PROJECT_ROOT / "notebook_outputs" / "01_direction" / "paper_tables"
@@ -63,11 +68,19 @@ class Direction1SiteTests(unittest.TestCase):
             "FIGURE_04_TEMPCNN_VS_RF_5KM_NATIVE_ORACLE.svg",
         ):
             self.assertEqual(sha256(paper / filename), sha256(SITE / "assets" / filename))
+        belle = PROJECT_ROOT / "notebook_outputs" / "01_direction" / "belle_ile_direct_gate"
+        for filename in ("gate_summary.png", "geometry_examples.png"):
+            self.assertEqual(sha256(belle / filename), sha256(SITE / "assets" / filename))
         for filename in (
             "01_Integrated_Crop_Classification_UNRUN.ipynb",
             "01_Integrated_Crop_Classification_RUNNED.ipynb",
         ):
             self.assertEqual(sha256(PROJECT_ROOT / "notebooks" / filename), sha256(SITE / "downloads" / filename))
+        report = PROJECT_ROOT / "reports" / "DIRECTION1_BELLE_ILE_DIRECT_GATE_REPORT.md"
+        self.assertEqual(
+            sha256(report),
+            sha256(SITE / "downloads" / "DIRECTION1_BELLE_ILE_DIRECT_GATE_REPORT.md"),
+        )
 
     def test_site_uses_arcgis_without_embedded_secret(self):
         index = (SITE / "index.html").read_text("utf-8")

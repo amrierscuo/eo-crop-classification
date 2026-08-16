@@ -3,8 +3,8 @@
   "status": "verified",
   "source_notebook": "notebooks/01_Integrated_Crop_Classification_UNRUN.ipynb",
   "executed_notebook": "notebooks/01_Integrated_Crop_Classification_RUNNED.ipynb",
-  "cells": 26,
-  "code_cells": 13,
+  "cells": 28,
+  "code_cells": 14,
   "source_clean": true,
   "execution_counts": [
     1,
@@ -19,13 +19,14 @@
     10,
     11,
     12,
-    13
+    13,
+    14
   ],
   "execution_counts_sequential": true,
   "error_outputs": [],
-  "embedded_png_outputs": 4,
+  "embedded_png_outputs": 6,
   "cell_sources_identical": true,
   "cell_ids_identical": true,
-  "source_sha256": "aabdeab1cc950527b2e3ac964673c1737fe4e34650d12505e1391a0f0c306c65",
-  "executed_sha256": "52e14504c985ad5c9fcbe870116a2f6c5e61990b506a5075df03165588af60ab"
+  "source_sha256": "3c90a53e34328a3189dd2b9250d6f1945f5d4739892331f787049ee94cbdf501",
+  "executed_sha256": "79c9979f56acda0c36cf109b2403c7bab6c84a397b0390858be77e1855092969"
 }

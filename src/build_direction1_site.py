@@ -229,6 +229,19 @@ def build_results(config: dict[str, Any]) -> dict[str, Any]:
     }
     for filename in config["sources"]["result_tables"]:
         result["tables"][table_map[filename]] = records(pd.read_csv(paper_dir / filename))
+    belle_dir = PROJECT_ROOT / config["sources"]["belle_ile_direct_directory"]
+    belle_decision = json.loads((belle_dir / "GATE_DECISION.json").read_text("utf-8"))
+    result["external_belle_ile_gate"] = {
+        "status": belle_decision["status"],
+        "passed": bool(belle_decision["passed"]),
+        "common_classification_parcels": int(
+            belle_decision["common_support"]["classification_parcels"]
+        ),
+        "crop_classes_with_ten_common_matches": int(
+            belle_decision["common_support"]["crop_classes_with_at_least_ten_matches"]
+        ),
+        "conditions": records(pd.read_csv(belle_dir / "CONDITION_SUMMARY.csv")),
+    }
     return result
 
 
@@ -270,6 +283,11 @@ def build_site(config_path: Path) -> dict[str, Any]:
     for filename in config["sources"]["figures"]:
         destination = assets_dir / filename
         shutil.copyfile(paper_dir / filename, destination)
+        generated.append(destination)
+    belle_dir = PROJECT_ROOT / config["sources"]["belle_ile_direct_directory"]
+    for filename in config["sources"]["belle_ile_direct_figures"]:
+        destination = assets_dir / filename
+        shutil.copyfile(belle_dir / filename, destination)
         generated.append(destination)
     for source_name in config["sources"]["downloads"]:
         source = PROJECT_ROOT / source_name

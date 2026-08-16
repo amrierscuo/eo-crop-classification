@@ -202,6 +202,7 @@ cells = [
             ("TempCNN factor bootstrap", "src/bootstrap_direction1_tempcnn_primary.py"),
             ("TempCNN split bootstrap", "src/bootstrap_direction1_tempcnn_splits.py"),
             ("TempCNN versus RF bootstrap", "src/bootstrap_direction1_tempcnn_vs_rf.py"),
+            ("direct Belle-Ile external gate", "src/run_direction1_belle_ile_direct_gate.py"),
             ("paper tables and figures", "src/build_direction1_paper_tables.py"),
         ]
         display(pd.DataFrame(stages, columns=["stage", "script"]))
@@ -428,7 +429,44 @@ cells = [
     ),
     md(
         r"""
-        ## 12. Conclusions and limits
+        ## 12. Direct external check on Belle-Ile
+
+        The three frozen Direction 2 models were also applied directly to the real 2017
+        Belle-Ile Sentinel-2 scene. This is a separate zero-shot geographic-transfer check, not a
+        substitute for the primary PASTIS-R experiment. Its parcel-support thresholds were fixed
+        before inference.
+
+        The check failed: the three conditions matched 22, 19 and 42 of 1,044 eligible parcels,
+        and only one parcel was common to all three. Crop classification on that single parcel is
+        therefore not authorized. The negative result is retained as evidence that pixel-level
+        edge detection does not automatically yield stable registry-aligned field objects in a
+        new region.
+        """
+    ),
+    code(
+        r"""
+        belle_root = DIRECTION_ROOT / "belle_ile_direct_gate"
+        belle_manifest = json.loads((belle_root / "RUN_MANIFEST.json").read_text(encoding="utf-8"))
+        belle_decision = json.loads((belle_root / "GATE_DECISION.json").read_text(encoding="utf-8"))
+        belle_summary = pd.read_csv(belle_root / "CONDITION_SUMMARY.csv")
+        assert belle_manifest["status"] == "completed"
+        assert belle_decision["status"] == "direct_belle_ile_gate_failed"
+        assert belle_decision["common_support"]["classification_parcels"] == 1
+        display(belle_summary[[
+            "condition",
+            "matched_classification_parcels",
+            "classification_match_rate",
+            "minimum_matches_in_any_fold",
+            "object_f1",
+            "boundary_f1_tol1",
+        ]])
+        display(Image(filename=str(belle_root / "gate_summary.png"), width=1050))
+        display(Image(filename=str(belle_root / "geometry_examples.png"), width=1200))
+        """
+    ),
+    md(
+        r"""
+        ## 13. Conclusions and limits
 
         1. **Boundary quality matters:** 106/108 geometry contrasts are negative; the single-date
            proxy is negative in all 36 cells and significantly negative in 35.
@@ -439,6 +477,9 @@ cells = [
            stochasticity. Geometry effects reuse the same model and are the stronger inference.
         4. **No spatial-CV collapse is observed at 5 km**, but this remains internal grouped CV.
         5. **RF is a necessary baseline:** TempCNN wins optical-only; RF wins radar-only and fusion.
+        6. **Direct transfer to Belle-Ile is not supported:** only one crop-labelled parcel is
+           matched by all three segmentation conditions, so no direct external crop score is
+           reported.
 
         Bootstrap intervals resample patches/blocks and are conditional on the frozen OOF model
         ensembles. They do not include between-seed retraining variance. Results describe the

@@ -1,0 +1,138 @@
+{
+  "manifest_version": 1,
+  "status": "completed",
+  "study_id": "direction1_belle_ile_direct_segmentation_gate_v1",
+  "runtime": {
+    "python": "3.12.13",
+    "torch": "2.12.1+cu126",
+    "cuda_runtime": "12.6",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3070",
+    "elapsed_seconds": 43.731950199988205
+  },
+  "inputs": {
+    "config": "configs/direction1_belle_ile_direct_gate_v1.json",
+    "config_sha256": "e6b960b3d7eb1a9e0af94c33dc946aa149c63040722e3bdf1963f6b2212d3a79",
+    "source_manifest": "data/lane_b_v3/source/sentinel2_l2a_extended/SOURCE_MANIFEST.json",
+    "source_manifest_sha256": "dc29d10ed86937011a1e15412d435ba52be3089fdc2880c6fb46243aedf9784b",
+    "model_contract": "notebook_outputs/02_direction/full/DIRECTION1_MODEL_CONTRACT.json",
+    "model_contract_sha256": "89f8a80096a3afce91245f55ad23b6378e2c39146d63be44ac4259bead95fc28",
+    "classification_parcels": 1044
+  },
+  "adapter": {
+    "band_order": [
+      "B04",
+      "B03",
+      "B02",
+      "B08"
+    ],
+    "stacked_order": "late R,G,B,NIR then early R,G,B,NIR",
+    "reflectance_divisor": 3000.0,
+    "quality_support": "full raster scene; reference geometry and crop labels are not consulted",
+    "selection": {
+      "early": {
+        "date": "2017-04-02",
+        "path": "data/lane_b_v3/source/sentinel2_l2a_extended/2017-04-02_S2_L2A_extended_cloudmasked.tif",
+        "sha256": "7dd10d4980664e10492319ebd221805052e9063367cf14654f1eefdb7f6b5d79",
+        "quality_score": 0.09411079279513906
+      },
+      "late": {
+        "date": "2017-11-13",
+        "path": "data/lane_b_v3/source/sentinel2_l2a_extended/2017-11-13_S2_L2A_extended_cloudmasked.tif",
+        "sha256": "2b83e54cb1c80b9a9938c994e91af382fb2a31e4738385571d1623e799936cb1",
+        "quality_score": 0.042779322265437895
+      },
+      "crop_labels_or_reference_geometry_consulted": false
+    }
+  },
+  "thresholds": {
+    "single_boundary": 0.6,
+    "two_boundary": 0.6,
+    "instance_match_iou": 0.5
+  },
+  "decision": "direct_belle_ile_gate_failed",
+  "artifacts": [
+    {
+      "path": "notebook_outputs/01_direction/belle_ile_direct_gate/TEMPORAL_SELECTION.csv",
+      "sha256": "7af42086eddd4664c79041c301d213f4381bd7c66b54d394752d64ec446867ba"
+    },
+    {
+      "path": "notebook_outputs/01_direction/belle_ile_direct_gate/TEMPORAL_SELECTION.json",
+      "sha256": "1a94bf4f1daa693093b72ae743d9ecf4ff7e25e167f5369cbad39edc2af3bec7"
+    },
+    {
+      "path": "notebook_outputs/01_direction/belle_ile_direct_gate/REFERENCE_AUDIT.json",
+      "sha256": "36e14fea945257a32025567bad49952ee79ecf2300b56470f09a9d885e5eb564"
+    },
+    {
+      "path": "notebook_outputs/01_direction/belle_ile_direct_gate/reference_instances.tif",
+      "sha256": "d73adf59498619a820a801a6937d7a58d2e3dcac3a8daef2c3d70ce31d9ced51"
+    },
+    {
+      "path": "notebook_outputs/01_direction/belle_ile_direct_gate/CONDITION_SUMMARY.csv",
+      "sha256": "187c2ce173628d6eb506a891f4f60e03065ae78032663f7530ad8e7eb77dff32"
+    },
+    {
+      "path": "notebook_outputs/01_direction/belle_ile_direct_gate/MATCHES.csv",
+      "sha256": "c74fce79638f06773739264a03a702d8843ee527ac25b7bacf1110fe48be9740"
+    },
+    {
+      "path": "notebook_outputs/01_direction/belle_ile_direct_gate/COMMON_CLASSIFICATION_SUPPORT.csv",
+      "sha256": "b16629c8146174bfa0fd43e4b324d12d400738172ff1feb24ae754d411dfbb33"
+    },
+    {
+      "path": "notebook_outputs/01_direction/belle_ile_direct_gate/GATE_DECISION.json",
+      "sha256": "5324cc76a85f0b296fbddf9b8c3505f804a31eae5aeec2e77fb2121bea3bb77b"
+    },
+    {
+      "path": "notebook_outputs/01_direction/belle_ile_direct_gate/GATE_REPORT.md",
+      "sha256": "1de23d89113590cdfc4b27b78bb3ac362901f8100c5ad76afba94cd82d55ea10"
+    },
+    {
+      "path": "notebook_outputs/01_direction/belle_ile_direct_gate/geometry_examples.png",
+      "sha256": "763f768e31d1cd9901979ba33f38e053cd755369bc1bf6357060100dda74cc03"
+    },
+    {
+      "path": "notebook_outputs/01_direction/belle_ile_direct_gate/gate_summary.png",
+      "sha256": "fc5fbff4ef8e02720da5f613d3a5a6297102f3c57e495d87bab03d2c5f1c4d44"
+    },
+    {
+      "path": "notebook_outputs/01_direction/belle_ile_direct_gate/official_ftw_ccby_zero_shot_semantic.tif",
+      "sha256": "25178ae4fbab7d7bee08529f279068ffa5717799a53709c0c5a043607fd09052"
+    },
+    {
+      "path": "notebook_outputs/01_direction/belle_ile_direct_gate/fused_teacher_plus_rwanda_boundary_single_date_semantic.tif",
+      "sha256": "652acd6a4a566c42d837b383bfe90ef5fe9eabaaa8435cb73b34db25f2d2a149"
+    },
+    {
+      "path": "notebook_outputs/01_direction/belle_ile_direct_gate/fused_teacher_plus_rwanda_boundary_two_date_semantic.tif",
+      "sha256": "3630d006d4c9dbb85fc50332ce1d51b0faf9871d0f471c7216ddc73ffeeedb72"
+    },
+    {
+      "path": "notebook_outputs/01_direction/belle_ile_direct_gate/official_ftw_ccby_zero_shot_instances.tif",
+      "sha256": "d66bdc95fa6f7d5a41882b688a11882b3126ad6d885aa995559c7797c954c9d8"
+    },
+    {
+      "path": "notebook_outputs/01_direction/belle_ile_direct_gate/fused_teacher_plus_rwanda_boundary_single_date_instances.tif",
+      "sha256": "650f9f256498fe71b99997c048924c88fe60bf69842c130e27f870778f69fa24"
+    },
+    {
+      "path": "notebook_outputs/01_direction/belle_ile_direct_gate/fused_teacher_plus_rwanda_boundary_two_date_instances.tif",
+      "sha256": "728d352f221f5bbfdbeda1b38fa8333e3f8def66c6c0c2d43edc157866a3f840"
+    }
+  ],
+  "caches": [
+    {
+      "path": "notebook_outputs/01_direction/belle_ile_direct_gate/cache/single_boundary_probability.npz",
+      "sha256": "1320ad9b6173db53bfb546093375601d64452e7ee8fa202526de013040ed74f2"
+    },
+    {
+      "path": "notebook_outputs/01_direction/belle_ile_direct_gate/cache/teacher_probabilities.npz",
+      "sha256": "0458b4c22d931addb891c70f5d94f2a345f5568185d15a80b33656609dd59428"
+    },
+    {
+      "path": "notebook_outputs/01_direction/belle_ile_direct_gate/cache/two_boundary_probability.npz",
+      "sha256": "0554ac2f4da12295cb66afc58def4aac3122626766c5ccb1a3ef6838a0fde6d1"
+    }
+  ]
+}

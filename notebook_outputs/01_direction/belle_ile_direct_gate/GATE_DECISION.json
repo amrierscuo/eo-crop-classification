@@ -1,0 +1,170 @@
+{
+  "gate_version": 1,
+  "status": "direct_belle_ile_gate_failed",
+  "passed": false,
+  "decision_rule": {
+    "instance_match_iou": 0.5,
+    "minimum_matched_classification_parcels_per_condition": 150,
+    "minimum_classification_match_rate_per_condition": 0.1,
+    "minimum_matches_per_fold_per_condition": 10,
+    "minimum_common_classification_parcels_all_conditions": 100,
+    "minimum_crop_classes_with_at_least_ten_common_matches": 4,
+    "authorized_next_path": "belle_ile_direct_crop_classification",
+    "failed_next_path": "retain_pastis_empirical_primary_and_report_belle_ile_domain_shift"
+  },
+  "condition_checks": {
+    "official_ftw_ccby_zero_shot": {
+      "values": {
+        "condition": "official_ftw_ccby_zero_shot",
+        "true_objects": 1317,
+        "predicted_objects": 1656,
+        "matched_objects": 22,
+        "object_precision": 0.013285024154589372,
+        "object_recall": 0.016704631738800303,
+        "object_f1": 0.014799865455768583,
+        "mean_matched_iou": 0.6009260388937864,
+        "count_error": 339,
+        "matched_classification_parcels": 22,
+        "eligible_classification_parcels": 1044,
+        "classification_match_rate": 0.0210727969348659,
+        "minimum_matches_in_any_fold": 1,
+        "matched_fold_0": 8,
+        "matched_fold_1": 6,
+        "matched_fold_2": 3,
+        "matched_fold_3": 4,
+        "matched_fold_4": 1,
+        "boundary_precision_tol0": 0.09634821139682696,
+        "boundary_recall_tol0": 0.9159107496611406,
+        "boundary_f1_tol0": 0.1743553101011755,
+        "boundary_iou_tol0": 0.09550341918439678,
+        "boundary_predicted_pixels_tol0": 729396,
+        "boundary_true_pixels_tol0": 76728,
+        "boundary_precision_tol1": 0.27326034143318584,
+        "boundary_recall_tol1": 0.9726305911792306,
+        "boundary_f1_tol1": 0.4266527036627527,
+        "boundary_iou_tol1": NaN,
+        "boundary_predicted_pixels_tol1": 729396,
+        "boundary_true_pixels_tol1": 76728,
+        "boundary_precision_tol2": 0.3980937652523458,
+        "boundary_recall_tol2": 0.9850771556667709,
+        "boundary_f1_tol2": 0.5670348733226265,
+        "boundary_iou_tol2": NaN,
+        "boundary_predicted_pixels_tol2": 729396,
+        "boundary_true_pixels_tol2": 76728
+      },
+      "checks": {
+        "matched_parcels": false,
+        "match_rate": false,
+        "fold_coverage": false
+      },
+      "passed": false
+    },
+    "fused_teacher_plus_rwanda_boundary_single_date": {
+      "values": {
+        "condition": "fused_teacher_plus_rwanda_boundary_single_date",
+        "true_objects": 1317,
+        "predicted_objects": 1329,
+        "matched_objects": 23,
+        "object_precision": 0.01730624529721595,
+        "object_recall": 0.017463933181473046,
+        "object_f1": 0.017384731670445956,
+        "mean_matched_iou": 0.6692810136338939,
+        "count_error": 12,
+        "matched_classification_parcels": 19,
+        "eligible_classification_parcels": 1044,
+        "classification_match_rate": 0.018199233716475097,
+        "minimum_matches_in_any_fold": 2,
+        "matched_fold_0": 7,
+        "matched_fold_1": 4,
+        "matched_fold_2": 3,
+        "matched_fold_3": 2,
+        "matched_fold_4": 3,
+        "boundary_precision_tol0": 0.1206293443828912,
+        "boundary_recall_tol0": 0.41888228547596706,
+        "boundary_f1_tol0": 0.18731568579454722,
+        "boundary_iou_tol0": 0.10333607695869129,
+        "boundary_predicted_pixels_tol0": 266436,
+        "boundary_true_pixels_tol0": 76728,
+        "boundary_precision_tol1": 0.32829272320557285,
+        "boundary_recall_tol1": 0.6786310082368887,
+        "boundary_f1_tol1": 0.4425153858012186,
+        "boundary_iou_tol1": NaN,
+        "boundary_predicted_pixels_tol1": 266436,
+        "boundary_true_pixels_tol1": 76728,
+        "boundary_precision_tol2": 0.4433147172304043,
+        "boundary_recall_tol2": 0.8091700552601397,
+        "boundary_f1_tol2": 0.57280855163717,
+        "boundary_iou_tol2": NaN,
+        "boundary_predicted_pixels_tol2": 266436,
+        "boundary_true_pixels_tol2": 76728
+      },
+      "checks": {
+        "matched_parcels": false,
+        "match_rate": false,
+        "fold_coverage": false
+      },
+      "passed": false
+    },
+    "fused_teacher_plus_rwanda_boundary_two_date": {
+      "values": {
+        "condition": "fused_teacher_plus_rwanda_boundary_two_date",
+        "true_objects": 1317,
+        "predicted_objects": 2141,
+        "matched_objects": 50,
+        "object_precision": 0.023353573096683792,
+        "object_recall": 0.037965072133637055,
+        "object_f1": 0.028918449971081547,
+        "mean_matched_iou": 0.6263970279693604,
+        "count_error": 824,
+        "matched_classification_parcels": 42,
+        "eligible_classification_parcels": 1044,
+        "classification_match_rate": 0.040229885057471264,
+        "minimum_matches_in_any_fold": 5,
+        "matched_fold_0": 15,
+        "matched_fold_1": 6,
+        "matched_fold_2": 10,
+        "matched_fold_3": 6,
+        "matched_fold_4": 5,
+        "boundary_precision_tol0": 0.11552217113008818,
+        "boundary_recall_tol0": 0.47444218538212907,
+        "boundary_f1_tol0": 0.18580305988337226,
+        "boundary_iou_tol0": 0.10241614665683853,
+        "boundary_predicted_pixels_tol0": 315117,
+        "boundary_true_pixels_tol0": 76728,
+        "boundary_precision_tol1": 0.32154088798763636,
+        "boundary_recall_tol1": 0.7275310186633303,
+        "boundary_f1_tol1": 0.4459769979473624,
+        "boundary_iou_tol1": NaN,
+        "boundary_predicted_pixels_tol1": 315117,
+        "boundary_true_pixels_tol1": 76728,
+        "boundary_precision_tol2": 0.43846571273526974,
+        "boundary_recall_tol2": 0.8413095610468148,
+        "boundary_f1_tol2": 0.576484643628458,
+        "boundary_iou_tol2": NaN,
+        "boundary_predicted_pixels_tol2": 315117,
+        "boundary_true_pixels_tol2": 76728
+      },
+      "checks": {
+        "matched_parcels": false,
+        "match_rate": false,
+        "fold_coverage": false
+      },
+      "passed": false
+    }
+  },
+  "common_support": {
+    "classification_parcels": 1,
+    "fold_counts": {
+      "4": 1
+    },
+    "crop_class_counts": {
+      "3": 1
+    },
+    "crop_classes_with_at_least_ten_matches": 0,
+    "checks": {
+      "common_parcels": false,
+      "crop_class_coverage": false
+    }
+  },
+  "next_path": "retain_pastis_empirical_primary_and_report_belle_ile_domain_shift"
+}

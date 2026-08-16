@@ -20,13 +20,18 @@
     },
     {
       "path": "notebook_outputs/01_direction/notebook_final/NOTEBOOK_AUDIT.json",
-      "bytes": 756,
-      "sha256": "e89d3de7012be8b86f9f395ad7152ae201d4f00cd2120390e08e51e9894a40db"
+      "bytes": 765,
+      "sha256": "1fda8056b249857e86123d4ad3fd8c94a869d2d2babcb990d0230c81ba703d69"
     },
     {
       "path": "notebook_outputs/01_direction/inference_tool_smoke/SMOKE_AUDIT.json",
       "bytes": 789,
       "sha256": "40fb8237f9a707ca0dbf1147e3685970f35abbf338cc16c805d4cc37f69b3376"
+    },
+    {
+      "path": "notebook_outputs/01_direction/belle_ile_direct_gate/RUN_MANIFEST.json",
+      "bytes": 6159,
+      "sha256": "a431a586df289457eafc816e627e641a38c4e6036880d312241e3d875678a404"
     }
   ],
   "scope": {

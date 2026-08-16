@@ -49,12 +49,12 @@ def main() -> int:
     ids_identical = [cell.id for cell in source.cells] == [cell.id for cell in executed.cells]
     status = "verified" if all(
         [
-            len(source.cells) == len(executed.cells) == 26,
-            len(source_code) == len(executed_code) == 13,
+            len(source.cells) == len(executed.cells) == 28,
+            len(source_code) == len(executed_code) == 14,
             source_clean,
             actual_counts == expected_counts,
             not errors,
-            image_outputs == 4,
+            image_outputs == 6,
             sources_identical,
             ids_identical,
         ]

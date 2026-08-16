@@ -18,11 +18,15 @@
     },
     {
       "path": "notebook_outputs/01_direction/notebook_final/NOTEBOOK_AUDIT.json",
-      "sha256": "e89d3de7012be8b86f9f395ad7152ae201d4f00cd2120390e08e51e9894a40db"
+      "sha256": "1fda8056b249857e86123d4ad3fd8c94a869d2d2babcb990d0230c81ba703d69"
     },
     {
       "path": "notebook_outputs/01_direction/inference_tool_smoke/SMOKE_AUDIT.json",
       "sha256": "40fb8237f9a707ca0dbf1147e3685970f35abbf338cc16c805d4cc37f69b3376"
+    },
+    {
+      "path": "notebook_outputs/01_direction/belle_ile_direct_gate/RUN_MANIFEST.json",
+      "sha256": "a431a586df289457eafc816e627e641a38c4e6036880d312241e3d875678a404"
     }
   ],
   "sources": {
@@ -30,6 +34,7 @@
     "spatial_fold_registry": "notebook_outputs/01_direction/spatial_folds/SPATIAL_FOLD_REGISTRY.csv",
     "tile_origins": "notebook_outputs/01_direction/grid_block_registry/TILE_GRID_ORIGINS.json",
     "paper_directory": "notebook_outputs/01_direction/paper_tables",
+    "belle_ile_direct_directory": "notebook_outputs/01_direction/belle_ile_direct_gate",
     "paper_summary": "DIRECTION1_PAPER_SUMMARY.json",
     "result_tables": [
       "TABLE_02_PRIMARY_5KM_NATIVE_SCORES.csv",
@@ -44,10 +49,15 @@
       "FIGURE_03_SPATIAL_SPLIT_EFFECTS_NATIVE_ORACLE.svg",
       "FIGURE_04_TEMPCNN_VS_RF_5KM_NATIVE_ORACLE.svg"
     ],
+    "belle_ile_direct_figures": [
+      "gate_summary.png",
+      "geometry_examples.png"
+    ],
     "downloads": [
       "notebooks/01_Integrated_Crop_Classification_UNRUN.ipynb",
       "notebooks/01_Integrated_Crop_Classification_RUNNED.ipynb",
-      "reports/DIRECTION1_INFERENCE_TOOL.md"
+      "reports/DIRECTION1_INFERENCE_TOOL.md",
+      "reports/DIRECTION1_BELLE_ILE_DIRECT_GATE_REPORT.md"
     ]
   },
   "map": {
