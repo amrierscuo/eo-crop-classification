@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A year of fields</title>
+  <meta name="description" content="2,233 real French fields seen by a satellite through 2017, and three models that learn in the browser to recognise the crop.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232e8b57' d='M2 6h13v11H2z'/%3E%3Cpath fill='%23e0a100' d='M17 6h13v7H17z'/%3E%3Cpath fill='%237a4bd0' d='M17 15h13v11H17z'/%3E%3Cpath fill='%2386b84f' d='M2 19h13v7H2z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="models.js" defer></script>
+  <script src="results.js" defer></script>
+  <script src="text.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <noscript>This page needs JavaScript. / Questa pagina ha bisogno di JavaScript.</noscript>
+  <canvas id="back" aria-hidden="true"></canvas>
+  <div class="window">
+    <header>
+      <h1 data-t="title"></h1>
+      <nav role="tablist" data-aria="tabs">
+        <button type="button" role="tab" id="tab-year" aria-controls="lab" data-t="tabYear"></button>
+        <button type="button" role="tab" id="tab-guess" aria-controls="lab" data-t="tabGuess"></button>
+        <button type="button" role="tab" id="tab-studies" aria-controls="studies" data-t="tabStudies"></button>
+      </nav>
+      <div class="links">
+        <button type="button" id="lang"></button>
+        <a href="https://github.com/amrierscuo/eo-crop-classification" data-t="code"></a>
+      </div>
+    </header>
+
+    <main id="lab" role="tabpanel">
+      <div class="toolbar">
+        <div class="choice" role="group" data-aria="place"><span data-t="place"></span><button type="button" data-set="place" data-value="mainland" data-t="mainland"></button><button type="button" data-set="place" data-value="island" data-t="island"></button></div>
+        <div class="choice year" role="group" data-aria="colours"><span data-t="colours"></span><button type="button" data-set="look" data-value="space" data-t="space"></button><button type="button" data-set="look" data-value="green" data-t="green"></button><button type="button" data-set="look" data-value="crop" data-t="crop"></button></div>
+        <div class="choice guess" role="group" data-aria="learnOn"><span data-t="learnOn"></span><button type="button" data-set="learn" data-value="same" data-t="same"></button><button type="button" data-set="learn" data-value="other" id="other"></button></div>
+        <label class="guess"><span data-t="model"></span><select id="model"><option value="forest" data-t="forest"></option><option value="network" data-t="network"></option><option value="logistic" data-t="logistic"></option></select></label>
+        <label class="guess"><span data-t="question"></span><select id="classes"><option value="3" data-t="three"></option><option value="5" data-t="five"></option></select></label>
+      </div>
+
+      <div class="lab">
+        <div class="left">
+          <div class="frame">
+            <canvas id="map" tabindex="0" role="img"></canvas>
+            <div class="zoom"><button type="button" id="in" data-aria="zoomIn">+</button><button type="button" id="out" data-aria="zoomOut">−</button></div>
+            <div class="scale"><i id="bar"></i><span id="barText"></span></div>
+          </div>
+          <div class="time">
+            <button type="button" id="play" class="main"></button>
+            <div class="chart"><p id="chartTitle"></p><svg id="chart" role="slider" tabindex="0"></svg></div>
+          </div>
+        </div>
+
+        <aside>
+          <section id="score" class="guess" hidden>
+            <div class="big"><b id="percent"></b><span id="percentText"></span></div>
+            <div class="progress"><i id="done"></i></div>
+            <p id="progressText" class="small"></p>
+            <div id="found"></div>
+            <p id="verdict"></p>
+            <div class="buttons"><button type="button" id="again" data-t="again"></button><label class="tick"><input type="checkbox" id="mistakes"> <span data-t="onlyWrong"></span></label></div>
+          </section>
+          <section id="story" class="year">
+            <h2 id="date"></h2>
+            <p id="caption"></p>
+          </section>
+          <section><div class="legend" id="legend"></div></section>
+          <section id="field" aria-live="polite"></section>
+          <section class="guess"><details><summary data-t="howTitle"></summary><div id="how"></div></details></section>
+        </aside>
+      </div>
+      <p class="note" id="note"></p>
+    </main>
+
+    <main id="studies" role="tabpanel" hidden></main>
+  </div>
+  <div id="tip" class="tip" hidden></div>
+</body>
+</html>
